@@ -59,15 +59,20 @@ A feature may use another feature only through that feature's `index.ts`. The bo
 
 *Alternative:* keep folders by file type (`pages/`, `components/`). It needs fewer moves, but one change to bookings would still touch four distant folders.
 
-### 2. `api/` owns storage, and its functions are async
+### 2. `api/` is shaped like the server that will replace it
 
-`api/` has one file per kind of data (bookings, masters, session) on top of a small `localDb` that reads, upgrades and writes the saved entry. Every function returns a promise. A service calls the API and then puts the result in the store:
+A backend with a database is planned. It will be the only source of truth, and every change will be one transaction on the server. So the rules for the frontend are:
+
+- Every user action that saves something is **one** API call, even when it changes several records. Saving a booking also updates the party's GST, and paying an owner updates many trips.
+- The API decides ids, dates and the updated records. Services send what the user asked for, and the store keeps what comes back.
+- The form still checks input so users get quick messages. The server will have to check it again.
+- Every function returns a promise.
 
 ```
-page → hook → services/saveBooking → api/bookings.save → store
+page → hook → services/saveBooking → api.saveBooking → updated records → store
 ```
 
-Returning promises now means callers already wait for the result, so a server call can replace the inside of each function without changing them.
+`api/local/` is a stand-in for the server, built on browser storage. It is the only code that touches storage, and it goes away when the backend arrives.
 
 The store stops using `persist`. A provider loads the data once at startup and shows the existing loading state until it is ready.
 

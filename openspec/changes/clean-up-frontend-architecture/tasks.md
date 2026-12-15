@@ -4,18 +4,18 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 1. Test setup
 
-- [ ] 1.1 Add Vitest, Testing Library, jsdom and coverage as dev dependencies, with `test` and `test:coverage` scripts; verify `npm test` runs one sample test
-- [ ] 1.2 Add shared test helpers: sample bookings, a fixed date, clean storage for each test, and a function that opens the app at a given page and role; verify a test opens the login page
-- [ ] 1.3 Save a storage entry written by the current app, including a payment and a deduction, as a test sample; verify a test reads it as version 4
+- [x] 1.1 Add Vitest, Testing Library, jsdom and coverage as dev dependencies, with `test` and `test:coverage` scripts; verify `npm test` runs one sample test
+- [x] 1.2 Add shared test helpers: sample bookings, a fixed date, clean storage for each test, and a function that opens the app at a given page and role; verify a test opens the login page
+- [x] 1.3 Save a storage entry written by the current app, including a payment and a deduction, as a test sample; verify a test reads it as version 4
 
 ## 2. Tests for today's rules
 
-- [ ] 2.1 Turn `calc.check.ts` into tests and add the missing trip-money scenarios; verify they pass on the current code
-- [ ] 2.2 Test booking checks, LR numbers, billing party and converting the form to a booking; verify every booking-management rule scenario passes, except the known deduction bug
-- [ ] 2.3 Test formatting, dates, amount in words and GST; verify the booking-documents wording scenarios pass
-- [ ] 2.4 Test periods, comparisons, chart points and top parties; verify the business-analytics calculation scenarios pass
-- [ ] 2.5 Test Excel rows and the checks for new parties, trucks and drivers; verify the booking-export and master-data rule scenarios pass
-- [ ] 2.6 Test saving, upgrading from versions 1, 2 and 3, and resetting; verify every app-data scenario passes
+- [x] 2.1 Turn `calc.check.ts` into tests and add the missing trip-money scenarios; verify they pass on the current code
+- [x] 2.2 Test booking checks, LR numbers, billing party and converting the form to a booking; verify every booking-management rule scenario passes, except the known deduction bug
+- [x] 2.3 Test formatting, dates, amount in words and GST; verify the booking-documents wording scenarios pass
+- [x] 2.4 Test periods, comparisons, chart points and top parties; verify the business-analytics calculation scenarios pass
+- [x] 2.5 Test Excel rows and the checks for new parties, trucks and drivers; verify the booking-export and master-data rule scenarios pass
+- [x] 2.6 Test saving, upgrading from versions 1, 2 and 3, and resetting; verify every app-data scenario passes
 
 ## 3. Bug fix: deductions lost on edit
 
