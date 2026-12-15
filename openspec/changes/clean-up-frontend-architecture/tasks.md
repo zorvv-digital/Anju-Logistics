@@ -66,11 +66,11 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 - [x] 9.1 Remove the Excel upload code and other unused code; verify a search finds no references and the Excel download test passes
 - [x] 9.2 Add the 300-line limit and import rules to lint; verify a file that breaks each rule is rejected and the project passes
 - [x] 9.3 Fix the existing lint warnings where it is safe; verify any left are explained in the config
-- [ ] 9.4 Write the README: what the app is, how to run and test it, where code goes and what is still demo-only; verify every command in it works
+- [x] 9.4 Write the README: what the app is, how to run and test it, where code goes and what is still demo-only; verify every command in it works
 
 ## 10. Final check
 
-- [ ] 10.1 Run tests, coverage, type check, lint and build from a fresh install; verify all pass and rule code has at least 90% line coverage
-- [ ] 10.2 Open the new version in a browser holding data saved by the old one; verify bookings, payments and deductions are all there
-- [ ] 10.3 Go through every screen as owner and accountant at phone and computer widths, including printing and the Excel file; verify they match the old version
-- [ ] 10.4 List anything found but not changed; verify the list is in the final summary
+- [x] 10.1 Run tests, coverage, type check, lint and build from a fresh install; verify all pass and rule code has at least 90% line coverage
+- [x] 10.2 Open the new version in a browser holding data saved by the old one; verify bookings, payments and deductions are all there
+- [x] 10.3 Go through every screen as owner and accountant at phone and computer widths, including printing and the Excel file; verify they match the old version
+- [x] 10.4 List anything found but not changed; verify the list is in the final summary
