@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest"
 import { cleanup } from "@testing-library/react"
+import { toast } from "sonner"
 import { afterEach, beforeEach, vi } from "vitest"
 
 /** Every test runs on this day, so dates on screen never change. */
@@ -26,6 +27,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  toast.dismiss() // messages outlive the page, so clear them between tests
   cleanup()
   vi.useRealTimers()
   vi.restoreAllMocks()

@@ -24,13 +24,13 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 4. Tests for today's screens
 
-- [ ] 4.1 Test login, roles, menu and company switch; verify every user-access scenario passes
-- [ ] 4.2 Test the booking list, details, status, payments and undo; verify those booking-management and trip-money scenarios pass
-- [ ] 4.3 Test the booking form: errors, GST memory, saving and driver notices; verify those booking-management and truck-tracking scenarios pass
-- [ ] 4.4 Test the pickers, the add popup and material suggestions; verify the remaining master-data scenarios pass
-- [ ] 4.5 Test the truck owners page and the pay dialog; verify every owner-settlement scenario passes
-- [ ] 4.6 Test home, analytics, sheet view, print page and location updates; verify the remaining scenarios pass
-- [ ] 4.7 Compare test names with the specs; verify every scenario has a test, or is listed for the hand check in 10.3
+- [x] 4.1 Test login, roles, menu and company switch; verify every user-access scenario passes
+- [x] 4.2 Test the booking list, details, status, payments and undo; verify those booking-management and trip-money scenarios pass
+- [x] 4.3 Test the booking form: errors, GST memory, saving and driver notices; verify those booking-management and truck-tracking scenarios pass
+- [x] 4.4 Test the pickers, the add popup and material suggestions; verify the remaining master-data scenarios pass
+- [x] 4.5 Test the truck owners page and the pay dialog; verify every owner-settlement scenario passes
+- [x] 4.6 Test home, analytics, sheet view, print page and location updates; verify the remaining scenarios pass
+- [x] 4.7 Compare test names with the specs; verify every scenario has a test, or is listed for the hand check in 10.3
 
 ## 5. Folders
 

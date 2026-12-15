@@ -56,3 +56,6 @@ export async function pick(user: ReturnType<typeof userEvent.setup>, label: stri
   await user.click(screen.getByLabelText(label))
   await user.click(await screen.findByRole("option", { name: option }))
 }
+
+/** The card on the page with this title. */
+export const card = (title: string) => screen.getByText(title).closest<HTMLElement>("[data-slot=card]")!
