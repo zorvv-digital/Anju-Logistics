@@ -16,7 +16,7 @@ const onScreen = (id: string) => useData.getState().lrs.find((l) => l.id === id)
 const expectInStep = () => {
   const { parties, owners, trucks, drivers, places, lrs, role, userName, company, recent } = saved()
   expect(useData.getState()).toEqual({ parties, owners, trucks, drivers, places, lrs })
-  expect(useSession.getState()).toEqual({ ready: true, role, userName, company, recent })
+  expect(useSession.getState()).toEqual({ role, userName, company, recent })
 }
 
 beforeEach(async () => {

@@ -1,10 +1,14 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import App from "@/app/App"
+import { preloadPages } from "@/app/pages"
 import type { Company, Db, Role } from "@/domain/types"
 import { useData } from "@/store/dataStore"
 import { useSession } from "@/store/sessionStore"
 import { makeDb } from "./fixtures"
+
+// Load the pages before the clock of the first test starts, so a busy computer does not fail it
+await preloadPages()
 
 /** Where and how the app keeps its data. Must stay the same so nobody loses their bookings. */
 export const STORAGE_KEY = "anju-demo"
@@ -46,6 +50,7 @@ export async function reopenApp(path: string) {
   window.history.replaceState(null, "", path)
   const user = userEvent.setup()
   const view = render(<App />)
+  await waitFor(() => { if (view.container.querySelector("[aria-busy=true]")) throw new Error("Still loading") })
   return { user, ...view }
 }
 

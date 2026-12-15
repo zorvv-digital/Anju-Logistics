@@ -6,7 +6,7 @@ import { useSession } from "@/store/sessionStore"
 export async function loadApp() {
   const { data, session } = await api.load()
   useData.setState(data)
-  useSession.setState({ ...session, ready: true })
+  useSession.setState(session)
 }
 
 export async function resetDemo() {

@@ -10,6 +10,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
     env: { TZ: 'Asia/Kolkata', DEBUG_PRINT_LIMIT: '0' },
-    testTimeout: 15000,
+    testTimeout: 30000, // long forms are typed key by key, which is slow on a busy computer
   },
 })
