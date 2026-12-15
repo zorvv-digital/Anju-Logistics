@@ -19,8 +19,8 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 3. Bug fix: deductions lost on edit
 
-- [ ] 3.1 Write the "Saved with no changes" test with a deduction; verify it fails on the current code
-- [ ] 3.2 Keep deductions when a booking is edited; verify the test passes and commit the fix by itself
+- [x] 3.1 Write the "Saved with no changes" test with a deduction; verify it fails on the current code
+- [x] 3.2 Keep deductions when a booking is edited; verify the test passes and commit the fix by itself
 
 ## 4. Tests for today's screens
 

@@ -139,6 +139,7 @@ export function draftToLr(d: LrDraft, existing: Lr | null): Omit<Lr, "id"> & { i
         ? [{ id: uid("pay"), date: today(), amount: amount(d.paid), note: existing ? "Paid" : "Paid at booking" }]
         : []),
     ],
+    ...(existing?.ownerDeductions && { ownerDeductions: existing.ownerDeductions }),
     includedIn: existing?.includedIn ?? null,
     status: existing?.status ?? "booked",
     loadedOn: existing?.loadedOn ?? null,

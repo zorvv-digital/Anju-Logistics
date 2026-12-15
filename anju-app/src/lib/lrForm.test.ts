@@ -128,3 +128,14 @@ describe("Editing a booking keeps its history", () => {
     expect(lrMoney(lr)).toMatchObject({ toCollect: 39000, toPayOwner: 4500 })
   })
 })
+
+// Editing used to drop the deductions, so the owner was owed the money again
+test("Saved with no changes: deductions stay and the owner's balance does not move", () => {
+  const old = makeLr({
+    ownerPayments: [payment("o1", 50000)],
+    ownerDeductions: [{ id: "d1", date: "2026-09-19", amount: 5000, reason: "damages", note: null }],
+  })
+  const after = save(draftFromLr(old, () => ""), old)
+  expect(after.ownerDeductions).toEqual(old.ownerDeductions)
+  expect(lrMoney(after)).toEqual(lrMoney(old))
+})
