@@ -1,25 +1,44 @@
 # Anju Logistics
 
-An app for two transport companies to manage lorry receipts (LRs), trucks, bills and payments. These files are how knowledge passes between people and Claude sessions, so read them before planning or building features:
+An app for two transport companies to manage lorry receipts (LRs), trucks, bills and payments.
 
-- `docs/app-flow.md`: how the real app should work, and the questions still open. This is the source of truth.
-- `docs/project-notes.md`: background, client terms and requests, decisions and why, current status and next steps.
-- `openspec/`: plans for individual changes.
-- `backend/README.md`: how to run the FastAPI backend and where its code goes.
+The md files are how knowledge passes between people and Claude sessions. Anything left only in a chat is lost to everyone else.
 
-`frontend/` is a prototype. Where the code or its specs differ from `docs/app-flow.md`, the doc wins.
+## Before you start
 
-## Don't forget: keep the docs updated
+1. Pull the latest `main`, so you read the current docs.
+2. Read "Where things stand" in `docs/project-notes.md`. It says what is in progress and what is on hold. If the user asks for something on hold, tell them before building it.
+3. Run `git status`. Leave changes you did not make alone, as another person or session may be working in the same folder.
+4. Read what the work needs:
 
-Do this in the same turn, without being asked:
+| Work | Read |
+|---|---|
+| Planning or building any feature | `docs/app-flow.md`, then the README of the part you are changing |
+| Frontend | `frontend/README.md` |
+| Backend | `backend/README.md` |
+| The client, their terms, or why something was decided | `docs/project-notes.md` |
+| A change already planned | its folder in `openspec/changes/` |
 
-- **A question gets answered, or the flow changes:** update `docs/app-flow.md` by following the steps at its top.
-- **Something new is unclear:** add it there as the next Q number, and tag the affected flow text `[GREY Qn]`.
-- **The user explains something about the client, the business or a decision:** add it to `docs/project-notes.md`, with who said it and the date. Do not leave it only in the chat or in Claude's own memory.
-- **Work starts, finishes or changes direction:** update "Where things stand" in `docs/project-notes.md`.
-- **A change affects the summary below:** update this file too.
+**If they disagree:** `docs/app-flow.md` wins. `frontend/` is a prototype, so its code and specs show what exists today, not what to build.
 
-Only the user's or the team's answer settles a question. Never turn an assumption into a decision yourself. Keep customer, tax and bank details out of these files.
+## Don't forget: keep every md file updated
+
+Update the docs in the same turn as the change, without being asked. Before finishing, check whether anything you did or learned makes one of these out of date:
+
+| File | Update it when |
+|---|---|
+| `docs/app-flow.md` | A question is answered, the flow changes, or something new is unclear. Follow the steps at its top. A new question gets the next Q number, and the flow text it affects gets a `[GREY Qn]` tag |
+| `docs/project-notes.md` | The user explains something about the client, the business or a decision (note who said it and the date), or work starts, finishes, pauses or changes direction |
+| `frontend/README.md`, `backend/README.md` | Commands, setup, folders or code rules change |
+| `README.md` | A top-level folder is added, renamed or changes purpose |
+| `openspec/changes/<name>/` | The plan changes or a task is finished |
+| `CLAUDE.md` | The flow summary below, a file listed here, or a way of working changes |
+
+- **Answers from the client:** match each one to its Q number. If an answer is partial or unclear, record what is known, keep the question open, and ask about the rest.
+- **Who decides:** only the user's or the team's answer settles a question. Never turn an assumption into a decision yourself.
+- **One place for each fact:** link to the file that has it instead of repeating it.
+- **Private details:** keep customer, tax and bank details, passwords and keys out of these files.
+- **Sharing:** others only see an update once it is in `main`. Tell the user when doc changes are not there yet, and offer to open a pull request.
 
 ## What needs clarity
 
