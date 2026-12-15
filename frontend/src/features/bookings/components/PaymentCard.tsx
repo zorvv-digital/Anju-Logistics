@@ -55,8 +55,8 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
               <PaymentRow
                 key={d.id}
                 kind="Deduction"
-                amount={`− ${money(d.amount)} deducted`}
-                details={`${date(d.date)} · ${DEDUCTION_LABEL[d.reason]}${d.note ? ` — ${d.note}` : ""}`}
+                amount={<>− {money(d.amount)} deducted</>}
+                details={<>{date(d.date)} · {DEDUCTION_LABEL[d.reason]}{d.note && ` — ${d.note}`}</>}
                 onRemove={() => removeDeduction(lr.id, d.id)}
                 onUndo={() => restoreDeduction(lr.id, d)}
               />
@@ -66,7 +66,7 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
                 key={p.id}
                 kind="Payment"
                 amount={money(p.amount)}
-                details={`${date(p.date)}${p.note ? ` · ${p.note}` : ""}`}
+                details={<>{date(p.date)}{p.note && ` · ${p.note}`}</>}
                 onRemove={() => removePayment(lr.id, side, p.id)}
                 onUndo={() => addPayment(lr.id, side, p)}
               />

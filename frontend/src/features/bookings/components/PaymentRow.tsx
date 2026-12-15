@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 interface Props {
   kind: "Payment" | "Deduction"
-  amount: string
+  amount: ReactNode
   details: ReactNode
   onRemove: () => Promise<void>
   /** Puts it back when Undo is pressed */

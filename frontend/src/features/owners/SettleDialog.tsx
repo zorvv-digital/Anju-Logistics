@@ -72,9 +72,9 @@ function SettleForm({ due, onClose }: { due: OwnerDue; onClose: () => void }) {
         </ul>
 
         <dl className="grid grid-cols-3 gap-2 text-sm">
-          <StatTile label="Paying now" value={money(paying)} tint="mint" className="py-2" />
-          <StatTile label="Deducted" value={money(deducted)} tint="rose" className="py-2" />
-          <StatTile label="Still due" value={money(left)} tint="sky" bad={left > 0} className="py-2" />
+          <StatTile label="Paying now" value={money(paying)} tint="mint" className="py-2 [&>dd]:tracking-normal" />
+          <StatTile label="Deducted" value={money(deducted)} tint="rose" className="py-2 [&>dd]:tracking-normal" />
+          <StatTile label="Still due" value={money(left)} tint="sky" bad={left > 0} className="py-2 [&>dd]:tracking-normal" />
         </dl>
 
         <div className="grid gap-3 sm:grid-cols-2">

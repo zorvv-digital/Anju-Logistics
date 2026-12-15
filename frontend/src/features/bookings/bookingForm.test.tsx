@@ -220,3 +220,13 @@ describe("Driver link notice after saving a booking", () => {
     expect(await screen.findByText(/No driver on this LR yet/)).toBeInTheDocument()
   })
 })
+
+test("pressing Save again jumps to the first field that was already marked", async () => {
+  const { user } = await openApp("/lr/new")
+  await screen.findByRole("heading", { name: "New booking" })
+  await save(user)
+  await screen.findByText("Please fix the highlighted fields")
+  expect(box("Consignor")).not.toHaveFocus()
+  await save(user)
+  await waitFor(() => expect(box("Consignor")).toHaveFocus())
+})

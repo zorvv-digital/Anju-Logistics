@@ -55,7 +55,7 @@ function Delta({ now, before, vs }: { now: number; before: number; vs: string })
   return (
     <span>
       <span className={cn("font-medium", c > 0 ? "text-emerald-600" : "text-destructive")}>
-        {c > 0 ? "▲" : "▼"} {Math.abs(percent)}%
+        {c > 0 ? "▲" : "▼"} {`${Math.abs(percent)}%`}
       </span>{" "}
       vs {vs}
     </span>

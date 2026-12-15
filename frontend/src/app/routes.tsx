@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Suspense, useEffect } from "react"
 import { Route, Routes } from "react-router-dom"
 import { ErrorBoundary } from "@/components/common/ErrorBoundary"
 import { LoadingState } from "@/components/common/states"
@@ -17,7 +17,15 @@ const LrListPage = lazyPage(async () => (await import("@/features/bookings/LrLis
 const OwnersPage = lazyPage(async () => (await import("@/features/owners/OwnersPage")).OwnersPage)
 const SheetPage = lazyPage(async () => (await import("@/features/sheet/SheetPage")).SheetPage)
 
+const PAGES = [AnalyticsPage, HomePage, InvoicePage, LoginPage, LrDetailPage, LrFormPage, LrListPage, OwnersPage, SheetPage]
+
 export function AppRoutes() {
+  // With the first page on screen, fetch the rest, so moving around never has to wait.
+  // A failure here doesn't matter: the page is fetched again when it is opened.
+  useEffect(() => {
+    for (const page of PAGES) page.preload().catch(() => {})
+  }, [])
+
   return (
     // For login and print. Pages inside AppShell have their own, so the menu stays on screen.
     <ErrorBoundary>

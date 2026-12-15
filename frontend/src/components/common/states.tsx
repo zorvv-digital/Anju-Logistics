@@ -36,9 +36,10 @@ export function ErrorState({ title = "Something went wrong", message, action }: 
   )
 }
 
+/** Stays invisible for the first half second, so a quick load never flashes. */
 export function LoadingState({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="space-y-4 p-6" aria-busy="true" aria-label="Loading">
+    <div className="animate-in space-y-4 p-6 fade-in delay-500 fill-mode-backwards" aria-busy="true" aria-label="Loading">
       <div className="grid gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <Card key={i}>

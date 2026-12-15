@@ -12,6 +12,13 @@ test("a page shows once its file has arrived", async () => {
   expect(await screen.findByText("Bookings")).toBeVisible()
 })
 
+test("a page fetched earlier shows at once, with no loading message", async () => {
+  const Page = lazyPage(async () => () => <p>Bookings</p>)
+  await Page.preload()
+  show(Page)
+  expect(screen.getByText("Bookings")).toBeVisible()
+})
+
 test("a page whose file can't be fetched says what to do", async () => {
   vi.spyOn(console, "error").mockImplementation(() => {})
   show(lazyPage(() => Promise.reject(new TypeError("Failed to fetch dynamically imported module"))))

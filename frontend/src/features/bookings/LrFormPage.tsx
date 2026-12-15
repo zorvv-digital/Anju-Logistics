@@ -27,10 +27,12 @@ function LrForm({ existing }: { existing: Lr | null }) {
 
   const submit = async (andPrint: boolean) => {
     const hadDriver = existing?.driverId ?? null
+    // Only a field marked by an earlier press, so the first press never moves the cursor
+    const alreadyMarked = document.querySelector<HTMLElement>("[aria-invalid=true]")
     const lr = await save()
     if (!lr) {
       toast.error("Please fix the highlighted fields")
-      document.querySelector<HTMLElement>("[aria-invalid=true]")?.focus()
+      alreadyMarked?.focus()
       return
     }
     toast.success(existing ? "LR updated" : `LR ${lr.lrNo} booked`)

@@ -49,7 +49,7 @@ export function OwnerCard({ due, onPay }: { due: OwnerDue; onPay: () => void }) 
       <CardContent>
         <dl className="grid grid-cols-3 gap-2 text-sm">
           <StatTile label="Freight" value={money(due.freight)} tint="sky" />
-          <StatTile label="Paid" value={money(due.paid)} tint="mint" note={due.deducted > 0 && `+ ${money(due.deducted)} deducted`} />
+          <StatTile label="Paid" value={money(due.paid)} tint="mint" note={due.deducted > 0 && <>+ {money(due.deducted)} deducted</>} />
           <StatTile label="Balance" value={money(due.due)} tint="rose" bad />
         </dl>
         <Button variant="ghost" size="sm" className="mt-2" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
