@@ -2,7 +2,8 @@ export type Company = "logistics" | "roadways"
 export type Role = "owner" | "accountant"
 export type LrStatus = "booked" | "in_transit" | "delivered"
 export type PayMode = "tbb" | "topay" | "paid"
-export type BillTo = "consignor" | "consignee"
+/** "other": billed to a party that is neither the consignor nor the consignee (see Lr.billToPartyId) */
+export type BillTo = "consignor" | "consignee" | "other"
 
 export interface Party {
   id: string
@@ -43,6 +44,24 @@ export interface Payment {
   note: string | null
 }
 
+export type DeductionReason = "commission" | "damages" | "other"
+
+/** Taken off what is owed to the truck owner for one trip (commission, damage to goods, …) */
+export interface OwnerDeduction {
+  id: string
+  date: string
+  amount: number
+  reason: DeductionReason
+  /** Required when reason is "other" */
+  note: string | null
+}
+
+export const DEDUCTION_LABEL: Record<DeductionReason, string> = {
+  commission: "Commission",
+  damages: "Damages",
+  other: "Others",
+}
+
 export interface LocationPing {
   id: string
   at: string
@@ -60,6 +79,8 @@ export interface Lr {
   to: string
   material: string
   billTo: BillTo
+  /** The billing party when billTo is "other" (absent on older records) */
+  billToPartyId?: string | null
   billAmount: number
   discount: number
   payMode: PayMode
@@ -68,6 +89,8 @@ export interface Lr {
   driverId: string | null
   freight: number
   ownerPayments: Payment[]
+  /** Deductions from the owner's freight (absent on older records) */
+  ownerDeductions?: OwnerDeduction[]
   /** LR number this one was billed together with ("Incl in LR#") */
   includedIn: number | null
   status: LrStatus

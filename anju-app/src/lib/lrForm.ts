@@ -14,6 +14,8 @@ export interface LrDraft {
   to: string
   material: string
   billTo: BillTo
+  /** Billing party when billTo is "other" */
+  billToPartyId: string | null
   /** GST of the billing party — auto-filled from the party, saved back to it on save */
   billingGst: string
   billAmount: string
@@ -33,21 +35,25 @@ export type LrErrors = Partial<Record<keyof LrDraft, string>>
 
 export const emptyDraft = (company: Company, lrNo: number): LrDraft => ({
   company, lrNo: String(lrNo), date: today(), consignorId: null, consigneeId: null, from: "", to: "",
-  material: "", billTo: "consignee", billingGst: "", billAmount: "", discount: "", receipt: "", payMode: "tbb", truckId: null,
+  material: "", billTo: "consignee", billToPartyId: null, billingGst: "", billAmount: "", discount: "", receipt: "", payMode: "tbb", truckId: null,
   driverId: null, freight: "", paid: "", remarks: "",
 })
 
 export const draftFromLr = (lr: Lr, gstOf: (partyId: string | null) => string): LrDraft => ({
   id: lr.id, company: lr.company, lrNo: String(lr.lrNo), date: lr.date, consignorId: lr.consignorId,
   consigneeId: lr.consigneeId, from: lr.from, to: lr.to, material: lr.material, billTo: lr.billTo,
-  billingGst: gstOf(billingPartyId(lr)),
+  billToPartyId: lr.billToPartyId ?? null, billingGst: gstOf(billingPartyId(lr)),
   billAmount: String(lr.billAmount || ""), discount: String(lr.discount || ""), receipt: "", payMode: lr.payMode,
   truckId: lr.truckId, driverId: lr.driverId, freight: String(lr.freight || ""), paid: "", remarks: lr.remarks ?? "",
 })
 
 /** Which party the bill goes to. */
-export const billingPartyId = (d: { billTo: BillTo; consignorId: string | null; consigneeId: string | null }) =>
-  d.billTo === "consignee" ? d.consigneeId : d.consignorId
+export const billingPartyId = (d: {
+  billTo: BillTo
+  billToPartyId?: string | null
+  consignorId: string | null
+  consigneeId: string | null
+}) => (d.billTo === "other" ? d.billToPartyId ?? null : d.billTo === "consignee" ? d.consigneeId : d.consignorId)
 
 const amount = (s: string) => (s.trim() === "" ? 0 : Number(s))
 
@@ -77,6 +83,7 @@ export function validateLr(
   if (!d.consignorId) e.consignorId = "Choose the consignor"
   if (!d.consigneeId) e.consigneeId = "Choose the consignee"
   else if (d.consigneeId === d.consignorId) e.consigneeId = "Consignor and consignee can't be the same"
+  if (d.billTo === "other" && !d.billToPartyId) e.billToPartyId = "Choose the billing party, or add a new one"
   if (d.billingGst && !GST[0].test(d.billingGst)) e.billingGst = GST[1]
   if (!d.from) e.from = "Choose starting place"
   if (!d.to) e.to = "Choose destination"
@@ -112,6 +119,7 @@ export function draftToLr(d: LrDraft, existing: Lr | null): Omit<Lr, "id"> & { i
     to: d.to,
     material: d.material.trim(),
     billTo: d.billTo,
+    billToPartyId: d.billTo === "other" ? d.billToPartyId : null,
     billAmount: amount(d.billAmount),
     discount: amount(d.discount),
     payMode: d.payMode,

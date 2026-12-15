@@ -1,6 +1,6 @@
 // Run: npx tsx src/lib/calc.check.ts
 import assert from "node:assert/strict"
-import { allocateOwnerPayment, lrMoney, ownerDues, totals } from "./calc"
+import { allocateOwnerPayment, fillInOrder, lrMoney, ownerDues, totals } from "./calc"
 import type { Lr } from "./types"
 
 const base: Lr = {
@@ -37,5 +37,20 @@ const older = { ...base, id: "old", date: "2026-09-01", ownerPayments: [] }
 const newer = { ...base, id: "new", date: "2026-09-20", ownerPayments: [] }
 const split = allocateOwnerPayment([newer, older], 100000)
 assert.deepEqual(split.map((s) => [s.lr.id, s.amount]), [["old", 85000], ["new", 15000]])
+
+// A deduction (commission, damages…) lowers what the owner is owed and adds to profit
+const withDed = lrMoney({ ...base, ownerPayments: [{ id: "p", date: "", amount: 50000, note: null }], ownerDeductions: [{ id: "d", date: "", amount: 5000, reason: "damages", note: null }] })
+assert.equal(withDed.ownerDeducted, 5000)
+assert.equal(withDed.toPayOwner, 30000)
+assert.equal(withDed.profit, 10000)
+// …but means nothing on a To-pay trip (the consignee pays the driver)
+assert.equal(lrMoney({ ...base, payMode: "topay", ownerDeductions: [{ id: "d", date: "", amount: 5000, reason: "commission", note: null }] }).profit, 5000)
+const dues2 = ownerDues([{ ...base, ownerPayments: [], ownerDeductions: [{ id: "d", date: "", amount: 1000, reason: "commission", note: null }] }], () => "o1")
+assert.equal(dues2.get("o1")?.deducted, 1000)
+assert.equal(dues2.get("o1")?.due, 84000)
+
+// Filling slots in order respects each cap
+assert.deepEqual(fillInOrder([100, 50, 80], 120), [100, 20, 0])
+assert.deepEqual(fillInOrder([100, 50], 500), [100, 50])
 
 console.log("calc checks passed")

@@ -1,4 +1,5 @@
 import { date, inWords, money } from "@/lib/format"
+import { billingPartyId } from "@/lib/lrForm"
 import type { Lr } from "@/lib/types"
 import type { Lookups } from "@/store/selectors"
 import { BANKS, LETTERHEAD, Letterhead } from "./letterhead"
@@ -6,7 +7,7 @@ import { BANKS, LETTERHEAD, Letterhead } from "./letterhead"
 const MODE = { tbb: "TBB", topay: "TOPAY", paid: "PAID" }
 
 export function InvoiceSheet({ lr, look }: { lr: Lr; look: Lookups }) {
-  const payer = look.party(lr.billTo === "consignee" ? lr.consigneeId : lr.consignorId)
+  const payer = look.party(billingPartyId(lr))
   const truck = look.truck(lr.truckId)
   const amount = lr.billAmount
 

@@ -50,7 +50,8 @@ function LrForm({ existingId }: { existingId: string | null }) {
   const company = useStore((s) => s.company)
   const existing = existingId ? lrs.find((l) => l.id === existingId) ?? null : null
   const received = existing?.receipts.reduce((t, p) => t + p.amount, 0) ?? 0
-  const ownerPaid = existing?.ownerPayments.reduce((t, p) => t + p.amount, 0) ?? 0
+  // Deductions settle part of the freight just like payments do
+  const ownerPaid = [...(existing?.ownerPayments ?? []), ...(existing?.ownerDeductions ?? [])].reduce((t, p) => t + p.amount, 0)
 
   const [draft, setDraft] = useState<LrDraft>(() => {
     if (existing) return draftFromLr(existing, savedGst)
@@ -67,7 +68,7 @@ function LrForm({ existingId }: { existingId: string | null }) {
       if (payer !== billingPartyId(d)) next.billingGst = savedGst(payer)
       return next
     })
-    const touchesGst = key === "billingGst" || key === "billTo" || key === "consignorId" || key === "consigneeId"
+    const touchesGst = key === "billingGst" || key === "billTo" || key === "billToPartyId" || key === "consignorId" || key === "consigneeId"
     setErrors((e) => (e[key] || (touchesGst && e.billingGst) ? { ...e, [key]: undefined, ...(touchesGst && { billingGst: undefined }) } : e))
   }
 
@@ -77,6 +78,9 @@ function LrForm({ existingId }: { existingId: string | null }) {
 
   const save = (andPrint: boolean) => {
     const errs = validateLr(draft, taken, { received, ownerPaid })
+    // Only check a GST the user typed or changed. One already on file (e.g. imported from the
+    // client's sheet) must never block a booking for that party.
+    if (errs.billingGst && normalizeGst(draft.billingGst) === normalizeGst(savedGst(billingPartyId(draft)))) delete errs.billingGst
     setErrors(errs)
     if (Object.keys(errs).length) {
       toast.error("Please fix the highlighted fields")

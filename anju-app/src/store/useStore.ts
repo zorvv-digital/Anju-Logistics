@@ -1,10 +1,10 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import seed from "@/data/seed.json"
-import { allocateOwnerPayment, nextLrNo } from "@/lib/calc"
+import { nextLrNo, type SettleLine } from "@/lib/calc"
 import { dummyGst, dummyPan } from "@/lib/dummyIds"
 import { today, uid } from "@/lib/format"
-import type { Company, Db, LocationPing, Lr, LrStatus, MasterKind, Party, Payment, Role } from "@/lib/types"
+import type { Company, Db, LocationPing, Lr, LrStatus, MasterKind, OwnerDeduction, Party, Payment, Role } from "@/lib/types"
 
 export type PaymentSide = "receipts" | "ownerPayments"
 type MasterItem<K extends MasterKind> = Db[K][number]
@@ -26,8 +26,11 @@ interface State extends Db {
   removePayment: (lrId: string, side: PaymentSide, paymentId: string) => void
   setStatus: (lrId: string, status: LrStatus) => void
   addLocation: (lrId: string, place: string) => void
-  /** Pay an owner across several trips, oldest first. Leave out amount to clear them all. */
-  settleOwner: (lrIds: string[], date: string, note: string, amount?: number) => void
+  /** Pay an owner across several trips: per trip, an amount paid now and an optional deduction. */
+  settleOwner: (date: string, note: string, lines: SettleLine[]) => void
+  removeDeduction: (lrId: string, deductionId: string) => void
+  /** Put a removed deduction back (undo) */
+  restoreDeduction: (lrId: string, d: OwnerDeduction) => void
   importLrs: (lrs: Omit<Lr, "id">[]) => number
   resetDemo: () => void
 }
@@ -92,19 +95,30 @@ export const useStore = create<State>()(
         set({ lrs: patchLr(get().lrs, lrId, (l) => ({ ...l, locations: [ping, ...l.locations] })) })
       },
 
-      settleOwner: (lrIds, date, note, amount = Infinity) => {
-        const lrs = get().lrs
-        const split = new Map(
-          allocateOwnerPayment(lrs.filter((l) => lrIds.includes(l.id)), amount).map((a) => [a.lr.id, a.amount]),
-        )
+      settleOwner: (date, note, lines) => {
+        const byLr = new Map(lines.map((x) => [x.lrId, x]))
         set({
-          lrs: lrs.map((l) => {
-            const pay = split.get(l.id)
-            if (!pay) return l
-            return { ...l, ownerPayments: [...l.ownerPayments, { id: uid("pay"), date, amount: pay, note }] }
+          lrs: get().lrs.map((l) => {
+            const line = byLr.get(l.id)
+            if (!line) return l
+            const d = line.deduction
+            return {
+              ...l,
+              ownerPayments: line.pay > 0 ? [...l.ownerPayments, { id: uid("pay"), date, amount: line.pay, note }] : l.ownerPayments,
+              ownerDeductions:
+                d && d.amount > 0
+                  ? [...(l.ownerDeductions ?? []), { id: uid("ded"), date, amount: d.amount, reason: d.reason, note: d.note }]
+                  : l.ownerDeductions,
+            }
           }),
         })
       },
+
+      removeDeduction: (lrId, deductionId) =>
+        set({ lrs: patchLr(get().lrs, lrId, (l) => ({ ...l, ownerDeductions: (l.ownerDeductions ?? []).filter((d) => d.id !== deductionId) })) }),
+
+      restoreDeduction: (lrId, d) =>
+        set({ lrs: patchLr(get().lrs, lrId, (l) => ({ ...l, ownerDeductions: [...(l.ownerDeductions ?? []), d] })) }),
 
       importLrs: (rows) => {
         const existing = get().lrs
@@ -122,11 +136,15 @@ export const useStore = create<State>()(
     }),
     {
       name: "anju-demo",
-      version: 3,
+      version: 4,
       // v2: every party gets a GST and every owner a PAN (dummy where none was given)
       // v3: Oct–Nov demo bookings and drivers added to the seed
+      // v4: Pee Key Enterprises' seed GST was mistyped (failed the format check)
       migrate: (persisted, version) => {
         const s = persisted as State
+        if (version < 4) {
+          s.parties = s.parties?.map((p) => (p.id === "p4" && p.gst === "32AL1PP8511G1ZG" ? { ...p, gst: "32ALIPP8511G1Z6" } : p))
+        }
         if (version < 3) {
           const haveLr = new Set(s.lrs?.map((l) => l.id))
           const haveDriver = new Set(s.drivers?.map((d) => d.id))

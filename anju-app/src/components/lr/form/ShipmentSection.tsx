@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { normalizeGst } from "@/lib/gst"
+import { billingPartyId } from "@/lib/lrForm"
 import type { BillTo, Company } from "@/lib/types"
 import { useLookups } from "@/store/selectors"
 import { MaterialField } from "./MaterialField"
@@ -15,7 +16,8 @@ export function ShipmentSection({ draft, errors, set, onCompany }: SectionProps 
   const look = useLookups()
   const consignor = look.party(draft.consignorId)
   const consignee = look.party(draft.consigneeId)
-  const payer = draft.billTo === "consignee" ? consignee : consignor
+  const other = draft.billTo === "other"
+  const payer = look.party(billingPartyId(draft))
   const gstHint = !payer
     ? undefined
     : !draft.billingGst
@@ -59,7 +61,11 @@ export function ShipmentSection({ draft, errors, set, onCompany }: SectionProps 
         <Field label="Material" htmlFor="material" error={errors.material} className="sm:col-span-2">
           <MaterialField id="material" value={draft.material} invalid={!!errors.material} onChange={(v) => set("material", v)} />
         </Field>
-        <Field label="Billing party" htmlFor="billTo" hint={payer ? undefined : "Pick the consignor and consignee first"}>
+        <Field
+          label="Billing party"
+          htmlFor="billTo"
+          hint={other ? "Neither the consignor nor the consignee pays this bill" : payer ? undefined : "Pick the consignor and consignee first"}
+        >
           <SimpleSelect<BillTo>
             id="billTo"
             value={draft.billTo}
@@ -67,9 +73,22 @@ export function ShipmentSection({ draft, errors, set, onCompany }: SectionProps 
             options={[
               { value: "consignor", label: consignor ? `${consignor.name} (Consignor)` : "Consignor" },
               { value: "consignee", label: consignee ? `${consignee.name} (Consignee)` : "Consignee" },
+              { value: "other", label: "Another party / new billing party" },
             ]}
           />
         </Field>
+        {other && (
+          <Field label="Who pays the bill" htmlFor="billToParty" error={errors.billToPartyId} hint={errors.billToPartyId ? undefined : "Search, or use “Add new party” at the bottom of the list"}>
+            <ComboField
+              id="billToParty"
+              kind="parties"
+              value={draft.billToPartyId}
+              placeholder="Choose or add the billing party"
+              invalid={!!errors.billToPartyId}
+              onChange={(v) => set("billToPartyId", v)}
+            />
+          </Field>
+        )}
         <Field label="Billing party GST" htmlFor="billingGst" error={errors.billingGst} hint={gstHint}>
           <Input
             id="billingGst"

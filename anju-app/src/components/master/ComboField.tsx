@@ -24,7 +24,7 @@ const RECENT_MAX = 5
 function usedOnLatestLrs(kind: MasterKind, lrs: Lr[], placeId: (name: string | null) => string | undefined): string[] {
   const latest = [...lrs].sort((a, b) => b.date.localeCompare(a.date) || b.lrNo - a.lrNo)
   return latest.flatMap((lr) => {
-    if (kind === "parties") return [lr.consignorId, lr.consigneeId]
+    if (kind === "parties") return [lr.consignorId, lr.consigneeId, lr.billToPartyId]
     if (kind === "trucks") return [lr.truckId]
     if (kind === "drivers") return [lr.driverId]
     if (kind === "places") return [placeId(lr.from), placeId(lr.to)]

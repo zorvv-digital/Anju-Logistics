@@ -10,6 +10,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { byCompany, totals } from "@/lib/calc"
 import { date, money, moneyShort } from "@/lib/format"
+import { billingPartyId } from "@/lib/lrForm"
 import { tintBg } from "@/lib/tint"
 import { COMPANY_LABEL, type Company } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -85,7 +86,7 @@ export function HomePage() {
           ) : (
             <ul className="grid gap-1">
               {needs.map(({ lr, m }) => {
-                const party = look.party(lr.billTo === "consignee" ? lr.consigneeId : lr.consignorId)?.name ?? "Unknown party"
+                const party = look.party(billingPartyId(lr))?.name ?? "Unknown party"
                 return (
                   <li key={lr.id}>
                     <Link to={`/lr/${lr.id}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-muted">
