@@ -1,10 +1,10 @@
-// Adds made-up demo bookings (1 Oct → 22 Nov 2026) to src/data/seed.json, reusing the real
+// Adds made-up demo bookings (1 Oct → 22 Nov 2026) to src/api/local/seed.json, reusing the real
 // parties, trucks and places from the Excel import. Deterministic: same output every run.
 // Re-running replaces earlier dummy rows (ids starting "lrd" / "dd") instead of duplicating them.
 // Run: node scripts/add-dummy-lrs.mjs
 import { readFileSync, writeFileSync } from "node:fs"
 
-const FILE = new URL("../src/data/seed.json", import.meta.url)
+const FILE = new URL("../src/api/local/seed.json", import.meta.url)
 const START = "2026-10-01"
 const END = "2026-11-22"
 

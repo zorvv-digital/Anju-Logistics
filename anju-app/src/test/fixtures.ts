@@ -1,4 +1,4 @@
-import type { Db, Lr } from "@/lib/types"
+import type { Db, Lr } from "@/domain/types"
 
 /** A plain booking: ₹90,000 bill, ₹85,000 freight, nothing paid yet. Override what a test cares about. */
 export const makeLr = (over: Partial<Lr> = {}): Lr => ({

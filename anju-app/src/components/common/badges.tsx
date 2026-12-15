@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge"
-import type { LrMoney } from "@/lib/calc"
-import { paymentState } from "@/lib/calc"
-import { COMPANY_LABEL, STATUS_LABEL, type Company, type LrStatus } from "@/lib/types"
+import type { LrMoney } from "@/domain/money"
+import { paymentState } from "@/domain/money"
+import { COMPANY_LABEL, STATUS_LABEL, type Company, type LrStatus } from "@/domain/types"
 import { cn } from "@/lib/utils"
 
 const companyClass: Record<Company, string> = {

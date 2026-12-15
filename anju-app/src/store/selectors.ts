@@ -1,6 +1,6 @@
 import { useMemo } from "react"
-import { byCompany, lrMoney, ownerDues, totals } from "@/lib/calc"
-import type { Lr } from "@/lib/types"
+import { byCompany, lrMoney, ownerDues, totals } from "@/domain/money"
+import type { Lr } from "@/domain/types"
 import { useStore } from "./useStore"
 
 /** Lookups by id, rebuilt only when the master lists change. */

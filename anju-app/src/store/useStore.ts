@@ -1,10 +1,10 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
-import seed from "@/data/seed.json"
-import { nextLrNo, type SettleLine } from "@/lib/calc"
-import { dummyGst, dummyPan } from "@/lib/dummyIds"
+import seed from "@/api/local/seed.json"
+import { nextLrNo, type SettleLine } from "@/domain/money"
+import { dummyGst, dummyPan } from "@/api/local/dummyIds"
 import { today, uid } from "@/lib/format"
-import type { Company, Db, LocationPing, Lr, LrStatus, MasterKind, OwnerDeduction, Party, Payment, Role } from "@/lib/types"
+import type { Company, Db, LocationPing, Lr, LrStatus, MasterKind, OwnerDeduction, Party, Payment, Role } from "@/domain/types"
 
 export type PaymentSide = "receipts" | "ownerPayments"
 type MasterItem<K extends MasterKind> = Db[K][number]

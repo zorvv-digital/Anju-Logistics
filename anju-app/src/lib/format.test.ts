@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { date, inWords, localIso, money, moneyShort, text, today, uid } from "./format"
-import { GST, normalizeGst } from "./gst"
+import { GST, normalizeGst } from "@/domain/gst"
 
 describe("Amount in words", () => {
   test.each([

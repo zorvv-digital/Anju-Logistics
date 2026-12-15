@@ -1,5 +1,5 @@
-import { labelOf } from "@/components/master/masterConfig"
-import type { MasterKind } from "@/lib/types"
+import { labelOf } from "@/features/masters/masterConfig"
+import type { MasterKind } from "@/domain/types"
 import { useStore } from "./useStore"
 
 const BLANK: Record<MasterKind, (label: string) => Record<string, string | null>> = {
