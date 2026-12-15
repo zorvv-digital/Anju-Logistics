@@ -1,8 +1,10 @@
 import { Plus, Search } from "lucide-react"
+import { Suspense } from "react"
 import { Link, Outlet, useLocation } from "react-router-dom"
 import { PAGE_SEARCH_ID } from "@/lib/pageSearch"
 import { ErrorBoundary } from "@/components/common/ErrorBoundary"
 import { CompanyTabs } from "@/components/common/CompanyTabs"
+import { LoadingState } from "@/components/common/states"
 import { buttonVariants } from "@/components/ui/button"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { setCompany } from "@/services/session"
@@ -55,7 +57,9 @@ export function AppShell() {
         </header>
         <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 space-y-6 p-4 md:p-6">
           <ErrorBoundary>
-            <Outlet />
+            <Suspense fallback={<LoadingState />}>
+              <Outlet />
+            </Suspense>
           </ErrorBoundary>
         </main>
       </SidebarInset>

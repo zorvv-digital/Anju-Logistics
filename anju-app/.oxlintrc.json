@@ -2,7 +2,93 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["react", "typescript", "oxc"],
   "rules": {
+    "max-lines": ["error", 300],
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    // Which folder may use which: everything in "@/" is off limits except the names after "!". The README has the picture.
+    // "../" may not be used to get around it.
+    {
+      "files": ["src/lib/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/test/**", "../**"], "message": "lib/ may not use anything else in the app." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/domain/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/lib/**", "!@/test/**", "../**"], "message": "domain/ may only use lib/." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/api/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/domain/**", "!@/lib/**", "!@/test/**", "../*/**"], "message": "api/ may only use domain/ and lib/." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/store/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/domain/**", "!@/lib/**", "!@/test/**", "../**"], "message": "store/ may only use domain/ and lib/." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/services/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/api", "!@/store/**", "!@/domain/**", "!@/lib/**", "!@/test/**", "@/api/**", "../**"], "message": "services/ may only use @/api itself (not the files inside it), store/, domain/ and lib/." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/**", "!@/components/**", "!@/domain/**", "!@/lib/**", "!@/test/**", "../../**"], "message": "components/ may only use domain/ and lib/." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/features/*/*"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/api", "@/api/**", "@/app/**", "@/features/*/**", "../**"], "message": "features/ may not use api/ or app/, and may use another feature only through its index.ts." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/features/*/*/**"],
+      "rules": {
+        "no-restricted-imports": ["error", { "patterns": [
+          { "group": ["@/api", "@/api/**", "@/app/**", "@/features/*/**", "../../**"], "message": "features/ may not use api/ or app/, and may use another feature only through its index.ts." }
+        ] }]
+      }
+    },
+    // Only api/ may save anything. Tests may look at what was saved.
+    {
+      "files": ["src/{app,components,domain,features,lib,services,store}/**"],
+      "rules": {
+        "no-restricted-globals": ["error", "localStorage", "sessionStorage", "indexedDB"],
+        "no-restricted-properties": ["error", { "object": "window", "property": "localStorage" }, { "object": "window", "property": "sessionStorage" }]
+      }
+    },
+    {
+      "files": ["src/**/*.test.{ts,tsx}"],
+      "rules": { "no-restricted-globals": "off" }
+    },
+    // shadcn files export their style helpers next to the component. The only cost is a full page reload after editing one in development.
+    {
+      "files": ["src/components/ui/**"],
+      "rules": { "react/only-export-components": "off" }
+    }
+  ]
 }

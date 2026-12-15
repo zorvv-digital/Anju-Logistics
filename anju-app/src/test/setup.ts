@@ -1,7 +1,10 @@
 import "@testing-library/jest-dom/vitest"
-import { cleanup } from "@testing-library/react"
+import { cleanup, configure } from "@testing-library/react"
 import { toast } from "sonner"
 import { afterEach, beforeEach, vi } from "vitest"
+
+// Pages load when first opened, which can take a while when every test file runs at once
+configure({ asyncUtilTimeout: 5000 })
 
 /** Every test runs on this day, so dates on screen never change. */
 export const TODAY = "2026-11-25"

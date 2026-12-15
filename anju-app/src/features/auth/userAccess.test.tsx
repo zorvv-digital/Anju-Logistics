@@ -70,6 +70,7 @@ describe("Company switch", () => {
     await user.click(screen.getByRole("link", { name: "Analytics" }))
     expect(await screen.findByText(/^Anju Roadways · change company/)).toBeVisible()
     await user.click(screen.getByRole("link", { name: "Sheet view" }))
+    await screen.findByRole("heading", { name: "Sheet view" }) // Analytics has a table too, and stays up until the sheet opens
     const rows = within(await screen.findByRole("table")).getAllByRole("row")
     expect(rows).toHaveLength(2)
 

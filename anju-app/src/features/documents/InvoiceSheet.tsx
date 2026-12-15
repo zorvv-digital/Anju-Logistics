@@ -3,7 +3,8 @@ import { inWords } from "@/lib/inWords"
 import { billingPartyId } from "@/domain/bookings"
 import type { Lr } from "@/domain/types"
 import type { Lookups } from "@/domain/lookups"
-import { BANKS, LETTERHEAD, Letterhead } from "./letterhead"
+import { BANKS, LETTERHEAD } from "./companyDetails"
+import { Letterhead } from "./Letterhead"
 
 const MODE = { tbb: "TBB", topay: "TOPAY", paid: "PAID" }
 

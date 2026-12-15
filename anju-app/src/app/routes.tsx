@@ -1,35 +1,45 @@
+import { Suspense } from "react"
 import { Route, Routes } from "react-router-dom"
-import { AnalyticsPage } from "@/features/analytics/AnalyticsPage"
-import { LoginPage } from "@/features/auth/LoginPage"
-import { LrDetailPage } from "@/features/bookings/LrDetailPage"
-import { LrFormPage } from "@/features/bookings/LrFormPage"
-import { LrListPage } from "@/features/bookings/LrListPage"
-import { InvoicePage } from "@/features/documents/InvoicePage"
-import { HomePage } from "@/features/home/HomePage"
-import { OwnersPage } from "@/features/owners/OwnersPage"
-import { SheetPage } from "@/features/sheet/SheetPage"
+import { ErrorBoundary } from "@/components/common/ErrorBoundary"
+import { LoadingState } from "@/components/common/states"
 import { AppShell } from "./layout/AppShell"
+import { lazyPage } from "./lazyPage"
 import { NotFoundPage } from "./NotFoundPage"
 import { RequireLogin } from "./RequireLogin"
 
+const AnalyticsPage = lazyPage(async () => (await import("@/features/analytics/AnalyticsPage")).AnalyticsPage)
+const HomePage = lazyPage(async () => (await import("@/features/home/HomePage")).HomePage)
+const InvoicePage = lazyPage(async () => (await import("@/features/documents/InvoicePage")).InvoicePage)
+const LoginPage = lazyPage(async () => (await import("@/features/auth/LoginPage")).LoginPage)
+const LrDetailPage = lazyPage(async () => (await import("@/features/bookings/LrDetailPage")).LrDetailPage)
+const LrFormPage = lazyPage(async () => (await import("@/features/bookings/LrFormPage")).LrFormPage)
+const LrListPage = lazyPage(async () => (await import("@/features/bookings/LrListPage")).LrListPage)
+const OwnersPage = lazyPage(async () => (await import("@/features/owners/OwnersPage")).OwnersPage)
+const SheetPage = lazyPage(async () => (await import("@/features/sheet/SheetPage")).SheetPage)
+
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route element={<RequireLogin />}>
-        <Route path="/lr/:id/print" element={<InvoicePage />} />
-        <Route element={<AppShell />}>
-          <Route index element={<HomePage />} />
-          <Route path="lr" element={<LrListPage />} />
-          <Route path="lr/new" element={<LrFormPage />} />
-          <Route path="lr/:id" element={<LrDetailPage />} />
-          <Route path="lr/:id/edit" element={<LrFormPage />} />
-          <Route path="owners" element={<OwnersPage />} />
-          <Route path="analytics" element={<AnalyticsPage />} />
-          <Route path="sheet" element={<SheetPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Route>
-    </Routes>
+    // For login and print. Pages inside AppShell have their own, so the menu stays on screen.
+    <ErrorBoundary>
+      <Suspense fallback={<LoadingState />}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<RequireLogin />}>
+            <Route path="/lr/:id/print" element={<InvoicePage />} />
+            <Route element={<AppShell />}>
+              <Route index element={<HomePage />} />
+              <Route path="lr" element={<LrListPage />} />
+              <Route path="lr/new" element={<LrFormPage />} />
+              <Route path="lr/:id" element={<LrDetailPage />} />
+              <Route path="lr/:id/edit" element={<LrFormPage />} />
+              <Route path="owners" element={<OwnersPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="sheet" element={<SheetPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   )
 }

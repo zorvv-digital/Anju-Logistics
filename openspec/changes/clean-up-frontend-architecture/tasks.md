@@ -54,18 +54,18 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 8. Screens
 
-- [ ] 8.1 Add the shared pieces listed in the design and replace the copies; verify all tests pass
+- [x] 8.1 Add the shared pieces listed in the design and replace the copies; verify all tests pass
 - [x] 8.2 Split the analytics page into a period hook, filter, tiles, chart card and breakdown cards; verify its tests pass and each file is within 300 lines
 - [x] 8.3 Split the pay dialog into a hook, trip row, deduction fields and summary; verify its tests pass and each file is within 300 lines
 - [x] 8.4 Move the booking form logic into a hook; verify the page only arranges its sections and the form tests pass
 - [ ] 8.5 Split `sidebar.tsx` and drop the unused parts; verify the menu works at phone and computer widths
-- [ ] 8.6 Load pages only when they are opened; verify the build makes a separate file for each page and the first download is smaller than today's 1.1 MB
+- [x] 8.6 Load pages only when they are opened; verify the build makes a separate file for each page and the first download is smaller than today's 1.1 MB
 
 ## 9. Rules and clean-up
 
-- [ ] 9.1 Remove the Excel upload code and other unused code; verify a search finds no references and the Excel download test passes
-- [ ] 9.2 Add the 300-line limit and import rules to lint; verify a file that breaks each rule is rejected and the project passes
-- [ ] 9.3 Fix the existing lint warnings where it is safe; verify any left are explained in the config
+- [x] 9.1 Remove the Excel upload code and other unused code; verify a search finds no references and the Excel download test passes
+- [x] 9.2 Add the 300-line limit and import rules to lint; verify a file that breaks each rule is rejected and the project passes
+- [x] 9.3 Fix the existing lint warnings where it is safe; verify any left are explained in the config
 - [ ] 9.4 Write the README: what the app is, how to run and test it, where code goes and what is still demo-only; verify every command in it works
 
 ## 10. Final check
