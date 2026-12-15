@@ -8,7 +8,7 @@ Background, decisions and current status, for anyone new to the project (person 
 
 Anju Logistics and Anju Roadways are two transport companies run by one owner, with an office in Ahmedabad. They book goods for customers and send them on trucks that belong to other people. They earn the difference between what the customer pays and what the truck owner is paid.
 
-They run this in Excel and on printed LR books today. We are replacing that with an app for the admin, the accountant and the godown team. Ashwin is our contact for what the app should do.
+They run this in Excel and on printed LR books today. We are replacing that with an app for the admin, the accountant and the godown team. Ashwin explains what the app should do, and Akshaj is asking the client the open questions.
 
 It started as a prototype in the browser, to show the client. We are now planning the real app.
 
@@ -82,6 +82,8 @@ Useful when designing, but these are observations from the sample PDF and the fi
 | 2026-12-16 | Accountant and admin both handle freight for now | To be discussed with the team, see Q6 | Ashwin |
 | 2026-12-16 | Free hosting | It is a very basic app | Ashwin |
 | 2026-12-16 | Backend in FastAPI (Python), with one folder per feature | Matches the frontend layout, and bills and trips can be added later without touching the rest | Ashwin, from three options |
+| 2026-12-16 | Backend work is on hold until the grey areas are clear. Akshaj asks the client | Avoids building on guesses | Ashwin |
+| 2026-12-16 | Every md file is kept up to date as we work | So new Claude sessions and team members know what we know | Ashwin |
 
 ### Proposed by Claude, not confirmed
 - **Use a "trip"** (one truck, one journey) to hold freight, payments, deductions and locations. Ashwin has used the term since and raised no objection.
@@ -97,13 +99,13 @@ Useful when designing, but these are observations from the sample PDF and the fi
 - All reading and saving goes through `src/api/`, so a backend can replace `src/api/local/` later.
 - It removes the unused Excel upload code. The client did ask for Excel upload, see Q14.
 
-**Backend, skeleton only.** `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. These can be specified now: logins and roles, parties, truck owners, trucks, drivers, and creating and printing LRs. Bills, payments and trips should wait for Q2, Q3, Q4, Q5, Q12 and Q13.
+**Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. The questions that affect its design most are Q2, Q3, Q4, Q5, Q12 and Q13.
 
 **Next steps**
-1. Ask the logistics team the questions in [app-flow.md](app-flow.md#questions-we-need-answered), starting with the six above.
+1. Akshaj asks the client the questions in [app-flow.md](app-flow.md#questions-we-need-answered), starting with the six above. A real example of one truck carrying several LRs, with its bills and what the truck owner was paid, would help too.
 2. Listen to the client's voice message and write down what it says here.
 3. Confirm the items proposed by Claude.
-4. Write the OpenSpec proposal for the first backend part.
+4. Once the answers are in, update the flow and write the OpenSpec proposal for the backend.
 
 ## Working on the project
 
