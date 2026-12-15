@@ -17,6 +17,7 @@ import {
 } from "@/lib/analytics"
 import { byCompany, totals } from "@/lib/calc"
 import { money, moneyShort, today } from "@/lib/format"
+import { billingPartyId } from "@/lib/lrForm"
 import { COMPANY_LABEL, type Company } from "@/lib/types"
 import { cn } from "@/lib/utils"
 import { useCompanyLrs, useIsOwner, useLookups } from "@/store/selectors"
@@ -102,7 +103,7 @@ function Analytics() {
   const t = totals(now)
   const p = totals(inRange(lrs, prev))
   const points = series(now, range)
-  const parties = topParties(now, (lr) => look.party(lr.billTo === "consignee" ? lr.consigneeId : lr.consignorId)?.name)
+  const parties = topParties(now, (lr) => look.party(billingPartyId(lr))?.name)
   // No browsing into periods that haven't started yet
   const nextStartsLater = isBrowsable(kind) && periodRange(kind, shiftAnchor(kind, anchor, 1)).from > today()
   // "vs last month" only makes sense when there is a previous period

@@ -2,13 +2,14 @@ import * as XLSX from "xlsx"
 import type { Lookups } from "@/store/selectors"
 import { lrMoney } from "./calc"
 import { localIso } from "./format"
+import { billingPartyId } from "./lrForm"
 import { COMPANY_LABEL, STATUS_LABEL, type Company, type Lr, type MasterKind } from "./types"
 
 /** Same column names as the client's current Excel, so files go both ways. */
 export const COLUMNS = [
   "Company", "Date", "LR NO", "Consignor Name", "Consignee Name", "Place From", "Place To", "Material Description",
   "INV NO", "Billing Party", "GST No Billing Party", "Billing Amount", "Receipts", "Discount /TDS", "Billing Balance",
-  "Vehicle No", "Freight", "Paid", "Balance", "Owner/Brocker Name", "Owner/Brocker Number", "Driver Name", "Driver No",
+  "Vehicle No", "Freight", "Paid", "Deductions", "Balance", "Owner/Brocker Name", "Owner/Brocker Number", "Driver Name", "Driver No",
   "Owner/Brocker PAN", "Status",
 ] as const
 
@@ -16,7 +17,7 @@ export type SheetRow = Record<(typeof COLUMNS)[number], string | number>
 
 export function toRow(lr: Lr, look: Lookups): SheetRow {
   const m = lrMoney(lr)
-  const payer = look.party(lr.billTo === "consignee" ? lr.consigneeId : lr.consignorId)
+  const payer = look.party(billingPartyId(lr))
   const truck = look.truck(lr.truckId)
   const owner = look.owner(truck?.ownerId ?? null)
   const driver = look.driver(lr.driverId)
@@ -26,7 +27,8 @@ export function toRow(lr: Lr, look: Lookups): SheetRow {
     "Place From": lr.from, "Place To": lr.to, "Material Description": lr.material, "INV NO": lr.lrNo,
     "Billing Party": payer?.name ?? "", "GST No Billing Party": payer?.gst ?? "", "Billing Amount": m.bill,
     Receipts: m.received, "Discount /TDS": lr.discount, "Billing Balance": m.toCollect, "Vehicle No": truck?.number ?? "",
-    Freight: m.freight, Paid: lr.payMode === "topay" ? "TOPAY" : m.ownerPaid, Balance: m.toPayOwner,
+    Freight: m.freight, Paid: lr.payMode === "topay" ? "TOPAY" : m.ownerPaid,
+    Deductions: m.ownerDeducted, Balance: m.toPayOwner,
     "Owner/Brocker Name": owner?.name ?? "", "Owner/Brocker Number": owner?.phone ?? "", "Driver Name": driver?.name ?? "",
     "Driver No": driver?.phone ?? "", "Owner/Brocker PAN": owner?.pan ?? "", Status: STATUS_LABEL[lr.status],
   }
@@ -76,6 +78,9 @@ export async function parseExcel(file: File, fallback: Company | null, ensure: E
     const gst = str(r["GST No Billing Party"] ?? r["Billing Party GST No"]) || null
     const consigneeId = ensure("parties", consignee, billingParty === consignee ? { gst } : {})
     const consignorId = ensure("parties", consignor, billingParty === consignor ? { gst } : {})
+    // A billing party that is neither the consignor nor the consignee is its own party
+    const otherPayer = !!billingParty && billingParty !== consignor && billingParty !== consignee
+    const billToPartyId = otherPayer ? ensure("parties", billingParty, { gst }) : null
     const vehicle = str(r["Vehicle No"]).toUpperCase()
     const ownerName = str(r["Owner/Brocker Name"])
     const ownerId = ownerName ? ensure("owners", ownerName, { pan: str(r["Owner/Brocker PAN"]) || null, phone: str(r["Owner/Brocker Number"]) || null }) : null
@@ -87,7 +92,7 @@ export async function parseExcel(file: File, fallback: Company | null, ensure: E
     const received = num(r.Receipts), paid = topay ? 0 : num(r.Paid)
     lrs.push({
       company, lrNo, date, consignorId, consigneeId, from, to, material: str(r["Material Description"] ?? r[" Material Description "]),
-      billTo: billingParty === consignor ? "consignor" : "consignee", billAmount: num(r["Billing Amount"]), discount: num(r["Discount /TDS"]),
+      billTo: otherPayer ? "other" : billingParty === consignor ? "consignor" : "consignee", billToPartyId, billAmount: num(r["Billing Amount"]), discount: num(r["Discount /TDS"]),
       payMode: topay ? "topay" : "tbb",
       receipts: received ? [{ id: `imp${line}r`, date, amount: received, note: "Imported" }] : [],
       truckId: vehicle ? ensure("trucks", vehicle, { ownerId }) : null,

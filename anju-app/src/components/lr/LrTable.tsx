@@ -3,6 +3,7 @@ import { CompanyBadge, PaymentBadge, StatusBadge } from "@/components/common/bad
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { lrMoney } from "@/lib/calc"
 import { date, money } from "@/lib/format"
+import { billingPartyId } from "@/lib/lrForm"
 import type { Lr } from "@/lib/types"
 import { useLookups } from "@/store/selectors"
 
@@ -27,7 +28,7 @@ export function LrTable({ lrs }: { lrs: Lr[] }) {
         <TableBody>
           {lrs.map((lr) => {
             const m = lrMoney(lr)
-            const payer = look.party(lr.billTo === "consignee" ? lr.consigneeId : lr.consignorId)
+            const payer = look.party(billingPartyId(lr))
             return (
               <TableRow
                 key={lr.id}

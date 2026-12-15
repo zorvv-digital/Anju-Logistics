@@ -4,7 +4,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { date, money } from "@/lib/format"
-import type { Lr } from "@/lib/types"
+import { DEDUCTION_LABEL, type Lr } from "@/lib/types"
 import { useStore, type PaymentSide } from "@/store/useStore"
 import { PaymentDialog } from "./PaymentDialog"
 
@@ -22,7 +22,11 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
   const [open, setOpen] = useState(false)
   const addPayment = useStore((s) => s.addPayment)
   const removePayment = useStore((s) => s.removePayment)
+  const removeDeduction = useStore((s) => s.removeDeduction)
+  const restoreDeduction = useStore((s) => s.restoreDeduction)
   const payments = lr[side]
+  // Commission / damage deductions belong with the owner's payments
+  const deductions = side === "ownerPayments" && !blockedReason ? (lr.ownerDeductions ?? []) : []
 
   return (
     <Card>
@@ -45,10 +49,32 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
       <CardContent>
         {blockedReason ? (
           <p className="text-sm text-muted-foreground">{blockedReason}</p>
-        ) : payments.length === 0 ? (
+        ) : payments.length === 0 && deductions.length === 0 ? (
           <p className="text-sm text-muted-foreground">No payments yet.</p>
         ) : (
           <ul className="divide-y text-sm">
+            {deductions.map((d) => (
+              <li key={d.id} className="flex items-center justify-between gap-2 py-2">
+                <div>
+                  <p className="font-medium text-destructive tabular-nums">− {money(d.amount)} deducted</p>
+                  <p className="text-xs text-muted-foreground">
+                    {date(d.date)} · {DEDUCTION_LABEL[d.reason]}
+                    {d.note && ` — ${d.note}`}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Remove deduction"
+                  onClick={() => {
+                    removeDeduction(lr.id, d.id)
+                    toast("Deduction removed", { action: { label: "Undo", onClick: () => restoreDeduction(lr.id, d) } })
+                  }}
+                >
+                  <Trash2 />
+                </Button>
+              </li>
+            ))}
             {payments.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-2 py-2">
                 <div>

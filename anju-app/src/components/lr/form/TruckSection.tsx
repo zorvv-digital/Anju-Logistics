@@ -45,7 +45,7 @@ export function TruckSection({ draft, errors, set, ownerPaid }: SectionProps & {
             topay
               ? "To pay — the consignee pays the driver directly"
               : ownerPaid > 0
-                ? `${money(ownerPaid)} paid already — enter only a new amount`
+                ? `${money(ownerPaid)} paid or deducted already — enter only a new amount`
                 : "Advance or amount paid to the truck owner so far"
           }
         >
