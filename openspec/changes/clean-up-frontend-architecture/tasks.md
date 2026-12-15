@@ -34,7 +34,7 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 5. Folders
 
-- [ ] 5.1 Rename `anju-app/` to `frontend/` and update `.claude/launch.json`; verify the dev server starts
+- [x] 5.1 Rename `anju-app/` to `frontend/` and update `.claude/launch.json`; verify the dev server starts
 - [x] 5.2 Move the client files to `docs/client/`; verify nothing in the app refers to their old paths
 - [x] 5.3 Move source files into the new folders, changing only imports; verify all tests pass with only their imports changed
 

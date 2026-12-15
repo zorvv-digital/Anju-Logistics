@@ -20,9 +20,9 @@ export function CompanySummary({ company, totals }: { company: Company; totals: 
         </div>
       </div>
       <dl className="mt-5 grid grid-cols-3 gap-3">
-        <StatTile className="bg-white/70" label="Billed" value={moneyShort(totals.bill)} />
-        <StatTile className="bg-white/70" label="Freight" value={moneyShort(totals.freight)} />
-        <StatTile className="bg-white/70" label="Profit" value={moneyShort(totals.profit)} bad={totals.profit < 0} />
+        <StatTile className="bg-white/70 normal-nums" label="Billed" value={moneyShort(totals.bill)} />
+        <StatTile className="bg-white/70 normal-nums" label="Freight" value={moneyShort(totals.freight)} />
+        <StatTile className="bg-white/70 normal-nums" label="Profit" value={moneyShort(totals.profit)} bad={totals.profit < 0} />
       </dl>
     </div>
   )
