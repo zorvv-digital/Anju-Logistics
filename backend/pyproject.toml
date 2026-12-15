@@ -1,0 +1,22 @@
+[project]
+name = "anju-backend"
+version = "0.1.0"
+description = "API for Anju Logistics and Anju Roadways"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic",
+    "fastapi[standard]",
+    "psycopg[binary]",
+    "pydantic-settings",
+    "sqlalchemy>=2",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
