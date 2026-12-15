@@ -1,5 +1,5 @@
-import type { Db, MasterKind } from "@/domain/types"
-import { GST } from "@/domain/gst"
+import type { Db, MasterKind } from "./types"
+import { GST } from "./gst"
 
 export interface MasterField {
   key: string

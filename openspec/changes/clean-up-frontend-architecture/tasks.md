@@ -40,24 +40,24 @@ Every group ends with tests, type check, lint and build passing, and is its own 
 
 ## 6. Domain and lib
 
-- [ ] 6.1 Split types, labels, money, LR numbers, booking checks, settlement and analytics rules into small `domain/` files; verify the rule tests pass
-- [ ] 6.2 Write tests for one shared `parseAmount`, then use it in the booking form and pay dialog; verify the new and existing tests pass
-- [ ] 6.3 Move the settlement rules out of `SettleDialog` and the status dates out of the store, with tests first; verify the rules are tested without a screen
+- [x] 6.1 Split types, labels, money, LR numbers, booking checks, settlement and analytics rules into small `domain/` files; verify the rule tests pass
+- [x] 6.2 Write tests for one shared `parseAmount`, then use it in the booking form and pay dialog; verify the new and existing tests pass
+- [x] 6.3 Move the settlement rules out of `SettleDialog` and the status dates out of the store, with tests first; verify the rules are tested without a screen
 
 ## 7. API, store and services
 
-- [ ] 7.1 Write tests for `localDb` (load, upgrade, save, first visit, reset), then build it; verify the sample from 1.3 loads with nothing lost
-- [ ] 7.2 Write tests for the booking, master and session API, then build them; verify they pass
-- [ ] 7.3 Split the store into data and session, loaded once at startup by a provider; verify the app-data scenarios pass
-- [ ] 7.4 Write tests for each service (save booking, payments, deductions, status, location, settlement, add item, login, reset), then build them and switch the screens over; verify all tests pass
-- [ ] 7.5 Verify by search that only `api/` uses browser storage and no component changes the store directly
+- [x] 7.1 Write tests for `localDb` (load, upgrade, save, first visit, reset), then build it; verify the sample from 1.3 loads with nothing lost
+- [x] 7.2 Write tests for the booking, master and session API, then build them; verify they pass
+- [x] 7.3 Split the store into data and session, loaded once at startup by a provider; verify the app-data scenarios pass
+- [x] 7.4 Write tests for each service (save booking, payments, deductions, status, location, settlement, add item, login, reset), then build them and switch the screens over; verify all tests pass
+- [x] 7.5 Verify by search that only `api/` uses browser storage and no component changes the store directly
 
 ## 8. Screens
 
 - [ ] 8.1 Add the shared pieces listed in the design and replace the copies; verify all tests pass
-- [ ] 8.2 Split the analytics page into a period hook, filter, tiles, chart card and breakdown cards; verify its tests pass and each file is within 300 lines
-- [ ] 8.3 Split the pay dialog into a hook, trip row, deduction fields and summary; verify its tests pass and each file is within 300 lines
-- [ ] 8.4 Move the booking form logic into a hook; verify the page only arranges its sections and the form tests pass
+- [x] 8.2 Split the analytics page into a period hook, filter, tiles, chart card and breakdown cards; verify its tests pass and each file is within 300 lines
+- [x] 8.3 Split the pay dialog into a hook, trip row, deduction fields and summary; verify its tests pass and each file is within 300 lines
+- [x] 8.4 Move the booking form logic into a hook; verify the page only arranges its sections and the form tests pass
 - [ ] 8.5 Split `sidebar.tsx` and drop the unused parts; verify the menu works at phone and computer widths
 - [ ] 8.6 Load pages only when they are opened; verify the build makes a separate file for each page and the first download is smaller than today's 1.1 MB
 

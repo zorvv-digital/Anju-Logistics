@@ -1,11 +1,11 @@
 import { Field } from "@/components/common/Field"
-import { ComboField } from "@/features/masters/ComboField"
+import { ComboField } from "@/features/masters"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { money, text } from "@/lib/format"
 import { ownerBalance } from "@/domain/bookingForm"
-import { cn } from "@/lib/utils"
 import { useLookups } from "@/store/selectors"
+import { BalanceLeft } from "./BalanceText"
 import type { SectionProps } from "./types"
 
 export function TruckSection({ draft, errors, set, ownerPaid }: SectionProps & { ownerPaid: number }) {
@@ -60,9 +60,7 @@ export function TruckSection({ draft, errors, set, ownerPaid }: SectionProps & {
           />
         </Field>
         <Field label="Balance to pay owner" hint={topay ? undefined : "Freight − paid"}>
-          <p className={cn("flex h-8 items-center text-lg font-semibold tabular-nums", !topay && left > 0 && "text-destructive", !topay && left <= 0 && Number(draft.freight) > 0 && "text-emerald-600")}>
-            {topay ? "—" : money(Math.max(0, left))}
-          </p>
+          <BalanceLeft left={left} total={Number(draft.freight)} topay={topay} />
         </Field>
       </CardContent>
     </Card>

@@ -1,6 +1,6 @@
 import { date } from "@/lib/format"
 import type { Lr } from "@/domain/types"
-import type { Lookups } from "@/store/selectors"
+import type { Lookups } from "@/domain/lookups"
 import { BANKS, LETTERHEAD, Letterhead } from "./letterhead"
 
 function Line({ label, value }: { label: string; value: React.ReactNode }) {

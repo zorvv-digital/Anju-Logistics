@@ -1,7 +1,8 @@
 import { Badge } from "@/components/ui/badge"
 import type { LrMoney } from "@/domain/money"
 import { paymentState } from "@/domain/money"
-import { COMPANY_LABEL, STATUS_LABEL, type Company, type LrStatus } from "@/domain/types"
+import { COMPANY_LABEL, COMPANY_SHORT, STATUS_LABEL } from "@/domain/labels"
+import type { Company, LrStatus } from "@/domain/types"
 import { cn } from "@/lib/utils"
 
 const companyClass: Record<Company, string> = {
@@ -12,7 +13,7 @@ const companyClass: Record<Company, string> = {
 export function CompanyBadge({ company, short }: { company: Company; short?: boolean }) {
   return (
     <Badge variant="secondary" className={companyClass[company]}>
-      {short ? COMPANY_LABEL[company].replace("Anju ", "") : COMPANY_LABEL[company]}
+      {short ? COMPANY_SHORT[company] : COMPANY_LABEL[company]}
     </Badge>
   )
 }

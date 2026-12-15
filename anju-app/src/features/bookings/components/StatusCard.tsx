@@ -3,17 +3,17 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { date } from "@/lib/format"
-import { STATUS_LABEL, type Lr, type LrStatus } from "@/domain/types"
+import { STATUS_ORDER } from "@/domain/bookings"
+import { STATUS_LABEL } from "@/domain/labels"
+import type { Lr, LrStatus } from "@/domain/types"
 import { cn } from "@/lib/utils"
-import { useStore } from "@/store/useStore"
+import { setStatus } from "@/services/bookings"
 
-const ORDER: LrStatus[] = ["booked", "in_transit", "delivered"]
 const NEXT_LABEL: Partial<Record<LrStatus, string>> = { booked: "Mark loaded", in_transit: "Mark delivered" }
 
 export function StatusCard({ lr }: { lr: Lr }) {
-  const setStatus = useStore((s) => s.setStatus)
-  const at = ORDER.indexOf(lr.status)
-  const next = ORDER[at + 1]
+  const at = STATUS_ORDER.indexOf(lr.status)
+  const next = STATUS_ORDER[at + 1]
   const when: Record<LrStatus, string | null> = { booked: lr.date, in_transit: lr.loadedOn, delivered: lr.deliveredOn }
 
   return (
@@ -23,7 +23,7 @@ export function StatusCard({ lr }: { lr: Lr }) {
       </CardHeader>
       <CardContent className="space-y-4">
         <ol className="grid grid-cols-3 gap-2">
-          {ORDER.map((s, i) => (
+          {STATUS_ORDER.map((s, i) => (
             <li
               key={s}
               className={cn(
@@ -42,8 +42,8 @@ export function StatusCard({ lr }: { lr: Lr }) {
         <div className="flex flex-wrap gap-2">
           {next && (
             <Button
-              onClick={() => {
-                setStatus(lr.id, next)
+              onClick={async () => {
+                await setStatus(lr.id, next)
                 toast.success(STATUS_LABEL[next])
               }}
             >
@@ -51,7 +51,7 @@ export function StatusCard({ lr }: { lr: Lr }) {
             </Button>
           )}
           {at > 0 && (
-            <Button variant="ghost" onClick={() => setStatus(lr.id, ORDER[at - 1])}>
+            <Button variant="ghost" onClick={() => setStatus(lr.id, STATUS_ORDER[at - 1])}>
               Undo
             </Button>
           )}

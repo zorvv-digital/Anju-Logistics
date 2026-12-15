@@ -1,9 +1,8 @@
 import { useId, useMemo, useRef, useState } from "react"
 import { Input } from "@/components/ui/input"
+import { knownMaterials, matchMaterials } from "@/domain/materials"
 import { cn } from "@/lib/utils"
-import { useStore } from "@/store/useStore"
-
-const MAX = 6
+import { useData } from "@/store/dataStore"
 
 /**
  * Material box with suggestions from earlier bookings (most used first).
@@ -11,39 +10,19 @@ const MAX = 6
  * ↑/↓ pick another match, Enter also fills, Esc closes the list.
  */
 export function MaterialField({ id, value, onChange, invalid }: { id: string; value: string; onChange: (v: string) => void; invalid?: boolean }) {
-  const lrs = useStore((s) => s.lrs)
+  const lrs = useData((s) => s.lrs)
   const listId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
 
-  // Distinct materials, ranked by how often they were used, then how recently
-  const known = useMemo(() => {
-    const seen = new Map<string, { text: string; count: number; last: string }>()
-    for (const lr of lrs) {
-      const text = (lr.material ?? "").trim()
-      if (!text) continue
-      const key = text.toLowerCase()
-      const row = seen.get(key)
-      if (row) {
-        row.count++
-        if (lr.date > row.last) row.last = lr.date
-      } else seen.set(key, { text, count: 1, last: lr.date })
-    }
-    return [...seen.values()].sort((a, b) => b.count - a.count || b.last.localeCompare(a.last)).map((r) => r.text)
-  }, [lrs])
+  const known = useMemo(() => knownMaterials(lrs), [lrs])
+  const matches = useMemo(() => matchMaterials(known, value), [known, value])
 
-  const q = value.trim().toLowerCase()
-  const matches = useMemo(() => {
-    if (!q) return known.slice(0, MAX)
-    const starts = known.filter((m) => m.toLowerCase().startsWith(q) && m.toLowerCase() !== q)
-    const contains = known.filter((m) => !m.toLowerCase().startsWith(q) && m.toLowerCase().includes(q))
-    return [...starts, ...contains].slice(0, MAX)
-  }, [known, q])
-
+  const typed = value.trim() !== ""
   const showList = open && matches.length > 0
   // While typing, the top match is ready for Tab; on an empty box nothing is picked until ↑/↓
-  const current = showList ? (active >= 0 ? matches[active] : q ? matches[0] : undefined) : undefined
+  const current = showList ? (active >= 0 ? matches[active] : typed ? matches[0] : undefined) : undefined
   const ghost =
     current && value && current.toLowerCase().startsWith(value.toLowerCase()) ? current.slice(value.length) : ""
 
@@ -62,7 +41,7 @@ export function MaterialField({ id, value, onChange, invalid }: { id: string; va
       if (!matches.length) return
       e.preventDefault()
       setOpen(true)
-      const base = active >= 0 ? active : q ? 0 : -1
+      const base = active >= 0 ? active : typed ? 0 : -1
       const next = e.key === "ArrowDown" ? base + 1 : base - 1
       setActive((next + matches.length) % matches.length)
     } else if ((e.key === "Tab" && !e.shiftKey) || e.key === "Enter") {
@@ -117,7 +96,7 @@ export function MaterialField({ id, value, onChange, invalid }: { id: string; va
           role="listbox"
           className="absolute inset-x-0 top-full z-20 mt-1 max-h-60 overflow-auto rounded-lg border bg-popover p-1 text-sm shadow-md"
         >
-          {!q && <li className="px-2 py-1 text-xs text-muted-foreground">Used before</li>}
+          {!typed && <li className="px-2 py-1 text-xs text-muted-foreground">Used before</li>}
           {matches.map((m, i) => (
             <li
               key={m}

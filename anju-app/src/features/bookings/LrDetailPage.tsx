@@ -2,9 +2,9 @@ import { Pencil, Printer, Share2 } from "lucide-react"
 import { Link, useParams } from "react-router-dom"
 import { toast } from "sonner"
 import { CompanyBadge } from "@/components/common/badges"
+import { LrNotFound } from "@/components/common/LrNotFound"
 import { PageHeader } from "@/components/common/PageHeader"
-import { ErrorState } from "@/components/common/states"
-import { OwnerOnly } from "@/features/auth/OwnerOnly"
+import { OwnerOnly } from "@/features/auth"
 import { LocationCard } from "./components/LocationCard"
 import { PaymentCard } from "./components/PaymentCard"
 import { StatusCard } from "./components/StatusCard"
@@ -12,7 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { lrMoney } from "@/domain/money"
 import { date, money, text } from "@/lib/format"
-import { PAYMODE_LABEL } from "@/domain/types"
+import { PAYMODE_LABEL } from "@/domain/labels"
 import { useLookups, useLr } from "@/store/selectors"
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
@@ -29,9 +29,7 @@ export function LrDetailPage() {
   const lr = useLr(id)
   const look = useLookups()
 
-  if (!lr) {
-    return <ErrorState title="LR not found" message="It may have been deleted or the link is wrong." action={<Link to="/lr" className={buttonVariants({ variant: "outline" })}>Back to bookings</Link>} />
-  }
+  if (!lr) return <LrNotFound message="It may have been deleted or the link is wrong." />
 
   const m = lrMoney(lr)
   const truck = look.truck(lr.truckId)

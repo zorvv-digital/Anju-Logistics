@@ -1,25 +1,21 @@
-import { Search, SearchX } from "lucide-react"
+import { SearchX } from "lucide-react"
 import { useMemo } from "react"
-import { useLocation, useSearchParams } from "react-router-dom"
+import { useSearchParams } from "react-router-dom"
 import { PageHeader } from "@/components/common/PageHeader"
+import { SearchBox } from "@/components/common/SearchBox"
 import { EmptyState } from "@/components/common/states"
 import { LrTable } from "./components/LrTable"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { lrMoney } from "@/domain/money"
-import { PAGE_SEARCH_ID } from "@/lib/pageSearch"
+import { findBookings, type BookingFilter } from "@/domain/bookings"
 import { useCompanyLrs, useLookups } from "@/store/selectors"
-
-type Filter = "all" | "due" | "road" | "delivered"
 
 export function LrListPage() {
   const lrs = useCompanyLrs()
   const look = useLookups()
   const [params, setParams] = useSearchParams()
-  const location = useLocation()
   const q = params.get("q") ?? ""
-  const filter = (params.get("filter") ?? "all") as Filter
+  const filter = (params.get("filter") ?? "all") as BookingFilter
 
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -28,19 +24,7 @@ export function LrListPage() {
     setParams(next, { replace: true })
   }
 
-  const rows = useMemo(() => {
-    const needle = q.trim().toLowerCase()
-    return lrs
-      .filter((lr) => {
-        if (filter === "due" && lrMoney(lr).toCollect <= 0) return false
-        if (filter === "road" && lr.status !== "in_transit") return false
-        if (filter === "delivered" && lr.status !== "delivered") return false
-        if (!needle) return true
-        const hay = [lr.lrNo, lr.from, lr.to, lr.material, look.party(lr.consignorId)?.name, look.party(lr.consigneeId)?.name, look.truck(lr.truckId)?.number]
-        return hay.join(" ").toLowerCase().includes(needle)
-      })
-      .sort((a, b) => b.date.localeCompare(a.date) || b.lrNo - a.lrNo)
-  }, [lrs, q, filter, look])
+  const rows = useMemo(() => findBookings(lrs, q, filter, look), [lrs, q, filter, look])
 
   return (
     <>
@@ -49,19 +33,7 @@ export function LrListPage() {
         description={`${rows.length} of ${lrs.length} LRs`}
       />
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative min-w-56 flex-1">
-          <Search className="absolute top-3 left-3 size-4 text-muted-foreground" />
-          <Input
-            id={PAGE_SEARCH_ID}
-            aria-label="Search bookings"
-            className="h-10 rounded-full bg-card pl-9"
-            placeholder="Search LR no, party, place, truck…"
-            // The round search button in the top bar lands here with the box ready to type in
-            autoFocus={!!(location.state as { focusSearch?: boolean } | null)?.focusSearch}
-            value={q}
-            onChange={(e) => update("q", e.target.value)}
-          />
-        </div>
+        <SearchBox label="Search bookings" placeholder="Search LR no, party, place, truck…" value={q} onChange={(v) => update("q", v)} />
         <Tabs value={filter} onValueChange={(v) => update("filter", String(v))}>
           <TabsList>
             <TabsTrigger value="all">All</TabsTrigger>

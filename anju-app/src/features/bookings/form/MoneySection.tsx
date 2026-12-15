@@ -5,9 +5,10 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { money } from "@/lib/format"
 import { billBalance, margin } from "@/domain/bookingForm"
-import { PAYMODE_LABEL, type PayMode } from "@/domain/types"
-import { cn } from "@/lib/utils"
+import { PAYMODE_LABEL } from "@/domain/labels"
+import type { PayMode } from "@/domain/types"
 import { useIsOwner } from "@/store/selectors"
+import { BalanceLeft, BalanceText } from "./BalanceText"
 import type { SectionProps } from "./types"
 
 const modes = (Object.keys(PAYMODE_LABEL) as PayMode[]).map((value) => ({ value, label: PAYMODE_LABEL[value] }))
@@ -60,15 +61,11 @@ export function MoneySection({ draft, errors, set, received }: SectionProps & { 
           />
         </Field>
         <Field label="Balance to collect" hint={topay ? undefined : "Bill − discount − receipts"}>
-          <p className={cn("flex h-8 items-center text-lg font-semibold tabular-nums", !topay && left > 0 && "text-destructive", !topay && left <= 0 && Number(draft.billAmount) > 0 && "text-emerald-600")}>
-            {topay ? "—" : money(Math.max(0, left))}
-          </p>
+          <BalanceLeft left={left} total={Number(draft.billAmount)} topay={topay} />
         </Field>
         {isOwner && (
           <Field label="Margin" hint="Bill − discount − freight. Only the owner sees this.">
-            <p className={cn("flex h-8 items-center text-lg font-semibold tabular-nums", m < 0 ? "text-destructive" : "text-emerald-600")}>
-              {money(m)}
-            </p>
+            <BalanceText amount={m} tone={m < 0 ? "due" : "settled"} />
           </Field>
         )}
         <Field label="Notes (optional)" htmlFor="remarks" className="sm:col-span-2">

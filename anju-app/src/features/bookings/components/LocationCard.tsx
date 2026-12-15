@@ -7,14 +7,13 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import type { Lr } from "@/domain/types"
-import { useStore } from "@/store/useStore"
+import { addLocation } from "@/services/bookings"
 
 /**
  * Demo of truck tracking. The real version gets the driver's phone location every 3–5 hours
  * from the shared link; here the update is typed in by hand.
  */
 export function LocationCard({ lr }: { lr: Lr }) {
-  const addLocation = useStore((s) => s.addLocation)
   const [open, setOpen] = useState(false)
   const [place, setPlace] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -29,9 +28,9 @@ export function LocationCard({ lr }: { lr: Lr }) {
     }
   }
 
-  const save = () => {
+  const save = async () => {
     if (!place.trim()) return setError("Enter where the truck is")
-    addLocation(lr.id, place.trim())
+    await addLocation(lr.id, place.trim())
     setPlace("")
     setOpen(false)
   }

@@ -3,14 +3,16 @@ import { Field } from "@/components/common/Field"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { money, today } from "@/lib/format"
+import type { NewPayment } from "@/domain/types"
+import { today } from "@/lib/dates"
+import { money } from "@/lib/format"
 
 interface Props {
   open: boolean
   onOpenChange: (o: boolean) => void
   title: string
   balance: number
-  onSave: (p: { amount: number; date: string; note: string | null }) => void
+  onSave: (p: NewPayment) => void
 }
 
 /** Add one payment (received from party, or paid to owner). Any number of these per LR. */

@@ -3,7 +3,7 @@ import { CompanyBadge, PaymentBadge, StatusBadge } from "@/components/common/bad
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { lrMoney } from "@/domain/money"
 import { date, money } from "@/lib/format"
-import { billingPartyId } from "@/domain/bookingForm"
+import { billingPartyId } from "@/domain/bookings"
 import type { Lr } from "@/domain/types"
 import { useLookups } from "@/store/selectors"
 

@@ -1,7 +1,8 @@
-import { date, inWords, money } from "@/lib/format"
-import { billingPartyId } from "@/domain/bookingForm"
+import { date, money } from "@/lib/format"
+import { inWords } from "@/lib/inWords"
+import { billingPartyId } from "@/domain/bookings"
 import type { Lr } from "@/domain/types"
-import type { Lookups } from "@/store/selectors"
+import type { Lookups } from "@/domain/lookups"
 import { BANKS, LETTERHEAD, Letterhead } from "./letterhead"
 
 const MODE = { tbb: "TBB", topay: "TOPAY", paid: "PAID" }

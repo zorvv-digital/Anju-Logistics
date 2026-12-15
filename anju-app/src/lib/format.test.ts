@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest"
-import { date, inWords, localIso, money, moneyShort, text, today, uid } from "./format"
-import { GST, normalizeGst } from "@/domain/gst"
+import { localIso, today } from "./dates"
+import { date, money, moneyShort, text } from "./format"
+import { inWords } from "./inWords"
 
 describe("Amount in words", () => {
   test.each([
@@ -41,16 +42,4 @@ describe("dates", () => {
 
 test("blank text shows a dash", () => {
   expect([text("a"), text("  "), text(null)]).toEqual(["a", "—", "—"])
-})
-
-test("ids are different each time", () => {
-  expect(new Set(Array.from({ length: 50 }, () => uid("lr"))).size).toBe(50)
-  expect(uid("lr")).toMatch(/^lr/)
-})
-
-test("GST numbers are tidied and checked", () => {
-  expect(normalizeGst(" 32alipp 8511g1z6 ")).toBe("32ALIPP8511G1Z6")
-  expect(GST[0].test("32ALIPP8511G1Z6")).toBe(true)
-  expect(GST[0].test("32AL1PP8511G1ZG")).toBe(false)
-  expect(GST[0].test("32ALIPP8511G1Z")).toBe(false)
 })

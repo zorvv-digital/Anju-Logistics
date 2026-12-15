@@ -4,7 +4,7 @@ import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
 } from "@/components/ui/sidebar"
-import { useStore } from "@/store/useStore"
+import { useSession } from "@/store/sessionStore"
 
 const NAV = [
   { to: "/", label: "Home", icon: Home },
@@ -18,7 +18,7 @@ const NAV = [
 export function AppSidebar() {
   const { pathname } = useLocation()
   const { setOpenMobile } = useSidebar()
-  const role = useStore((s) => s.role)
+  const role = useSession((s) => s.role)
 
   const active = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to))
 

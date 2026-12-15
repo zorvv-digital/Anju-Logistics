@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import { makeLr, payment } from "@/test/fixtures"
-import { byCompany, fillInOrder, lrMoney, nextLrNo, oldestFirst, ownerDues, paymentState, totals } from "./money"
+import { lrMoney, paymentState, totals } from "./money"
 
 const deduction = (amount: number) => ({ id: "d", date: "2026-09-18", amount, reason: "commission" as const, note: null })
 
@@ -48,51 +48,6 @@ describe("Totals cover the chosen bookings", () => {
     })
   })
   test("no bookings", () => expect(totals([])).toMatchObject({ count: 0, bill: 0, profit: 0 }))
-  test("one company or all", () => {
-    expect(byCompany(lrs, "roadways").map((l) => l.id)).toEqual(["y"])
-    expect(byCompany(lrs, "all")).toHaveLength(2)
-  })
-})
-
-describe("LR numbers run separately per company", () => {
-  test("Company already has bookings", () => {
-    expect(nextLrNo([makeLr({ lrNo: 889 }), makeLr({ lrNo: 700 }), makeLr({ company: "roadways", lrNo: 4000 })], "logistics")).toBe(890)
-  })
-  test("Company has no bookings", () => {
-    expect(nextLrNo([], "logistics")).toBe(1)
-    expect(nextLrNo([], "roadways")).toBe(3001)
-  })
-})
-
-describe("One balance per truck owner", () => {
-  const paid = { ownerPayments: [payment("p", 83000)] }
-  test("Trips in both companies", () => {
-    const dues = ownerDues([makeLr(paid), makeLr({ ...paid, id: "y", company: "roadways" })], () => "o1")
-    expect([...dues.keys()]).toEqual(["o1"])
-    expect(dues.get("o1")).toMatchObject({ due: 4000, freight: 170000, paid: 166000 })
-  })
-  test("Figures add up", () => {
-    const settled = makeLr({ id: "done", ownerPayments: [payment("p", 85000)] })
-    const d = ownerDues([makeLr({ ownerPayments: [payment("p", 50000)], ownerDeductions: [deduction(1000)] }), settled], () => "o1").get("o1")!
-    expect(d.lrs.map((l) => l.id)).toEqual(["lr-x"])
-    expect(d.freight - d.paid - d.deducted).toBe(d.due)
-    expect(d.due).toBe(34000)
-  })
-  test("trips whose truck has no owner are left out", () => {
-    expect(ownerDues([makeLr()], () => null).size).toBe(0)
-  })
-})
-
-describe("A total is spread over trips oldest first", () => {
-  test("Part payment", () => {
-    expect(fillInOrder([85000, 85000], 100000)).toEqual([85000, 15000])
-    expect(oldestFirst([makeLr({ id: "new", date: "2026-09-20" }), makeLr({ id: "b", lrNo: 2, date: "2026-09-01" }), makeLr({ id: "a", date: "2026-09-01" })]).map((l) => l.id)).toEqual(["a", "b", "new"])
-  })
-  test("never more than each trip can take", () => {
-    expect(fillInOrder([100, 50, 80], 120)).toEqual([100, 20, 0])
-    expect(fillInOrder([100, 50], 500)).toEqual([100, 50])
-    expect(fillInOrder([0.1, 0.2], 0.3)).toEqual([0.1, 0.2])
-  })
 })
 
 test("payment state for the badge", () => {

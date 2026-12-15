@@ -2,7 +2,8 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import App from "@/app/App"
 import type { Company, Db, Role } from "@/domain/types"
-import { useStore } from "@/store/useStore"
+import { useData } from "@/store/dataStore"
+import { useSession } from "@/store/sessionStore"
 import { makeDb } from "./fixtures"
 
 /** Where and how the app keeps its data. Must stay the same so nobody loses their bookings. */
@@ -21,13 +22,10 @@ export const savedLr = (id: string) => saved().lrs.find((l) => l.id === id)!
 
 export const putSaved = (state: Partial<SavedState>, version = 4) => localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, version }))
 
-/** Load the app's data the way a fresh page load would. */
-export async function loadData() {
-  const entry = localStorage.getItem(STORAGE_KEY)
-  useStore.setState(useStore.getInitialState(), true) // this writes to storage, so put the entry back after
-  if (entry) localStorage.setItem(STORAGE_KEY, entry)
-  else localStorage.removeItem(STORAGE_KEY)
-  await useStore.persist.rehydrate()
+/** Forget what is in memory, the way closing the page would. Storage stays. */
+function closePage() {
+  useData.setState(useData.getInitialState(), true)
+  useSession.setState(useSession.getInitialState(), true)
 }
 
 interface Options {
@@ -44,7 +42,7 @@ export async function openApp(path: string, { role = "owner", company = "all", d
 
 /** Open the app with whatever is already in storage. */
 export async function reopenApp(path: string) {
-  await loadData()
+  closePage()
   window.history.replaceState(null, "", path)
   const user = userEvent.setup()
   const view = render(<App />)
@@ -53,7 +51,7 @@ export async function reopenApp(path: string) {
 
 /** Pick from one of our searchable dropdowns. */
 export async function pick(user: ReturnType<typeof userEvent.setup>, label: string, option: string) {
-  await user.click(screen.getByLabelText(label))
+  await user.click(await screen.findByLabelText(label))
   await user.click(await screen.findByRole("option", { name: option }))
 }
 

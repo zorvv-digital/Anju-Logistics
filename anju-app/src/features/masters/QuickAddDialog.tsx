@@ -4,10 +4,11 @@ import { Field } from "@/components/common/Field"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { labelOf, MASTER, validateMaster } from "@/domain/masters"
 import type { MasterKind } from "@/domain/types"
-import { useStore } from "@/store/useStore"
+import { addMaster } from "@/services/masters"
+import { useData } from "@/store/dataStore"
 import { ComboField } from "./ComboField"
-import { labelOf, MASTER, validateMaster } from "./masterConfig"
 
 interface Props {
   kind: MasterKind
@@ -20,8 +21,7 @@ interface Props {
 /** Popup to add a new party / truck / owner / driver / place without leaving the form. */
 export function QuickAddDialog({ kind, open, initial, onOpenChange, onCreated }: Props) {
   const cfg = MASTER[kind]
-  const items = useStore((s) => s[kind])
-  const addMaster = useStore((s) => s.addMaster)
+  const items = useData((s) => s[kind])
   const primary = cfg.fields[0]
   const [values, setValues] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -42,7 +42,7 @@ export function QuickAddDialog({ kind, open, initial, onOpenChange, onCreated }:
     onOpenChange(o)
   }
 
-  const save = () => {
+  const save = async () => {
     const all = { ...startValues(), ...values }
     const errs = validateMaster(kind, all, items.map((i) => labelOf(kind, i)))
     setErrors(errs)
@@ -50,7 +50,7 @@ export function QuickAddDialog({ kind, open, initial, onOpenChange, onCreated }:
     const clean = Object.fromEntries(
       cfg.fields.map((f) => [f.key, all[f.key]?.trim().replace(f.upper ? /\s/g : /^$/, "") || null]),
     )
-    const id = addMaster(kind, clean as never)
+    const id = await addMaster(kind, clean as never)
     toast.success(`${cfg.noun[0].toUpperCase()}${cfg.noun.slice(1)} added`)
     onCreated(id)
     close(false)

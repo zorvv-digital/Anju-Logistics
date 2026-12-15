@@ -5,18 +5,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import type { Role } from "@/domain/types"
-import { useStore } from "@/store/useStore"
-
-// ponytail: demo-only logins in the browser. Real auth comes with the backend.
-const USERS: Record<string, { pin: string; role: Role; name: string }> = {
-  owner: { pin: "1111", role: "owner", name: "Owner" },
-  accounts: { pin: "2222", role: "accountant", name: "Accountant" },
-}
+import { DEMO_LOGINS, login } from "@/services/session"
+import { useSession } from "@/store/sessionStore"
 
 export function LoginPage() {
-  const role = useStore((s) => s.role)
-  const login = useStore((s) => s.login)
+  const role = useSession((s) => s.role)
   const navigate = useNavigate()
   const [user, setUser] = useState("")
   const [pin, setPin] = useState("")
@@ -24,12 +17,10 @@ export function LoginPage() {
 
   if (role) return <Navigate to="/" replace />
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const u = USERS[user.trim().toLowerCase()]
     if (!user.trim() || !pin) return setError("Enter username and PIN")
-    if (!u || u.pin !== pin) return setError("Wrong username or PIN")
-    login(u.role, u.name)
+    if (!(await login(user, pin))) return setError("Wrong username or PIN")
     navigate("/")
   }
 
@@ -56,9 +47,9 @@ export function LoginPage() {
             </Field>
             <Button type="submit">Sign in</Button>
             <div className="grid grid-cols-2 gap-2">
-              {Object.entries(USERS).map(([key, u]) => (
-                <Button key={key} type="button" variant="outline" size="sm" onClick={() => { setUser(key); setPin(u.pin); setError(null) }}>
-                  Demo: {u.name}
+              {DEMO_LOGINS.map((u) => (
+                <Button key={u.username} type="button" variant="outline" size="sm" onClick={() => { setUser(u.username); setPin(u.pin); setError(null) }}>
+                  Demo: {u.userName}
                 </Button>
               ))}
             </div>

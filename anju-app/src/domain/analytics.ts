@@ -1,5 +1,5 @@
+import { addDays, localIso, parseIso } from "@/lib/dates"
 import { totals, type Totals } from "./money"
-import { localIso } from "@/lib/format"
 import type { Lr } from "./types"
 
 /** "all" = every booking; weekly / monthly / yearly browse one period at a time; "custom" is any from–to range. */
@@ -17,12 +17,6 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 
-/** Local-time date from YYYY-MM-DD (new Date("2026-09-01") would be UTC). */
-export const parseIso = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number)
-  return new Date(y, m - 1, d)
-}
-const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 export const daysIn = (r: Range) => Math.round((parseIso(r.to).getTime() - parseIso(r.from).getTime()) / 864e5) + 1
 
 /** The week (Mon–Sun), month or year that contains the anchor date. */

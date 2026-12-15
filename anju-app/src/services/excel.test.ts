@@ -1,17 +1,14 @@
 import { describe, expect, test, vi } from "vitest"
 import * as XLSX from "xlsx"
+import { makeLookups } from "@/domain/lookups"
+import { COLUMNS, toRow } from "@/domain/sheet"
 import { makeDb } from "@/test/fixtures"
-import type { Lookups } from "@/store/selectors"
-import { COLUMNS, downloadExcel, toRow } from "./excel"
+import { downloadExcel } from "./excel"
 
 vi.mock("xlsx", async (load) => ({ ...(await load<typeof XLSX>()), writeFile: vi.fn() }))
 
 const db = makeDb()
-const find = <T extends { id: string }>(xs: T[]) => (id: string | null) => xs.find((x) => x.id === id) ?? null
-const look: Lookups = {
-  party: find(db.parties), truck: find(db.trucks), owner: find(db.owners), driver: find(db.drivers),
-  ownerOfTruck: (id) => db.trucks.find((t) => t.id === id)?.ownerId ?? null,
-}
+const look = makeLookups(db)
 const row = (id: string) => toRow(db.lrs.find((l) => l.id === id)!, look)
 
 describe("Sheet view matches the client's Excel", () => {

@@ -1,9 +1,8 @@
 import { describe, expect, test } from "vitest"
-import { GOOD_GST, makeLr, OTHER_GST, payment } from "@/test/fixtures"
+import { GOOD_GST, makeLr, OTHER_GST } from "@/test/fixtures"
 import { TODAY } from "@/test/setup"
-import { lrMoney } from "./money"
-import { billingPartyId, draftFromLr, draftToLr, emptyDraft, margin, validateLr, type LrDraft } from "./bookingForm"
-import type { Lr } from "./types"
+import { billingPartyId } from "./bookings"
+import { draftFromLr, emptyDraft, margin, validateLr, toBookingInput, type LrDraft } from "./bookingForm"
 
 const free = () => false
 /** A new booking with everything filled in correctly. Override what a test cares about. */
@@ -11,8 +10,6 @@ const draft = (over: Partial<LrDraft> = {}): LrDraft => ({
   ...emptyDraft("logistics", 900), consignorId: "p1", consigneeId: "p2", from: "Vadodara", to: "Cochin", material: "Nets",
   billAmount: "90000", truckId: "t1", freight: "85000", ...over,
 })
-/** Save the form the way the app does. */
-const save = (d: LrDraft, existing: Lr | null = null) => draftToLr(d, existing) as Lr
 
 describe("New booking form", () => {
   test("starts on today, to be billed, with the consignee paying", () => {
@@ -78,14 +75,14 @@ describe("Billing party can be the consignor, the consignee or another party", (
     expect(billingPartyId({ ...parties, billTo: "consignor" })).toBe("p1")
     expect(billingPartyId({ ...parties, billTo: "consignee" })).toBe("p2")
     expect(billingPartyId({ ...parties, billTo: "other" })).toBe("p5")
-    expect(save(draft({ billTo: "other", billToPartyId: "p5" })).billToPartyId).toBe("p5")
+    expect(toBookingInput(draft({ billTo: "other", billToPartyId: "p5" })).billToPartyId).toBe("p5")
   })
   test("Another party not chosen", () => {
     expect(validateLr(draft({ billTo: "other" }), free).billToPartyId).toMatch(/Choose the billing party/)
     expect(billingPartyId({ ...parties, billToPartyId: undefined, billTo: "other" })).toBeNull()
   })
   test("a party left over from an earlier choice is dropped", () => {
-    expect(save(draft({ billTo: "consignee", billToPartyId: "p5" })).billToPartyId).toBeNull()
+    expect(toBookingInput(draft({ billTo: "consignee", billToPartyId: "p5" })).billToPartyId).toBeNull()
   })
 })
 
@@ -99,43 +96,4 @@ describe("Billing party GST is remembered", () => {
   })
 })
 
-describe("Saving the form", () => {
-  test("a new booking starts as booked with its first payments", () => {
-    const lr = save(draft({ material: " Nets ", remarks: "  ", receipt: "1000", paid: "2000", discount: "500" }))
-    expect(lr).toMatchObject({ lrNo: 900, material: "Nets", remarks: null, billAmount: 90000, discount: 500, freight: 85000, status: "booked", includedIn: null })
-    expect(lr.receipts).toMatchObject([{ amount: 1000, date: TODAY, note: "Received at booking" }])
-    expect(lr.ownerPayments).toMatchObject([{ amount: 2000, date: TODAY, note: "Paid at booking" }])
-  })
-  test("to-pay bookings record no payments", () => {
-    const lr = save(draft({ payMode: "topay", receipt: "1000", paid: "2000" }))
-    expect([lr.receipts, lr.ownerPayments]).toEqual([[], []])
-  })
-  test("margin is bill less discount less freight", () => expect(margin(draft({ discount: "1000" }))).toBe(4000))
-})
-
-describe("Editing a booking keeps its history", () => {
-  const old = makeLr({
-    receipts: [payment("r1", 50000)], ownerPayments: [payment("o1", 80000)], includedIn: 884, status: "delivered",
-    loadedOn: "2026-09-18", deliveredOn: "2026-09-20", remarks: "Handle with care", locations: [{ id: "l", at: "2026-09-19T00:00:00Z", place: "Mangalore" }],
-  })
-  const edit = (lr: Lr, over: Partial<LrDraft> = {}) => save({ ...draftFromLr(lr, () => ""), ...over }, lr)
-
-  test("unchanged save keeps receipts, owner payments, status, dates and locations", () => expect(edit(old)).toEqual(old))
-  test("New receipt while editing", () => {
-    const lr = edit(old, { receipt: "1000", paid: "500" })
-    expect(lr.receipts.map((r) => [r.amount, r.note])).toEqual([[50000, null], [1000, "Receipt"]])
-    expect(lr.ownerPayments.map((r) => [r.amount, r.note])).toEqual([[80000, null], [500, "Paid"]])
-    expect(lrMoney(lr)).toMatchObject({ toCollect: 39000, toPayOwner: 4500 })
-  })
-})
-
-// Editing used to drop the deductions, so the owner was owed the money again
-test("Saved with no changes: deductions stay and the owner's balance does not move", () => {
-  const old = makeLr({
-    ownerPayments: [payment("o1", 50000)],
-    ownerDeductions: [{ id: "d1", date: "2026-09-19", amount: 5000, reason: "damages", note: null }],
-  })
-  const after = save(draftFromLr(old, () => ""), old)
-  expect(after.ownerDeductions).toEqual(old.ownerDeductions)
-  expect(lrMoney(after)).toEqual(lrMoney(old))
-})
+test("margin is bill less discount less freight", () => expect(margin(draft({ discount: "1000" }))).toBe(4000))

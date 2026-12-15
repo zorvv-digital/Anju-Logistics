@@ -5,14 +5,14 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useStore } from "@/store/useStore"
+import { resetDemo } from "@/services/appData"
+import { logout } from "@/services/session"
+import { useSession } from "@/store/sessionStore"
 
 /** Profile pill in the top bar: who is logged in, plus reset / log out. */
 export function UserMenu() {
-  const userName = useStore((s) => s.userName) ?? "User"
-  const role = useStore((s) => s.role)
-  const logout = useStore((s) => s.logout)
-  const resetDemo = useStore((s) => s.resetDemo)
+  const userName = useSession((s) => s.userName) ?? "User"
+  const role = useSession((s) => s.role)
   const roleLabel = role === "owner" ? "Owner" : "Accountant"
 
   return (
@@ -37,8 +37,8 @@ export function UserMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="rounded-lg px-2 py-1.5"
-          onClick={() => {
-            resetDemo()
+          onClick={async () => {
+            await resetDemo()
             toast.success("Demo data reset")
           }}
         >

@@ -1,27 +1,22 @@
 import { Plus, Search } from "lucide-react"
-import { Link, Navigate, Outlet, useLocation } from "react-router-dom"
+import { Link, Outlet, useLocation } from "react-router-dom"
 import { PAGE_SEARCH_ID } from "@/lib/pageSearch"
-import { CompanySwitch } from "./CompanySwitch"
 import { ErrorBoundary } from "@/components/common/ErrorBoundary"
-import { LoadingState } from "@/components/common/states"
+import { CompanyTabs } from "@/components/common/CompanyTabs"
 import { buttonVariants } from "@/components/ui/button"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { useHydrated } from "@/store/useHydrated"
-import { useStore } from "@/store/useStore"
+import { setCompany } from "@/services/session"
+import { useSession } from "@/store/sessionStore"
 import { AppSidebar } from "./AppSidebar"
 import { UserMenu } from "./UserMenu"
 
 /** Logged-in layout: sidebar, top bar with company switch, and the page. */
 export function AppShell() {
-  const hydrated = useHydrated()
-  const role = useStore((s) => s.role)
+  const company = useSession((s) => s.company)
   const { pathname } = useLocation()
   // Search button: truck owners on the Truck owners page, bookings everywhere else
   const onOwners = pathname.startsWith("/owners")
   const searchLabel = onOwners ? "Search truck owners" : "Search bookings"
-
-  if (!hydrated) return <LoadingState />
-  if (!role) return <Navigate to="/login" replace />
 
   return (
     <SidebarProvider>
@@ -31,7 +26,7 @@ export function AppShell() {
         <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 bg-background/85 px-4 py-3 backdrop-blur md:px-6 print:hidden">
           <SidebarTrigger className="size-10 rounded-full bg-card shadow-xs ring-1 ring-black/[0.06]" />
           <div className="order-last w-full sm:order-none sm:w-auto">
-            <CompanySwitch />
+            <CompanyTabs withBoth value={company} onChange={setCompany} />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <Link

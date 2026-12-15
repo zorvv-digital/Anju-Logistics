@@ -1,11 +1,11 @@
+import { CompanyTabs } from "@/components/common/CompanyTabs"
 import { Field } from "@/components/common/Field"
 import { SimpleSelect } from "@/components/common/SimpleSelect"
-import { ComboField } from "@/features/masters/ComboField"
+import { ComboField } from "@/features/masters"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { normalizeGst } from "@/domain/gst"
-import { billingPartyId } from "@/domain/bookingForm"
+import { billingPartyId } from "@/domain/bookings"
 import type { BillTo, Company } from "@/domain/types"
 import { useLookups } from "@/store/selectors"
 import { MaterialField } from "./MaterialField"
@@ -33,12 +33,7 @@ export function ShipmentSection({ draft, errors, set, onCompany }: SectionProps 
       </CardHeader>
       <CardContent className="grid gap-4 sm:grid-cols-2">
         <Field label="Company" className="sm:col-span-2">
-          <Tabs value={draft.company} onValueChange={(v) => onCompany(v as Company)}>
-            <TabsList>
-              <TabsTrigger value="logistics" disabled={!!draft.id} className="data-active:bg-primary data-active:text-primary-foreground">Anju Logistics</TabsTrigger>
-              <TabsTrigger value="roadways" disabled={!!draft.id} className="data-active:bg-navy data-active:text-white">Anju Roadways</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <CompanyTabs value={draft.company} onChange={onCompany} disabled={!!draft.id} />
         </Field>
         <Field label="LR number" htmlFor="lrNo" error={errors.lrNo} hint="Filled in automatically">
           <Input id="lrNo" inputMode="numeric" value={draft.lrNo} aria-invalid={!!errors.lrNo} onChange={(e) => set("lrNo", e.target.value)} />

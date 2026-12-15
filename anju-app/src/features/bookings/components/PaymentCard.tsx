@@ -1,12 +1,14 @@
-import { Plus, Trash2 } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { DEDUCTION_LABEL } from "@/domain/labels"
+import type { Lr, PaymentSide } from "@/domain/types"
 import { date, money } from "@/lib/format"
-import { DEDUCTION_LABEL, type Lr } from "@/domain/types"
-import { useStore, type PaymentSide } from "@/store/useStore"
+import { addPayment, removeDeduction, removePayment, restoreDeduction } from "@/services/bookings"
 import { PaymentDialog } from "./PaymentDialog"
+import { PaymentRow } from "./PaymentRow"
 
 interface Props {
   lr: Lr
@@ -20,10 +22,6 @@ interface Props {
 
 export function PaymentCard({ lr, side, title, total, balance, blockedReason }: Props) {
   const [open, setOpen] = useState(false)
-  const addPayment = useStore((s) => s.addPayment)
-  const removePayment = useStore((s) => s.removePayment)
-  const removeDeduction = useStore((s) => s.removeDeduction)
-  const restoreDeduction = useStore((s) => s.restoreDeduction)
   const payments = lr[side]
   // Commission / damage deductions belong with the owner's payments
   const deductions = side === "ownerPayments" && !blockedReason ? (lr.ownerDeductions ?? []) : []
@@ -54,48 +52,24 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
         ) : (
           <ul className="divide-y text-sm">
             {deductions.map((d) => (
-              <li key={d.id} className="flex items-center justify-between gap-2 py-2">
-                <div>
-                  <p className="font-medium text-destructive tabular-nums">− {money(d.amount)} deducted</p>
-                  <p className="text-xs text-muted-foreground">
-                    {date(d.date)} · {DEDUCTION_LABEL[d.reason]}
-                    {d.note && ` — ${d.note}`}
-                  </p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Remove deduction"
-                  onClick={() => {
-                    removeDeduction(lr.id, d.id)
-                    toast("Deduction removed", { action: { label: "Undo", onClick: () => restoreDeduction(lr.id, d) } })
-                  }}
-                >
-                  <Trash2 />
-                </Button>
-              </li>
+              <PaymentRow
+                key={d.id}
+                kind="Deduction"
+                amount={`− ${money(d.amount)} deducted`}
+                details={`${date(d.date)} · ${DEDUCTION_LABEL[d.reason]}${d.note ? ` — ${d.note}` : ""}`}
+                onRemove={() => removeDeduction(lr.id, d.id)}
+                onUndo={() => restoreDeduction(lr.id, d)}
+              />
             ))}
             {payments.map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-2 py-2">
-                <div>
-                  <p className="font-medium tabular-nums">{money(p.amount)}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {date(p.date)}
-                    {p.note && ` · ${p.note}`}
-                  </p>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Remove payment"
-                  onClick={() => {
-                    removePayment(lr.id, side, p.id)
-                    toast("Payment removed", { action: { label: "Undo", onClick: () => addPayment(lr.id, side, p) } })
-                  }}
-                >
-                  <Trash2 />
-                </Button>
-              </li>
+              <PaymentRow
+                key={p.id}
+                kind="Payment"
+                amount={money(p.amount)}
+                details={`${date(p.date)}${p.note ? ` · ${p.note}` : ""}`}
+                onRemove={() => removePayment(lr.id, side, p.id)}
+                onUndo={() => addPayment(lr.id, side, p)}
+              />
             ))}
           </ul>
         )}
@@ -105,8 +79,8 @@ export function PaymentCard({ lr, side, title, total, balance, blockedReason }: 
         onOpenChange={setOpen}
         title={title}
         balance={balance}
-        onSave={(p) => {
-          addPayment(lr.id, side, p)
+        onSave={async (p) => {
+          await addPayment(lr.id, side, p)
           toast.success("Payment saved")
         }}
       />

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { labelOf, validateMaster } from "./masterConfig"
+import { labelOf, validateMaster } from "./masters"
 
 describe("New items are checked", () => {
   test("Required details missing", () => {

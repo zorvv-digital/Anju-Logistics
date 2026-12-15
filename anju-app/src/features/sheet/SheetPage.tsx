@@ -4,17 +4,18 @@ import { PageHeader } from "@/components/common/PageHeader"
 import { EmptyState } from "@/components/common/states"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { COLUMNS, downloadExcel, toRow } from "@/services/excel"
-import { today } from "@/lib/format"
+import { COLUMNS, toRow } from "@/domain/sheet"
+import { downloadExcel } from "@/services/excel"
+import { today } from "@/lib/dates"
 import { useCompanyLrs, useLookups } from "@/store/selectors"
-import { useStore } from "@/store/useStore"
+import { useSession } from "@/store/sessionStore"
 
 const MONEY_COLS = new Set(["Billing Amount", "Receipts", "Discount /TDS", "Billing Balance", "Freight", "Paid", "Balance"])
 
 export function SheetPage() {
   const lrs = useCompanyLrs()
   const look = useLookups()
-  const company = useStore((s) => s.company)
+  const company = useSession((s) => s.company)
 
   const rows = useMemo(() => [...lrs].sort((a, b) => a.date.localeCompare(b.date)).map((l) => toRow(l, look)), [lrs, look])
 

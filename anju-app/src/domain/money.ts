@@ -1,6 +1,6 @@
-import type { Company, DeductionReason, Lr } from "./types"
+import type { Lr } from "./types"
 
-const sum = (ps: { amount: number }[] = []) => ps.reduce((t, p) => t + p.amount, 0)
+export const sum = (ps: { amount: number }[] = []) => ps.reduce((t, p) => t + p.amount, 0)
 
 export interface LrMoney {
   bill: number
@@ -52,63 +52,7 @@ export function totals(lrs: Lr[]): Totals {
   return t
 }
 
-export function byCompany(lrs: Lr[], company: Company | "all") {
-  return company === "all" ? lrs : lrs.filter((l) => l.company === company)
-}
-
-export function nextLrNo(lrs: Lr[], company: Company) {
-  const nums = lrs.filter((l) => l.company === company).map((l) => l.lrNo)
-  return nums.length ? Math.max(...nums) + 1 : company === "logistics" ? 1 : 3001
-}
-
-/**
- * Balance per truck owner across BOTH companies (client wants one amount per owner).
- * Freight, paid and deducted cover the same open trips, so freight − paid − deducted = due.
- */
-export function ownerDues(lrs: Lr[], ownerOf: (truckId: string | null) => string | null) {
-  const map = new Map<string, { lrs: Lr[]; freight: number; paid: number; deducted: number; due: number }>()
-  for (const lr of lrs) {
-    const ownerId = ownerOf(lr.truckId)
-    const m = lrMoney(lr)
-    if (!ownerId || m.toPayOwner <= 0) continue
-    const row = map.get(ownerId) ?? { lrs: [], freight: 0, paid: 0, deducted: 0, due: 0 }
-    row.lrs.push(lr)
-    row.freight += m.freight
-    row.paid += m.ownerPaid
-    row.deducted += m.ownerDeducted
-    row.due += m.toPayOwner
-    map.set(ownerId, row)
-  }
-  return map
-}
-
-export const oldestFirst = (lrs: Lr[]) => [...lrs].sort((a, b) => a.date.localeCompare(b.date) || a.lrNo - b.lrNo)
-
-/**
- * Split an amount across slots in order: each is filled up to its cap before the next gets anything.
- * Used to spread an owner payment over trips oldest first, so a part payment leaves the newest open.
- */
-export function fillInOrder(caps: number[], amount: number) {
-  let left = amount
-  return caps.map((cap) => {
-    const take = Math.max(0, Math.min(cap, left))
-    left = Math.round((left - take) * 100) / 100
-    return take
-  })
-}
-
-/** Split one owner payment across trips, oldest first (only trips with something due). */
-export function allocateOwnerPayment(lrs: Lr[], amount: number) {
-  const open = oldestFirst(lrs).map((lr) => ({ lr, due: lrMoney(lr).toPayOwner })).filter((x) => x.due > 0)
-  const takes = fillInOrder(open.map((x) => x.due), amount)
-  return open.map((x, i) => ({ ...x, amount: takes[i] })).filter((x) => x.amount > 0)
-}
-
-/** One trip's line when settling an owner: what is paid now, and an optional deduction. */
-export interface SettleLine {
-  lrId: string
-  pay: number
-  deduction?: { amount: number; reason: DeductionReason; note: string | null }
-}
-
 export const paymentState = (m: LrMoney) => (m.bill === 0 ? "none" : m.toCollect === 0 ? "paid" : m.received > 0 ? "partial" : "unpaid")
+
+/** Profit as a share of the bill, e.g. 0.12. 0 when nothing was billed. */
+export const profitMargin = (m: LrMoney) => (m.bill ? m.profit / m.bill : 0)

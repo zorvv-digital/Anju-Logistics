@@ -1,6 +1,9 @@
-import { money, today, uid } from "@/lib/format"
-import { GST } from "./gst"
-import type { BillTo, Company, Lr, PayMode } from "./types"
+import { today } from "@/lib/dates"
+import { money } from "@/lib/format"
+import { parseAmount } from "@/lib/parseAmount"
+import { billingPartyId } from "./bookings"
+import { GST, normalizeGst } from "./gst"
+import type { BillTo, BookingInput, Company, Lr, PayMode } from "./types"
 
 /** Form-side shape: amounts kept as text so inputs can be empty while typing. */
 export interface LrDraft {
@@ -47,22 +50,12 @@ export const draftFromLr = (lr: Lr, gstOf: (partyId: string | null) => string): 
   truckId: lr.truckId, driverId: lr.driverId, freight: String(lr.freight || ""), paid: "", remarks: lr.remarks ?? "",
 })
 
-/** Which party the bill goes to. */
-export const billingPartyId = (d: {
-  billTo: BillTo
-  billToPartyId?: string | null
-  consignorId: string | null
-  consigneeId: string | null
-}) => (d.billTo === "other" ? d.billToPartyId ?? null : d.billTo === "consignee" ? d.consigneeId : d.consignorId)
-
-const amount = (s: string) => (s.trim() === "" ? 0 : Number(s))
-
 /** What is still to collect after the receipts already saved (before this form's new receipt). */
 export const billBalance = (d: LrDraft, alreadyReceived: number) =>
-  Math.max(0, amount(d.billAmount) - amount(d.discount) - alreadyReceived)
+  Math.max(0, parseAmount(d.billAmount) - parseAmount(d.discount) - alreadyReceived)
 
 /** What is still owed to the truck owner after payments already saved (before this form's new payment). */
-export const ownerBalance = (d: LrDraft, alreadyPaid: number) => Math.max(0, amount(d.freight) - alreadyPaid)
+export const ownerBalance = (d: LrDraft, alreadyPaid: number) => Math.max(0, parseAmount(d.freight) - alreadyPaid)
 
 /** Money already saved on the LR being edited (0 for a new one). */
 export interface AlreadySaved {
@@ -89,25 +82,28 @@ export function validateLr(
   if (!d.to) e.to = "Choose destination"
   if (!d.material.trim()) e.material = "Write what is being sent"
   for (const k of ["billAmount", "discount", "receipt", "freight", "paid"] as const) {
-    const v = amount(d[k])
+    const v = parseAmount(d[k])
     if (Number.isNaN(v) || v < 0) e[k] = "Enter an amount in rupees"
   }
   // Imported LRs billed under another LR ("Incl in LR#") legitimately have 0, so only enforce on new ones
-  if (!d.id && !e.billAmount && amount(d.billAmount) === 0) e.billAmount = "Enter the bill amount"
+  if (!d.id && !e.billAmount && parseAmount(d.billAmount) === 0) e.billAmount = "Enter the bill amount"
   if (d.freight && !d.truckId) e.truckId = "Choose the truck this freight is for"
-  if (amount(d.discount) > amount(d.billAmount)) e.discount = "Discount can't be more than the bill"
-  if (!e.receipt && d.payMode !== "topay" && amount(d.receipt) > billBalance(d, alreadyReceived)) {
+  if (parseAmount(d.discount) > parseAmount(d.billAmount)) e.discount = "Discount can't be more than the bill"
+  if (!e.receipt && d.payMode !== "topay" && parseAmount(d.receipt) > billBalance(d, alreadyReceived)) {
     e.receipt = `Only ${money(billBalance(d, alreadyReceived))} is left to collect`
   }
-  if (!e.paid && d.payMode !== "topay" && amount(d.paid) > 0) {
+  if (!e.paid && d.payMode !== "topay" && parseAmount(d.paid) > 0) {
     if (!d.truckId) e.paid = "Choose the truck first"
-    else if (amount(d.paid) > ownerBalance(d, alreadyPaid)) e.paid = `Only ${money(ownerBalance(d, alreadyPaid))} is due to the owner`
+    else if (parseAmount(d.paid) > ownerBalance(d, alreadyPaid)) e.paid = `Only ${money(ownerBalance(d, alreadyPaid))} is due to the owner`
   }
   return e
 }
 
-/** Convert a valid draft into an LR, keeping payments and history from the existing record. */
-export function draftToLr(d: LrDraft, existing: Lr | null): Omit<Lr, "id"> & { id?: string } {
+export const margin = (d: LrDraft) => parseAmount(d.billAmount) - parseAmount(d.discount) - parseAmount(d.freight)
+
+/** Turn a valid form into what gets saved. */
+export function toBookingInput(d: LrDraft): BookingInput {
+  const topay = d.payMode === "topay"
   return {
     id: d.id,
     company: d.company,
@@ -120,32 +116,25 @@ export function draftToLr(d: LrDraft, existing: Lr | null): Omit<Lr, "id"> & { i
     material: d.material.trim(),
     billTo: d.billTo,
     billToPartyId: d.billTo === "other" ? d.billToPartyId : null,
-    billAmount: amount(d.billAmount),
-    discount: amount(d.discount),
+    billingGst: normalizeGst(d.billingGst) || null,
+    billAmount: parseAmount(d.billAmount),
+    discount: parseAmount(d.discount),
     payMode: d.payMode,
+    newReceipt: topay ? 0 : parseAmount(d.receipt),
     truckId: d.truckId,
     driverId: d.driverId,
-    freight: amount(d.freight),
+    freight: parseAmount(d.freight),
+    newOwnerPayment: topay || !d.truckId ? 0 : parseAmount(d.paid),
     remarks: d.remarks.trim() || null,
-    receipts: [
-      ...(existing?.receipts ?? []),
-      ...(d.payMode !== "topay" && amount(d.receipt) > 0
-        ? [{ id: uid("pay"), date: today(), amount: amount(d.receipt), note: existing ? "Receipt" : "Received at booking" }]
-        : []),
-    ],
-    ownerPayments: [
-      ...(existing?.ownerPayments ?? []),
-      ...(d.payMode !== "topay" && d.truckId && amount(d.paid) > 0
-        ? [{ id: uid("pay"), date: today(), amount: amount(d.paid), note: existing ? "Paid" : "Paid at booking" }]
-        : []),
-    ],
-    ...(existing?.ownerDeductions && { ownerDeductions: existing.ownerDeductions }),
-    includedIn: existing?.includedIn ?? null,
-    status: existing?.status ?? "booked",
-    loadedOn: existing?.loadedOn ?? null,
-    deliveredOn: existing?.deliveredOn ?? null,
-    locations: existing?.locations ?? [],
   }
 }
 
-export const margin = (d: LrDraft) => amount(d.billAmount) - amount(d.discount) - amount(d.freight)
+/** Everything wrong with the form, given the other bookings and the GST on file for the billing party. */
+export function checkBooking(d: LrDraft, lrs: Lr[], gstOnFile: string, already: AlreadySaved): LrErrors {
+  const taken = (company: Company, lrNo: number) => lrs.some((l) => l.company === company && l.lrNo === lrNo && l.id !== d.id)
+  const errors = validateLr(d, taken, already)
+  // Only check a GST the user typed or changed. One already on file (e.g. imported from the
+  // client's sheet) must never block a booking for that party.
+  if (errors.billingGst && normalizeGst(d.billingGst) === normalizeGst(gstOnFile)) delete errors.billingGst
+  return errors
+}

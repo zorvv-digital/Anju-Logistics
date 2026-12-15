@@ -1,27 +1,21 @@
 import { ArrowLeft, Printer } from "lucide-react"
-import { Link, Navigate, useParams } from "react-router-dom"
-import { ErrorState, LoadingState } from "@/components/common/states"
+import { Link, useParams } from "react-router-dom"
+import { LrNotFound } from "@/components/common/LrNotFound"
 import { InvoiceSheet } from "./InvoiceSheet"
 import { LrCopySheet } from "./LrCopySheet"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { useLookups, useLr } from "@/store/selectors"
-import { useHydrated } from "@/store/useHydrated"
-import { useStore } from "@/store/useStore"
 
 /** Page 1 invoice + page 2 LR, same as the PDF they send today. Browser "Save as PDF" makes the file. */
 export function InvoicePage() {
   const { id } = useParams()
-  const hydrated = useHydrated()
-  const role = useStore((s) => s.role)
   const lr = useLr(id)
   const look = useLookups()
 
-  if (!hydrated) return <LoadingState />
-  if (!role) return <Navigate to="/login" replace />
   if (!lr) {
     return (
       <div className="mx-auto max-w-lg p-6">
-        <ErrorState title="LR not found" message="Can't make an invoice for an LR that doesn't exist." action={<Link to="/lr" className={buttonVariants({ variant: "outline" })}>Back to bookings</Link>} />
+        <LrNotFound message="Can't make an invoice for an LR that doesn't exist." />
       </div>
     )
   }

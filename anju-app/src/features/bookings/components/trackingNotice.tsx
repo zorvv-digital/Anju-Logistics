@@ -1,12 +1,12 @@
 import { Clock3, MapPin, X } from "lucide-react"
 import { toast } from "sonner"
 import { LrBadge } from "@/components/common/badges"
-import type { Company } from "@/domain/types"
+import type { Company, Driver, Lr } from "@/domain/types"
 
 interface Props {
   driverName: string
   phone: string
-  lrNo: string
+  lrNo: number
   company: Company
 }
 
@@ -15,9 +15,8 @@ const phoneText = (p: string) => (/^\d{10}$/.test(p) ? `${p.slice(0, 5)} ${p.sli
 
 /**
  * "Tracking link sent" notice, drawn as an app card rather than a stock toast.
- * Demo only: nothing is actually sent yet — the real SMS/WhatsApp send goes where this is called.
  */
-export function showTrackingToast({ driverName, phone, lrNo, company }: Props) {
+function showTrackingToast({ driverName, phone, lrNo, company }: Props) {
   toast.custom(
     (id) => (
       <div
@@ -52,4 +51,13 @@ export function showTrackingToast({ driverName, phone, lrNo, company }: Props) {
     ),
     { duration: 6000 },
   )
+}
+
+/**
+ * Tell the user the driver got the live-location link.
+ * Demo only: nothing is actually sent yet. The backend will send the real SMS/WhatsApp.
+ */
+export function announceTrackingLink(driver: Driver, { lrNo, company }: Lr) {
+  if (!driver.phone) toast.warning(`Add ${driver.name}'s phone number to send the location link`)
+  else showTrackingToast({ driverName: driver.name, phone: driver.phone, lrNo, company })
 }
