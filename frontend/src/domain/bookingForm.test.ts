@@ -1,0 +1,99 @@
+import { describe, expect, test } from "vitest"
+import { GOOD_GST, makeLr, OTHER_GST } from "@/test/fixtures"
+import { TODAY } from "@/test/setup"
+import { billingPartyId } from "./bookings"
+import { draftFromLr, emptyDraft, margin, validateLr, toBookingInput, type LrDraft } from "./bookingForm"
+
+const free = () => false
+/** A new booking with everything filled in correctly. Override what a test cares about. */
+const draft = (over: Partial<LrDraft> = {}): LrDraft => ({
+  ...emptyDraft("logistics", 900), consignorId: "p1", consigneeId: "p2", from: "Vadodara", to: "Cochin", material: "Nets",
+  billAmount: "90000", truckId: "t1", freight: "85000", ...over,
+})
+
+describe("New booking form", () => {
+  test("starts on today, to be billed, with the consignee paying", () => {
+    expect(emptyDraft("roadways", 3002)).toMatchObject({ company: "roadways", lrNo: "3002", date: TODAY, billTo: "consignee", payMode: "tbb" })
+  })
+  test("a complete booking has no errors", () => expect(validateLr(draft(), free)).toEqual({}))
+})
+
+describe("Booking details are checked before saving", () => {
+  test("Required details missing", () => {
+    const errors = validateLr(draft({ date: "", consignorId: null, consigneeId: null, from: "", to: "", material: "  " }), free)
+    expect(Object.keys(errors).sort()).toEqual(["consigneeId", "consignorId", "date", "from", "material", "to"])
+  })
+  test.each(["", "0", "-5", "1.5", "abc"])("LR number not valid: '%s'", (lrNo) => {
+    expect(validateLr(draft({ lrNo }), free).lrNo).toBe("Enter a valid LR number")
+  })
+  test("LR number already used", () => {
+    expect(validateLr(draft(), (c, n) => c === "logistics" && n === 900).lrNo).toBe("LR 900 already exists in this company")
+  })
+  test("Same number in the other company", () => {
+    expect(validateLr(draft(), (c, n) => c === "roadways" && n === 900).lrNo).toBeUndefined()
+  })
+  test("Same consignor and consignee", () => {
+    expect(validateLr(draft({ consigneeId: "p1" }), free).consigneeId).toMatch(/can't be the same/)
+  })
+})
+
+describe("Booking amounts are checked before saving", () => {
+  test.each(["billAmount", "discount", "receipt", "freight", "paid"] as const)("Not an amount: %s", (field) => {
+    for (const bad of ["abc", "-1"]) expect(validateLr(draft({ [field]: bad }), free)[field]).toBe("Enter an amount in rupees")
+  })
+  test("New booking without a bill amount", () => {
+    expect(validateLr(draft({ billAmount: "" }), free).billAmount).toBe("Enter the bill amount")
+  })
+  test("Existing booking with a zero bill", () => {
+    expect(validateLr(draft({ id: "b1", billAmount: "" }), free)).toEqual({})
+  })
+  test("Discount above the bill", () => {
+    expect(validateLr(draft({ discount: "90001" }), free).discount).toMatch(/can't be more/)
+  })
+  test("Receipt above the balance", () => {
+    const at = (receipt: string) => validateLr(draft({ discount: "1000", receipt }), free, { received: 50000, ownerPaid: 0 }).receipt
+    expect(at("39000")).toBeUndefined()
+    expect(at("39001")).toBe("Only ₹39,000 is left to collect")
+  })
+  test("Owner payment above the balance", () => {
+    const at = (paid: string) => validateLr(draft({ paid }), free, { received: 0, ownerPaid: 80000 }).paid
+    expect(at("5000")).toBeUndefined()
+    expect(at("5001")).toBe("Only ₹5,000 is due to the owner")
+  })
+  test("Freight or owner payment without a truck", () => {
+    const errors = validateLr(draft({ truckId: null, paid: "100" }), free)
+    expect(errors).toEqual({ truckId: "Choose the truck this freight is for", paid: "Choose the truck first" })
+  })
+  test("to-pay bookings don't check receipts and owner payments", () => {
+    expect(validateLr(draft({ payMode: "topay", receipt: "999999", paid: "999999" }), free)).toEqual({})
+  })
+})
+
+describe("Billing party can be the consignor, the consignee or another party", () => {
+  const parties = { consignorId: "p1", consigneeId: "p2", billToPartyId: "p5" }
+  test("Another party pays", () => {
+    expect(billingPartyId({ ...parties, billTo: "consignor" })).toBe("p1")
+    expect(billingPartyId({ ...parties, billTo: "consignee" })).toBe("p2")
+    expect(billingPartyId({ ...parties, billTo: "other" })).toBe("p5")
+    expect(toBookingInput(draft({ billTo: "other", billToPartyId: "p5" })).billToPartyId).toBe("p5")
+  })
+  test("Another party not chosen", () => {
+    expect(validateLr(draft({ billTo: "other" }), free).billToPartyId).toMatch(/Choose the billing party/)
+    expect(billingPartyId({ ...parties, billToPartyId: undefined, billTo: "other" })).toBeNull()
+  })
+  test("a party left over from an earlier choice is dropped", () => {
+    expect(toBookingInput(draft({ billTo: "consignee", billToPartyId: "p5" })).billToPartyId).toBeNull()
+  })
+})
+
+describe("Billing party GST is remembered", () => {
+  test("Wrong GST typed", () => {
+    expect(validateLr(draft({ billingGst: "BAD" }), free).billingGst).toMatch(/like 32ALIPP8511G1Z6/)
+    expect(validateLr(draft({ billingGst: GOOD_GST }), free).billingGst).toBeUndefined()
+  })
+  test("the form opens with the billing party's GST", () => {
+    expect(draftFromLr(makeLr(), (id) => (id === "p2" ? OTHER_GST : "")).billingGst).toBe(OTHER_GST)
+  })
+})
+
+test("margin is bill less discount less freight", () => expect(margin(draft({ discount: "1000" }))).toBe(4000))

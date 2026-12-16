@@ -83,6 +83,7 @@ Useful when designing, but these are observations from the sample PDF and the fi
 | 2026-12-16 | Free hosting | It is a very basic app | Ashwin |
 | 2026-12-16 | Backend in FastAPI (Python), with one folder per feature | Matches the frontend layout, and bills and trips can be added later without touching the rest | Ashwin, from three options |
 | 2026-12-16 | Backend work is on hold until the grey areas are clear. Akshaj asks the client | Avoids building on guesses | Ashwin |
+| 2026-12-16 | The frontend clean-up changes only the code, and every screen stays exactly the same | Users should not notice it | Ashwin |
 | 2026-12-16 | Every md file is kept up to date as we work | So new Claude sessions and team members know what we know | Ashwin |
 
 ### Proposed by Claude, not confirmed
@@ -93,11 +94,18 @@ Useful when designing, but these are observations from the sample PDF and the fi
 
 ## Where things stand
 
-**Frontend clean-up, in progress.** It is on branch `feature/clean-up-frontend` and not merged into `main`. It reorganises the code and adds tests without changing what users see. The plan is in `openspec/changes/clean-up-frontend-architecture/`. Things to know:
+**Frontend clean-up, finished on 2026-12-16.** The code was reorganised and tests were added. Every screen looks and works as before. The plan is in `openspec/changes/clean-up-frontend-architecture/`, and where code goes is in `frontend/README.md`. Things to know:
 - Its specs describe the **prototype's** behaviour, so they do not match the new flow. Use them for what exists today, not for what to build.
-- It renamed `anju-app/` to `frontend/`, so older commits and plans use the old name.
+- It renamed `anju-app/` to `frontend/` and moved the client's files to `docs/client/`, so older commits use the old paths.
 - All reading and saving goes through `src/api/`, so a backend can replace `src/api/local/` later.
-- It removes the unused Excel upload code. The client did ask for Excel upload, see Q14.
+- It removed the unused Excel upload code. The client did ask for Excel upload, see Q14.
+- It fixed one bug: editing a booking used to delete the truck owner's deductions, so the owner looked owed more than they were. Bookings edited before the fix may have lost deductions.
+
+Found during the clean-up and left as they were:
+- On the booking form, the first press of Save marks the wrong fields but does not jump to the first one. The second press does.
+- In the Sheet view, the Deductions column is not shown as money like the other amounts.
+- `npm audit` reports 5 known problems in packages that come with `shadcn`. It is a tool for adding components, so check whether it can move out of the app's own packages.
+- The client's files are still in the Git history at their old place. Anyone with access to the repository can open them.
 
 **Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. The questions that affect its design most are Q2, Q3, Q4, Q5, Q12 and Q13.
 
