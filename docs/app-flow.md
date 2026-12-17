@@ -18,10 +18,10 @@ This is the agreed flow for the real app. The code in `frontend/` is a prototype
 | User | What they do | Money they see |
 |---|---|---|
 | **Admin** (company owner) | Everything | Everything, including profit and totals |
-| **Accountant** | Makes bills, collects from parties, pays truck owners | Bill amounts and balances, and truck freight [GREY Q6]. Never profit or overall totals |
+| **Accountant** | Makes bills, collects from parties, pays truck owners | Bill amounts and balances, and truck freight. Never profit or overall totals |
 | **Godown team** | Creates LRs, assigns them to trucks, prints LRs. Nothing else | None. The LR they print shows no amounts |
 
-Each person has their own login, created by the admin. All godown users see all LRs. [GREY Q19]
+Expected users: 1 admin, 1 accountant and 2 godown staff. There is more than one godown, and every godown user sees all LRs, whichever godown made them. Each person has their own login, created by the admin.
 
 ## Main terms
 
@@ -57,9 +57,9 @@ The consignor or consignee contacts the logistics team. The team collects the de
 
 ### 3. Godown assigns the LR to a truck
 - This happens on a different page from LR creation.
-- One trip can carry many LRs. LRs can be linked to a trip or unlinked from it. An LR is on one trip at a time. [GREY Q12]
+- One trip can carry many LRs. LRs can be linked to a trip or unlinked from it. An LR is on one trip at a time, and its goods are never split across two trucks.
 - While assigning, godown can add a new truck, truck owner or driver. [GREY Q15]
-- LRs from both companies can share a trip. [GREY Q2]
+- LRs from both companies can share a trip. The truck's freight is one amount for the whole trip, and it is settled with the truck owner all together.
 - The printed LR is handed to the driver.
 
 ### 4. Accountant makes the bill
@@ -70,24 +70,25 @@ The consignor or consignee contacts the logistics team. The team collects the de
 
 ### 5. Truck travels
 - Trip and LR statuses are updated by the accountant or admin. [GREY Q9]
-- The driver marks the truck's location through links (see [Location links](#location-links)), using the phone's GPS or by typing the place. [GREY Q18]
-- A trip can have several stops, and LRs can be delivered at any of them. [GREY Q1]
+- The driver marks the truck's location through links (see [Location links](#location-links)), using the phone's GPS. The driver cannot type the place instead, so a location can only be marked when GPS works.
+- A trip can have several stops, and LRs can be delivered at any of them.
 
 ### 6. Money is settled
-- **From the party:** collect the bill amount. Part payments and discounts work as in the prototype. One payment can cover several bills, and TDS is recorded separately from discount. [GREY Q16]
+- **From the party:** collect the bill amount. Part payments work as in the prototype. When a party pays, the accountant enters the payment and marks by hand which bills it covers.
+- **Amounts taken off a party's bill** are recorded with a reason picked from a list: TDS, Discount or Others. Others needs a note giving the reason.
 - **To the truck owner:** pay the trip's freight. Advances, part payments and deductions are recorded on the trip, not on the LR.
-- Accountant and admin both handle freight for now. [GREY Q6]
+- Accountant and admin both handle freight.
 - "To pay" LRs, where the receiver pays the driver directly, have no agreed flow yet. [GREY Q5]
 
 ## Rules
 
 ### LR numbers and cancelling
 - No LR number may be left unused.
-- An LR can be cancelled before the truck takes it away. Cancelling after that is not allowed. [GREY Q4]
+- An LR can sometimes be cancelled. Until when (after billing, or after the truck leaves) is not decided. For now: only before the truck takes it away. [GREY Q4]
 - A cancelled number goes to the next new LR in that company. If several are free, the lowest is used first.
 - Example: 990 and 991 exist and 990 is cancelled. The next LR is 990, and the one after it is 992.
 - An LR that already has a bill needs its bill cancelled first. [GREY Q4]
-- Cancelled LRs are kept on record and visible to the admin only. [GREY Q8]
+- Cancelled LRs are kept on record and visible to everyone, but without their LR number, as that number now belongs to the next LR.
 
 ### Location links
 - Every generated link is new and unique, and belongs to one trip. It can only update that trip.
@@ -99,12 +100,12 @@ The consignor or consignee contacts the logistics team. The team collects the de
 - The accountant or admin generates the link and sends it to the driver by hand. [GREY Q10]
 
 ### Damage and other deductions
-- Damage, commission and other deductions are taken off the truck owner's payment, as in the prototype. [GREY Q7]
-- The accountant or admin records them. [GREY Q7]
+- Damage, commission and other deductions are taken off the truck owner's payment, as in the prototype. Damage is never taken off the customer's bill.
+- The accountant or admin records them.
 
 ### Profit
 - Trip profit = bills for its LRs, minus discounts, minus truck freight, plus deductions from the truck owner.
-- Each company's profit is shown separately. On a shared trip, freight is split by bill amount, and the admin can change the split. [GREY Q2]
+- Each company's profit is shown separately. On a shared trip, how the one freight amount is split between the companies' profit is not decided. For now: by bill amount, and the admin can change the split. [GREY Q2]
 - Only the admin sees profit.
 
 ## Questions we need answered
@@ -113,29 +114,25 @@ All of these are for the logistics team.
 
 ### Ask first: these change the design
 
-**Q1. Does a truck deliver at several stops, or only at one final place?**
-- Affects: trip design, LR delivery status, and which locations each LR shows.
-- Assumed for now: several stops are possible.
-
-**Q2. Can one truck carry both Anju Logistics and Anju Roadways LRs? If yes, how is the truck freight split between them?**
-- Affects: trip design and each company's profit.
-- Assumed for now: yes, with freight split by bill amount. The admin can change the split.
+**Q2. On a truck carrying both companies' LRs, how is the freight split between the two companies' profit?**
+- Known (Akshaj, 2026-12-16): one truck can carry both companies' LRs. Its freight is calculated as one amount for the whole truck and settled together with the owner.
+- Still open: how that one amount is divided when working out each company's profit.
+- Affects: each company's profit.
+- Assumed for now: split by bill amount. The admin can change the split.
 
 **Q3. Can one bill cover several LRs? If yes, does the bill get its own number?**
 - Affects: bill design and numbering. Today the bill number is the same as the LR number, and the client's Excel has entries such as "Incl in LR#884".
 - Assumed for now: yes, one bill can cover several LRs. The numbering has no assumption.
 
-**Q4. Can an LR be cancelled or moved to another truck after it is billed, or while it is in transit? If yes, what happens to its bill and number?**
-- Affects: number reuse, bill cancelling and trip history.
+**Q4. Until when can an LR be cancelled or moved to another truck: after it is billed, or while it is in transit? What happens to its bill?**
+- Known (Akshaj, 2026-12-16): an LR can sometimes be cancelled, and its number must not be left unused. It goes to the next new LR.
+- Still open: the cut-off, moving to another truck, and what happens to the bill.
+- Affects: bill cancelling and trip history.
 - Assumed for now: it can be cancelled only before the truck leaves, after its bill is cancelled.
 
 **Q5. In "To pay", the receiver pays the driver directly. How does that work when a truck carries goods for several receivers?**
 - Affects: collections, truck owner payments and profit.
 - Assumed for now: nothing. This needs an answer before the payment part is designed.
-
-**Q12. Can one LR's goods be split across two trucks?**
-- Affects: how LRs link to trips, delivery status and locations.
-- Assumed for now: no. An LR is on one trip at a time.
 
 **Q13. Do LR and bill numbers restart every financial year? What number should each company start from in the new app?**
 - Affects: numbering, reuse of cancelled numbers and search.
@@ -144,24 +141,9 @@ All of these are for the logistics team.
 **Q14. Which old records should move into the new app, and will they still upload Excel files after that?**
 - Affects: data import and opening balances.
 - Assumed for now: all Excel records move once, including pending amounts. Regular Excel upload has no assumption.
-
-**Q16. Can one payment from a party cover several bills? Should TDS be recorded separately from discount?**
-- Affects: payment records and balances. Their Excel has one "Discount /TDS" column.
-- Assumed for now: yes to both.
+- Akshaj (2026-12-16): will answer this later.
 
 ### Smaller questions
-
-**Q6. Should the accountant see and handle truck freight?**
-- Affects: what the accountant can work out. With both bills and freight, they can calculate the profit.
-- Assumed for now: accountant and admin both handle freight, and only profit and totals are hidden from the accountant.
-
-**Q7. Who records damage, and is it always deducted from the truck owner? Can the customer's bill be reduced too?**
-- Affects: permissions, truck owner payments and bills.
-- Assumed for now: the accountant or admin records it, and it comes off the truck owner's payment only.
-
-**Q8. Should cancelled LRs stay visible somewhere, or disappear from the screen?**
-- Affects: the LR list. A printed copy of the cancelled LR may still exist with the reused number.
-- Assumed for now: kept on record and visible to the admin only.
 
 **Q9. Who marks the truck as left, each LR as delivered, and the trip as completed?**
 - Affects: permissions, the cancelling cut-off and when links expire.
@@ -183,15 +165,39 @@ All of these are for the logistics team.
 - Affects: bill amount and print layout.
 - Assumed for now: no, one amount per LR, as in the prototype.
 
-**Q18. When the driver opens a location link, should it use the phone's GPS, or should they type the place?**
-- Affects: the driver page and stored location data. GPS needs the driver to allow location access, and may need a map service to show place names.
-- Assumed for now: GPS, with typing the place as a fallback.
-
-**Q19. How many people will use the app, and does each get their own login? Is there more than one godown?**
-- Affects: logins, permissions and which LRs each godown user sees.
-- Assumed for now: each person has their own login, created by the admin. All godown users see all LRs.
-
 ## Answered questions
+
+**Q1. Does a truck deliver at several stops, or only at one final place?**
+- Answer: several stops. A truck can unload at different places on the way.
+- Answered by: Akshaj, 2026-12-16
+
+**Q6. Should the accountant see and handle truck freight?**
+- Answer: yes. The accountant sees the freight and pays truck owners.
+- Answered by: Akshaj, 2026-12-16
+
+**Q7. Who records damage, and is it always deducted from the truck owner? Can the customer's bill be reduced too?**
+- Answer: both the accountant and the admin record it. It comes off the truck owner's payment only.
+- Answered by: Akshaj, 2026-12-16
+
+**Q8. Should cancelled LRs stay visible somewhere, or disappear from the screen?**
+- Answer: visible to everyone, but without the LR number, because the number is reused by the next LR.
+- Answered by: Akshaj, 2026-12-16
+
+**Q12. Can one LR's goods be split across two trucks?**
+- Answer: no. One LR always goes on one truck.
+- Answered by: Akshaj, 2026-12-16
+
+**Q16. Can one payment from a party cover several bills? Should TDS be recorded separately from discount?**
+- Answer: when a party pays, the accountant marks by hand which bills the payment covers. Amounts taken off a bill get a reason from a list (TDS, Discount, Others), and Others needs a note with the reason.
+- Answered by: Akshaj, 2026-12-16
+
+**Q18. If the phone's GPS does not work, can the driver type the place instead?**
+- Answer: no. The location link uses only the phone's GPS. GPS needs the driver to allow location access, and may need a map service to show place names.
+- Answered by: Akshaj, 2026-12-16
+
+**Q19. Does each person get their own login?**
+- Answer: yes. There are 1 owner, 1 accountant and 2 godown staff, each with their own login. There is more than one godown, and everyone sees each other's LRs.
+- Answered by: Akshaj, 2026-12-16
 
 **Q20. Where will the app be hosted, and what is the monthly budget?**
 - Answer: on free services, as it is a very basic app. The exact services and database are not chosen yet.

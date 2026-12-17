@@ -107,10 +107,10 @@ Found during the clean-up and left as they were:
 - `npm audit` reports 5 known problems in packages that come with `shadcn`. It is a tool for adding components, so check whether it can move out of the app's own packages.
 - The client's files are still in the Git history at their old place. Anyone with access to the repository can open them.
 
-**Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. The questions that affect its design most are Q2, Q3, Q4, Q5, Q12 and Q13.
+**Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. The questions that affect its design most are Q2, Q3, Q4, Q5 and Q13 (Q2 and Q4 are partly answered).
 
 **Next steps**
-1. Akshaj asks the client the questions in [app-flow.md](app-flow.md#questions-we-need-answered), starting with the six above. A real example of one truck carrying several LRs, with its bills and what the truck owner was paid, would help too.
+1. Akshaj answered Q1, Q6, Q7, Q8, Q12, Q16, Q18 and Q19, and parts of Q2 and Q4, on 2026-12-16, and will answer Q14 later. He asks the client the rest of the questions in [app-flow.md](app-flow.md#questions-we-need-answered), starting with the five above. A real example of one truck carrying several LRs, with its bills and what the truck owner was paid, would help too.
 2. Listen to the client's voice message and write down what it says here.
 3. Confirm the items proposed by Claude.
 4. Once the answers are in, update the flow and write the OpenSpec proposal for the backend.
