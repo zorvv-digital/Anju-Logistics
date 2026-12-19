@@ -2,7 +2,7 @@ from enum import StrEnum
 
 
 class Role(StrEnum):
-    """What each role may do and see is in docs/app-flow.md, under Users."""
+    """What each role may do and see is in docs/product/users.md."""
 
     ADMIN = "admin"
     ACCOUNTANT = "accountant"

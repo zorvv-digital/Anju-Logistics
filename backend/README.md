@@ -1,6 +1,6 @@
 # Anju Logistics backend
 
-FastAPI with PostgreSQL. This is only the skeleton: it has a health check and no app features yet. How the app should work is in [docs/app-flow.md](../docs/app-flow.md).
+FastAPI with PostgreSQL. This is only the skeleton: it has a health check and no app features yet. How the app should work is in [docs/product/features/](../docs/product/features/README.md).
 
 ## Run it
 
@@ -30,4 +30,4 @@ The app starts without a database. Migrations need one.
 
 To add a feature, create its folder, add its router to `app/main.py`, and import its models in `migrations/env.py`.
 
-Trips and bills have no folder yet. They are waiting on open questions in the flow document.
+Trips and bills have no folder yet. They are waiting on the [open questions](../docs/open-questions.md).

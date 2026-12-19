@@ -6,7 +6,7 @@ An app for Anju Logistics and Anju Roadways to manage lorry receipts (LRs), truc
 |---|---|
 | [frontend/](frontend/README.md) | The web app. Today it is a working prototype that keeps its data in the browser |
 | [backend/](backend/README.md) | The server. Only a skeleton so far, and the web app does not use it yet |
-| [docs/](docs/) | How the real app should work, project notes, and the client's own files |
+| [docs/](docs/README.md) | Everything we know: how the real app should work, open questions, decisions, plan, and the client's own files |
 | [openspec/](openspec/) | Plans for individual changes |
 
-**New here?** Read [docs/project-notes.md](docs/project-notes.md) for the background and current status, then [docs/app-flow.md](docs/app-flow.md) for how the app should work. To run it, start with the [frontend README](frontend/README.md).
+**New here?** Start at [docs/README.md](docs/README.md). AI agents also read [AGENTS.md](AGENTS.md). To run it, start with the [frontend README](frontend/README.md).
