@@ -24,6 +24,7 @@ updated: 2026-12-19
 - `[OPEN Q22]` For now the plan keeps the truck off the LR: godown creates the LR, then assigns it to a truck's trip on a separate page ([0002](../../../decisions/0002-separate-steps.md)). The client's way above puts the truck on first. Which order the app uses is not decided.
 - `[CONFIRMED]` The LR has the sender, the receiver, their addresses, and the other shipment details already in the prototype. It has no payment details.
 - `[CONFIRMED]` Godown can edit the LR until it is billed. After that only the accountant or admin can, and every change is kept in a history (Q15).
+- `[OPEN Q40]` Whether the LR ever carries rate and freight, and who fills them ([printing](printing.md)).
 - `[OPEN Q25]` The godown picks the billing party and the payment type (TBB, Paid or To pay) on the LR.
 - `[OPEN Q29]` The LR does not record which godown made it.
 - `[OPEN Q30]` Insurance details are not stored. The print shows "not insured", as in the prototype.

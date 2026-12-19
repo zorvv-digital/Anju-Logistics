@@ -11,6 +11,7 @@ updated: 2026-12-19
 
 - `[CONFIRMED]` An LR appears in the accountant's pending bills as soon as it is assigned to a truck ([0006](../../decisions/0006-pending-bill-on-assign.md)).
 - `[CONFIRMED]` The accountant enters one amount per LR and makes the bill. A bill has no charges other than freight (Q17).
+- `[CONFIRMED]` Rates and amounts are typed in by hand each time. They change from load to load; there is no rate list and nothing is worked out automatically (Ashwin, 2026-12-19).
 - `[CONFIRMED]` They can print or download the bill and the LR.
 - `[CONFIRMED]` The bill is sent to the party together with its LR, not alone. Page 1 is the invoice and page 2 is the LR, as in the client's sample PDF ([voice message](../../research/voice-message.md)). The prototype already prints both together.
 - `[OPEN Q25]` The accountant can change the billing party when making the bill.

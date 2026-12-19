@@ -27,6 +27,7 @@ A trip is one truck on one journey `[PROPOSED]` ([0013](../../decisions/0013-tri
 ## The journey
 
 - `[CONFIRMED]` A trip can have several stops, and LRs can be delivered at any of them (Q1).
+- `[CONFIRMED]` Stops are not stored. Each LR has its own "to" place and is marked delivered when it gets there; its delivered time is what stops its location updates (Ashwin, 2026-12-19).
 - `[CONFIRMED]` Trip and LR statuses (truck left, LR delivered, trip completed) are updated by the godown team, the office team that enters LR details (Q9). `[OPEN Q32]` The client's list of godown work leaves this out.
 - `[CONFIRMED]` They also update the proof of delivery (POD). `[OPEN Q23]` What a POD record holds. For now: the LR is marked delivered, with a date.
 - `[CONFIRMED]` The driver marks the truck's location through [location links](location-links.md).

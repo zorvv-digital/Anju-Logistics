@@ -22,6 +22,22 @@ From the blank LR form, the terms printed on its back, and the sample invoice. T
 - Remarks, and a signature box for the booking clerk.
 - On the filled-in sample, "Delivery at" says door delivery, packages say "as per invoice", and the customer's own invoice number is written in the description. Rate and freight are left empty.
 
+## The 4 copies (photos, Ashwin, 2026-12-19)
+
+Photos of one blank Anju Logistics LR, G.C. No 451, in `docs/client/lr-copies/`:
+
+| Copy | Paper colour |
+|---|---|
+| Account copy | white |
+| Driver copy | pink |
+| Consignor copy | yellow |
+| Consignee copy | white |
+
+- All 4 have the same front layout. Only the copy name at the top changes. The G.C. No is pre-printed on every copy.
+- The header gives a Vadodara (Gujarat) address and says "Subject to Baroda jurisdiction". The older LR in `LR Format.jpeg` says Ahmedabad. Why they differ is not known.
+- Printed on the form: the company's GSTIN, PAN and bank details (kept out of these docs), "S.T. Charges 100.00", and boxes for who pays service tax: consignor, consignee or transporter.
+- The back of the pink and yellow copies shows the terms and conditions and a "Received goods in good condition" box.
+
 ## The LR (back): terms and conditions
 
 17 printed terms. The ones that touch the app:

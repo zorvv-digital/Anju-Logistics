@@ -33,4 +33,4 @@ updated: 2026-12-19
 - `[CONFIRMED]` **LR:** one consignment, from one consignor to one consignee. It holds no truck and no payment details.
 - `[PROPOSED]` **Trip:** one truck on one journey. The same truck can make many trips. A trip carries many LRs, from different consignors and consignees ([0013](../decisions/0013-trip.md)).
 - `[CONFIRMED]` **Bill:** made by the accountant after the LR is assigned. It is separate from the LR.
-- `[CONFIRMED]` **Companies:** Anju Logistics and Anju Roadways are separate, each with its own LR number series and its own profit. There is also an Anju Roadways Gujarat LR series `[OPEN Q21]`.
+- `[CONFIRMED]` **Companies:** Anju Logistics and Anju Roadways are separate, each with its own LR number series and its own profit. A third company, Anju Roadways Gujarat, was added in December 2026 (Q21).

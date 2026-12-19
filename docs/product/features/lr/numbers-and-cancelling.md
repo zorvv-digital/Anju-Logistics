@@ -12,7 +12,7 @@ updated: 2026-12-19
 ## LR numbers
 
 - `[CONFIRMED]` The LR number is given automatically, separately for each company. Numbers keep counting up and never restart each year (Q13).
-- `[CONFIRMED]` The app continues from the last used numbers: Anju Logistics 1050, Anju Roadways 3195, Anju Roadways Gujarat 120 (Q13). `[OPEN Q21]` What Anju Roadways Gujarat is.
+- `[CONFIRMED]` The app continues from the last used numbers: Anju Logistics 1050, Anju Roadways 3195, Anju Roadways Gujarat 120 (Q13).
 - `[CONFIRMED]` No number may go missing. Every number is either used by an LR or kept as cancelled.
 
 ## Cancelling

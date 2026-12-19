@@ -25,10 +25,6 @@ Numbering note: a draft made on 2026-12-19, before Akshaj's Q21 to Q24 were merg
 - Assumed for now: all Excel records move once, including pending amounts. Regular Excel upload has no assumption.
 - Akshaj (2026-12-16): will answer this later.
 
-**Q21. What is Anju Roadways Gujarat?** The client gave its last LR number (120) with the other two companies.
-- Affects: companies, number series, bills and profit.
-- Assumed for now: nothing. It may be a third company, or a branch of Anju Roadways with its own number series.
-
 **Q22. When does the truck number go on the LR, and how should the app do it?**
 - Known (client, 2026-12-16 and 2026-12-18): they first issue a blank LR with the truck number. They fill in the rest after the goods bill arrives, then print it. If that truck leaves, the same LR number gets another truck ([16 Dec](research/client-messages/2026-12-16-whatsapp.md), [18 Dec](research/client-messages/2026-12-18-whatsapp.md)).
 - Still open: whether the app follows the same order. Today's plan has the truck assigned later, on a separate page ([0002](decisions/0002-separate-steps.md)).
@@ -36,8 +32,10 @@ Numbering note: a draft made on 2026-12-19, before Akshaj's Q21 to Q24 were merg
 - Assumed for now: the plan as written. Godown creates the LR, then assigns it to a truck on a separate page.
 
 **Q25. Who chooses the billing party and the payment type (TBB, Paid or To pay), and when: the godown on the LR, or the accountant on the bill?**
+- Known (Ashwin, 2026-12-19): the payer is either the consignor or the consignee. The two parties decide which between themselves; Anju does not decide it.
+- Known (Ashwin, 2026-12-19): it is typed in by hand, like all money details.
+- Still open: who enters it in the app.
 - Affects: [LRs](product/features/lr/README.md), [bills](product/features/bills.md) and what the printed LR shows.
-- Assumed for now: the godown picks both on the LR, as on today's printed form. The accountant can change the billing party when making the bill.
 
 **Q27. Who enters the truck's freight for a trip, and when: when the godown assigns the truck, before it leaves, or later?**
 - Affects: [trips](product/features/trips.md), [payments](product/features/payments.md) and profit. The godown assigns trucks but sees no money.
@@ -107,6 +105,34 @@ Numbering note: a draft made on 2026-12-19, before Akshaj's Q21 to Q24 were merg
 - Affects: [LR printing](product/features/lr/printing.md).
 - Assumed for now: one PDF of the consignee copy, with the terms on page 2, and the other copies printed only when asked.
 
+**Q40. Do amounts (rate, freight) ever go on the LR? If yes, does the accountant fill them in after the godown's part?**
+- Known: the printed LR form has rate and freight boxes. Godown sees no money. In the client's sample, the LR sent with bill 1010 still has these boxes empty, so there the amount is only on the bill ([LR format](research/lr-and-invoice-format.md)).
+- Still open: whether that is always so. Raised by Ashwin, 2026-12-19.
+- Affects: the [LR print](product/features/lr/printing.md), who can edit an LR, and [0014](decisions/0014-no-amounts-on-godown-lr.md).
+
+**Q41. When goods are damaged, does the damage need to show on any of the 4 LR copies (for example the accounts copy), or only in the app against the lorry owner's payment?**
+- Known: damage is cut from the lorry owner's payment, never from the party's bill (Q7). Raised by Ashwin, 2026-12-19.
+- Affects: [printing](product/features/lr/printing.md) and [payments](product/features/payments.md).
+
+**Q42. When is the bill sent, and to whom: to the consignor and consignee straight away, only to whoever pays, or only after delivery and any damage report?**
+- Raised by Ashwin, 2026-12-19.
+- Affects: [bills](product/features/bills.md).
+
+**Q43. LR boxes we don't understand yet** (from the 4 copies of LR 451, read 2026-12-19, see [LR format](research/lr-and-invoice-format.md#the-4-copies-photos-ashwin-2026-12-19)):
+1. ~~Pre-printed pad numbers~~ Answered (Ashwin, 2026-12-19): ignore the paper pads. The app numbers LRs by its own rules.
+2. "Delivery at": what goes here (door delivery, a godown)? Who fills it?
+3. "Code No.": what is it?
+4. "Person liable for paying service tax" (consignor / consignee / transporter): still used? Who ticks it?
+5. Insurance box: ever filled? By whom? (see Q30)
+6. "S.T. Charges 100" is printed, but the client said only freight is charged (Q17). Is the 100 charged?
+7. Rate, freight, service tax, grand total: filled on the LR or left empty? (see Q40)
+8. "Value": the goods' value from the goods bill? Needed?
+9. Weight: actual or charged weight?
+10. From / To: city only, or full address?
+11. Booking clerk signature: who signs, and does the app need it?
+12. Remarks: what is usually written?
+- Affects: the [LR](product/features/lr/README.md) form and [printing](product/features/lr/printing.md).
+
 ## Answered
 
 Kept here with their numbers, so older messages that mention them still make sense. The answers are written into the docs they affect. The client's own words are in [client messages](research/client-messages/README.md).
@@ -130,4 +156,5 @@ Kept here with their numbers, so older messages that mention them still make sen
 | Q17 | Does a bill have charges other than freight? | No, only freight | client, 2026-12-18 |
 | Q18 | If the phone's GPS does not work, can the driver type the place instead? | No. The location link uses only the phone's GPS. GPS needs the driver to allow location access, and may need a map service to show place names | Akshaj, 2026-12-16 |
 | Q19 | Does each person get their own login? | Yes. 1 owner, 1 accountant and 2 godown staff, each with their own login. There is more than one godown, and everyone sees each other's LRs | Akshaj, 2026-12-16 |
+| Q21 | What is Anju Roadways Gujarat? | A third company. There were 2 companies and now there are 3, each with its own LR numbers | Ashwin, 2026-12-19 |
 | Q20 | Where will the app be hosted, and what is the monthly budget? | On free services, as it is a very basic app. The exact services and database are not chosen yet | Ashwin, 2026-12-16 |

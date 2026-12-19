@@ -20,6 +20,8 @@ ADMIN sees every step, plus profit
 
 The client issues a blank LR with the truck number first, which this picture does not show yet ([Q22](../../open-questions.md)). A feature with many parts gets its own folder, like [LRs](lr/README.md).
 
+`[CONFIRMED]` **Company switch (Ashwin, 2026-12-19):** keep today's UI, with the switch at the top: **All** shows every company together, and each company can be picked to see it alone. Freight owed, money, totals and profit all work both ways, which makes the weekly owner payments and cash easy to manage.
+
 | Step | Feature | One line | Decision | Dev |
 |---|---|---|---|---|
 | 1-2 | [LRs](lr/README.md) | Enquiry, create and print the LR, numbers, cancelling, copies | mixed | not-started |
