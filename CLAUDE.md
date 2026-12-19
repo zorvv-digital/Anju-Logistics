@@ -47,13 +47,13 @@ Update the docs in the same turn as the change, without being asked. Before fini
 
 ## The flow in short
 
-1. **Godown team** creates and prints the LR. It has no truck and no money details.
-2. **Godown team** assigns the LR to a trip (one truck, one journey, many LRs).
+1. **Godown team** creates and prints the LR. It has no money details, and no truck until step 2 (the client may want the truck on it from the start, see Q22).
+2. **Godown team** assigns the LR to a trip (one truck, one journey, many LRs), and later updates its status and proof of delivery.
 3. **Accountant** gets it as a pending bill, makes the bill, collects from the party and pays the truck owner.
 4. **Admin** sees everything. Only the admin sees profit and totals.
 
 Easy to get wrong:
 
 - Freight, truck owner payments, deductions and locations belong to the trip, not the LR.
-- A cancelled LR number is reused by the next new LR in the same company. No number may be left unused.
+- Cancelling an LR either gives its number to the next new LR in the same company, or keeps the LR as CANCELLED with its number skipped for good. No number may go missing.
 - Each new location link expires the trip's previous one. Locations already marked are kept.

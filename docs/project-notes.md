@@ -77,6 +77,7 @@ Useful when designing, but these are observations from the sample PDF and the fi
 | 2026-12-16 | LR, truck and bill are separate steps | The prototype made them together, which is not the real flow | Ashwin |
 | 2026-12-16 | One truck carries LRs from many parties | That is how goods are sent | Ashwin |
 | 2026-12-16 | Cancelled LR numbers are reused | No number may go missing | Ashwin |
+| 2026-12-19 | Cancelling can also skip a number: the LR stays as CANCELLED with its number, which is never reused | The client asked for this provision | Client, via Akshaj |
 | 2026-12-16 | Each location link is new, for one trip, and expires the one before | Keeps the journey in order | Ashwin |
 | 2026-12-16 | Pending bill appears when the LR is assigned to a truck | | Ashwin ("I guess", so worth confirming) |
 | 2026-12-16 | Accountant and admin both handle freight for now | To be discussed with the team, see Q6 | Ashwin |
@@ -85,6 +86,7 @@ Useful when designing, but these are observations from the sample PDF and the fi
 | 2026-12-16 | Backend work is on hold until the grey areas are clear. Akshaj asks the client | Avoids building on guesses | Ashwin |
 | 2026-12-16 | The frontend clean-up changes only the code, and every screen stays exactly the same | Users should not notice it | Ashwin |
 | 2026-12-16 | Every md file is kept up to date as we work | So new Claude sessions and team members know what we know | Ashwin |
+| 2026-12-19 | The client answered Q2, Q3, Q5, Q9, Q10, Q11, Q13, Q15 and Q17, and part of Q4. The answers are in [app-flow.md](app-flow.md#answered-questions) | | Client, via Akshaj |
 
 ### Proposed by Claude, not confirmed
 - **Use a "trip"** (one truck, one journey) to hold freight, payments, deductions and locations. Ashwin has used the term since and raised no objection.
@@ -107,13 +109,14 @@ Found during the clean-up and left as they were:
 - `npm audit` reports 5 known problems in packages that come with `shadcn`. It is a tool for adding components, so check whether it can move out of the app's own packages.
 - The client's files are still in the Git history at their old place. Anyone with access to the repository can open them.
 
-**Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. The questions that affect its design most are Q2, Q3, Q4, Q5 and Q13 (Q2 and Q4 are partly answered).
+**Backend, on hold.** Work continues once the grey areas are clear. `backend/` has a FastAPI app with a health check, settings, database connection and migrations setup. It has no tables, login or app features yet, and has not been connected to a real database. See `backend/README.md`. No proposal has been written. Most design questions are now answered. The ones still affecting its design are Q21 (Anju Roadways Gujarat), Q22 (when the truck goes on the LR) and the rest of Q4.
 
 **Next steps**
-1. Akshaj answered Q1, Q6, Q7, Q8, Q12, Q16, Q18 and Q19, and parts of Q2 and Q4, on 2026-12-16, and will answer Q14 later. He asks the client the rest of the questions in [app-flow.md](app-flow.md#questions-we-need-answered), starting with the five above. A real example of one truck carrying several LRs, with its bills and what the truck owner was paid, would help too.
-2. Listen to the client's voice message and write down what it says here.
-3. Confirm the items proposed by Claude.
-4. Once the answers are in, update the flow and write the OpenSpec proposal for the backend.
+1. Akshaj answered most questions on 2026-12-16, and the client answered the rest on 2026-12-19. Their answers raised Q21 to Q24, and Q4 and Q14 are still open (Akshaj will answer Q14). Ask about these next, see [app-flow.md](app-flow.md#questions-we-need-answered). A real example of one truck carrying several LRs, with its bills and what the truck owner was paid, would help too.
+2. The team decides how the bill PDF reaches the party: the client wants a PDF, not a link (Q11).
+3. Listen to the client's voice message and write down what it says here.
+4. Confirm the items proposed by Claude.
+5. Once the answers are in, update the flow and write the OpenSpec proposal for the backend.
 
 ## Working on the project
 
