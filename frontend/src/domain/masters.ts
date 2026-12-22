@@ -20,7 +20,7 @@ export interface MasterConfig {
 }
 
 const PAN: [RegExp, string] = [/^[A-Z]{5}\d{4}[A-Z]$/, "PAN should be like ABCDE1234F"]
-const PHONE: [RegExp, string] = [/^[6-9]\d{9}$/, "Enter a 10-digit mobile number"]
+export const PHONE: [RegExp, string] = [/^[6-9]\d{9}$/, "Enter a 10-digit mobile number"]
 const TRUCK: [RegExp, string] = [/^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{3,4}$/, "Truck number should be like KL10AB1234"]
 
 export const MASTER: Record<MasterKind, MasterConfig> = {

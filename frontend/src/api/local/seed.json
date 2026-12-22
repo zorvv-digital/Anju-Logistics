@@ -433,227 +433,315 @@
    "id": "o1",
    "name": "Abdul Kareem P K",
    "pan": "DMYPA1001K",
-   "phone": null
+   "phone": "9000000001"
   },
   {
    "id": "o2",
    "name": "Mohd Shameen Mp",
    "pan": "AXXPM8181C",
-   "phone": null
+   "phone": "9000000002"
   },
   {
    "id": "o3",
    "name": "Mm Najeeb",
    "pan": "DMYPB1002R",
-   "phone": null
+   "phone": "9000000003"
   },
   {
    "id": "o4",
    "name": "Nisel Babu",
    "pan": "DMYPC1003Y",
-   "phone": null
+   "phone": "9000000004"
   },
   {
    "id": "o5",
    "name": "Sanal Chandran",
    "pan": "FWBPS1550R",
-   "phone": null
+   "phone": "9000000005"
   },
   {
    "id": "o6",
    "name": "Mohd Saidh",
    "pan": "FPGPM7678L",
-   "phone": null
+   "phone": "9000000006"
   },
   {
    "id": "o7",
    "name": "Ashir Vp",
    "pan": "AIPPA6151P",
-   "phone": null
+   "phone": "9000000007"
   },
   {
    "id": "o8",
    "name": "Pushpa G",
    "pan": "DMYPD1004F",
-   "phone": null
+   "phone": "9000000008"
   },
   {
    "id": "o9",
    "name": "Khader",
    "pan": "DMYPE1005M",
-   "phone": null
+   "phone": "9000000009"
   },
   {
    "id": "o10",
    "name": "Keerthi",
    "pan": "DMYPF1006T",
-   "phone": null
+   "phone": "9000000010"
   },
   {
    "id": "o11",
    "name": "Gh Transport",
    "pan": "DMYPG1007A",
-   "phone": null
+   "phone": "9000000011"
   },
   {
    "id": "o12",
    "name": "Dwarkesh Logistics",
    "pan": "DMYPH1008H",
-   "phone": null
+   "phone": "9000000012"
   },
   {
    "id": "o13",
    "name": "Mohd Shafi",
    "pan": "FAHPM4620J",
-   "phone": null
+   "phone": "9000000013"
   },
   {
    "id": "o14",
    "name": "Vishnu Pb",
    "pan": "HFKPB8382E",
-   "phone": null
+   "phone": "9000000014"
   },
   {
    "id": "o15",
    "name": "Jj Transport",
    "pan": "DMYPI1009O",
-   "phone": null
+   "phone": "9000000015"
   },
   {
    "id": "o16",
    "name": "Go Logistics",
    "pan": "DMYPJ1010V",
-   "phone": null
+   "phone": "9000000016"
   },
   {
    "id": "o17",
    "name": "Ummar Ca",
    "pan": "DMYPK1011C",
-   "phone": null
+   "phone": "9000000017"
   },
   {
    "id": "o18",
    "name": "Malabar Transport And Roadways",
    "pan": "DMYPL1012J",
-   "phone": null
+   "phone": "9000000018"
   },
   {
    "id": "o19",
    "name": "Sreekanth",
    "pan": "DMYPM1013Q",
-   "phone": null
+   "phone": "9000000019"
   }
  ],
  "trucks": [
   {
    "id": "t1",
    "number": "KL11CC0842",
-   "ownerId": "o1"
+   "ownerId": "o1",
+   "tyres": 6,
+   "feet": 17,
+   "passingMt": 7,
+   "homeTown": "Malappuram"
   },
   {
    "id": "t2",
    "number": "KL85D1606",
-   "ownerId": "o2"
+   "ownerId": "o2",
+   "tyres": 10,
+   "feet": 22,
+   "passingMt": 16,
+   "homeTown": "Ernakulam"
   },
   {
    "id": "t3",
    "number": "KL49H9086",
-   "ownerId": "o3"
+   "ownerId": "o3",
+   "tyres": 12,
+   "feet": 24,
+   "passingMt": 20,
+   "homeTown": "Kollam"
   },
   {
    "id": "t4",
    "number": "KL37F5174",
-   "ownerId": "o4"
+   "ownerId": "o4",
+   "tyres": 10,
+   "feet": 24,
+   "passingMt": 16,
+   "homeTown": "Kasaragod"
   },
   {
    "id": "t5",
    "number": "KL01AU1744",
-   "ownerId": "o5"
+   "ownerId": "o5",
+   "tyres": 14,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Thrissur"
   },
   {
    "id": "t6",
    "number": "KL57AB8491",
-   "ownerId": "o6"
+   "ownerId": "o6",
+   "tyres": 12,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Kannur"
   },
   {
    "id": "t7",
    "number": "KL57U4675",
-   "ownerId": "o7"
+   "ownerId": "o7",
+   "tyres": 16,
+   "feet": 32,
+   "passingMt": 30,
+   "homeTown": "Alappuzha"
   },
   {
    "id": "t8",
    "number": "TN28BJ8732",
-   "ownerId": "o8"
+   "ownerId": "o8",
+   "tyres": 6,
+   "feet": 17,
+   "passingMt": 7,
+   "homeTown": "Kozhikode"
   },
   {
    "id": "t9",
    "number": "KL57AE5769",
-   "ownerId": "o9"
+   "ownerId": "o9",
+   "tyres": 10,
+   "feet": 22,
+   "passingMt": 16,
+   "homeTown": "Palakkad"
   },
   {
    "id": "t10",
    "number": "KL40W2181",
-   "ownerId": "o13"
+   "ownerId": "o13",
+   "tyres": 12,
+   "feet": 24,
+   "passingMt": 20,
+   "homeTown": "Kottayam"
   },
   {
    "id": "t11",
    "number": "TN52AD4066",
-   "ownerId": "o10"
+   "ownerId": "o10",
+   "tyres": 10,
+   "feet": 24,
+   "passingMt": 16,
+   "homeTown": "Malappuram"
   },
   {
    "id": "t12",
    "number": "KL63K0289",
-   "ownerId": "o11"
+   "ownerId": "o11",
+   "tyres": 14,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Ernakulam"
   },
   {
    "id": "t13",
    "number": "KA01AU1744",
-   "ownerId": "o5"
+   "ownerId": "o5",
+   "tyres": 12,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Kollam"
   },
   {
    "id": "t14",
    "number": "HR38AA2944",
-   "ownerId": "o12"
+   "ownerId": "o12",
+   "tyres": 16,
+   "feet": 32,
+   "passingMt": 30,
+   "homeTown": "Kasaragod"
   },
   {
    "id": "t15",
    "number": "KL46AC2493",
-   "ownerId": "o14"
+   "ownerId": "o14",
+   "tyres": 6,
+   "feet": 17,
+   "passingMt": 7,
+   "homeTown": "Thrissur"
   },
   {
    "id": "t16",
    "number": "GJ38TA3397",
-   "ownerId": "o15"
+   "ownerId": "o15",
+   "tyres": 10,
+   "feet": 22,
+   "passingMt": 16,
+   "homeTown": "Kannur"
   },
   {
    "id": "t17",
    "number": "KL43S0691",
-   "ownerId": "o16"
+   "ownerId": "o16",
+   "tyres": 12,
+   "feet": 24,
+   "passingMt": 20,
+   "homeTown": "Alappuzha"
   },
   {
    "id": "t18",
    "number": "KL45Y7953",
-   "ownerId": "o17"
+   "ownerId": "o17",
+   "tyres": 10,
+   "feet": 24,
+   "passingMt": 16,
+   "homeTown": "Kozhikode"
   },
   {
    "id": "t19",
    "number": "GJ27TJ3497",
-   "ownerId": "o18"
+   "ownerId": "o18",
+   "tyres": 14,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Palakkad"
   },
   {
    "id": "t20",
    "number": "TN78MB4528",
-   "ownerId": null
+   "ownerId": null,
+   "tyres": 12,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Kottayam"
   },
   {
    "id": "t21",
    "number": "KL11CC3757",
-   "ownerId": "o19"
+   "ownerId": "o19",
+   "tyres": 16,
+   "feet": 32,
+   "passingMt": 30,
+   "homeTown": "Malappuram"
   },
   {
    "id": "t22",
    "number": "KL58AH1029",
-   "ownerId": null
+   "ownerId": null,
+   "tyres": 6,
+   "feet": 17,
+   "passingMt": 7,
+   "homeTown": "Ernakulam"
   }
  ],
  "drivers": [
@@ -685,7 +773,7 @@
   {
    "id": "d6",
    "name": "Latheesh",
-   "phone": null
+   "phone": "9000000020"
   },
   {
    "id": "dd1",

@@ -6,12 +6,13 @@ import oldEntry from "@/test/savedByOldApp.json"
 import { TODAY } from "@/test/setup"
 import { api } from ".."
 import seed from "./seed.json"
+import { upgrade, VERSION } from "./upgrade"
 
 const start = () => putSaved({ ...makeDb(), role: "owner", userName: "Owner", company: "all", recent: {} })
 const booking = (over: Partial<BookingInput> = {}): BookingInput => ({
   company: "logistics", lrNo: 892, date: TODAY, consignorId: "p1", consigneeId: "p2", from: "Vadodara", to: "Cochin", material: "Nets",
   billTo: "consignee", billToPartyId: null, billingGst: null, billAmount: 90000, discount: 0, payMode: "tbb", newReceipt: 0, truckId: "t1",
-  driverId: null, freight: 85000, newOwnerPayment: 0, remarks: null, ...over,
+  driverId: null, freight: 85000, newOwnerPayment: 0, remarks: null, truckSpec: null, ownerPhone: null, driverPhone: null, ...over,
 })
 
 describe("load", () => {
@@ -24,8 +25,10 @@ describe("load", () => {
   test("data written by the old app is all there", async () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(oldEntry))
     const { data, session } = await api.load()
-    expect({ ...data, ...session }).toEqual(oldEntry.state)
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(oldEntry)
+    // Everything kept, with only the blanks of the newest upgrade filled in
+    const upgraded = upgrade(oldEntry.state as never, oldEntry.version, seed as never)
+    expect({ ...data, ...session }).toEqual(upgraded)
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual({ state: upgraded, version: VERSION })
   })
   test("data that can't be read is reported, not thrown away", async () => {
     localStorage.setItem(STORAGE_KEY, "{broken")
@@ -144,5 +147,15 @@ describe("session", () => {
     start()
     expect((await api.resetDemo()).lrs).toEqual(seed.lrs)
     expect(saved()).toMatchObject({ role: "owner", recent: {}, lrs: seed.lrs })
+  })
+})
+
+describe("upgrading data saved by an older version", () => {
+  test("lists that were never saved come from the demo data, not as empty", async () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: { role: "owner", userName: "Owner" }, version: 4 }))
+    const { data } = await api.load()
+    expect(data.trucks).toEqual(seed.trucks)
+    expect(data.owners).toEqual(seed.owners)
+    expect(data.drivers).toEqual(seed.drivers)
   })
 })

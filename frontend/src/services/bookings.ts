@@ -3,8 +3,11 @@ import type { BookingInput, LrStatus, NewPayment, OwnerDeduction, PaymentSide } 
 import { putLrs, putMaster } from "@/store/dataStore"
 
 export async function saveBooking(input: BookingInput) {
-  const { booking, party } = await api.saveBooking(input)
+  const { booking, party, truck, owner, driver } = await api.saveBooking(input)
   if (party) putMaster("parties", party)
+  if (truck) putMaster("trucks", truck)
+  if (owner) putMaster("owners", owner)
+  if (driver) putMaster("drivers", driver)
   putLrs([booking])
   return booking
 }

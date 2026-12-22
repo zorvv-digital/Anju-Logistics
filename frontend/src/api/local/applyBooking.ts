@@ -8,7 +8,8 @@ const NEW_BOOKING = {
 
 /** The booking as it should be saved. Everything the form doesn't send is kept from the existing booking. */
 export function applyBooking(input: BookingInput, existing: Lr | null): Lr {
-  const { billingGst: _, newReceipt, newOwnerPayment, ...fields } = input
+  // Truck, owner and driver details belong to those records, not to the booking
+  const { billingGst: _, truckSpec: _t, ownerPhone: _o, driverPhone: _d, newReceipt, newOwnerPayment, ...fields } = input
   const before = existing ?? NEW_BOOKING
   const add = (amount: number, note: string) => (amount > 0 ? [{ id: uid("pay"), date: today(), amount, note }] : [])
   return {

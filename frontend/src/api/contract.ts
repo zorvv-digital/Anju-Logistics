@@ -1,5 +1,5 @@
 import type {
-  BookingInput, Db, Lr, LrStatus, MasterKind, NewPayment, OwnerDeduction, Party, PaymentSide, Session, SettlementInput,
+  BookingInput, Db, Driver, Lr, LrStatus, MasterKind, NewPayment, Owner, OwnerDeduction, Party, PaymentSide, Session, SettlementInput, Truck,
 } from "@/domain/types"
 
 export type NewMaster<K extends MasterKind> = Omit<Db[K][number], "id">
@@ -14,7 +14,8 @@ export interface Api {
   load: () => Promise<{ data: Db; session: Session }>
 
   /** Also saves a new billing GST to the party. `party` is null when the party did not change. */
-  saveBooking: (input: BookingInput) => Promise<{ booking: Lr; party: Party | null }>
+  /** Also returns the party, truck, owner and driver when the booking changed their details */
+  saveBooking: (input: BookingInput) => Promise<{ booking: Lr; party: Party | null; truck: Truck | null; owner: Owner | null; driver: Driver | null }>
   addPayment: (lrId: string, side: PaymentSide, payment: NewPayment) => Promise<Lr>
   removePayment: (lrId: string, side: PaymentSide, paymentId: string) => Promise<Lr>
   removeDeduction: (lrId: string, deductionId: string) => Promise<Lr>

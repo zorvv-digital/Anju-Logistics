@@ -1,5 +1,5 @@
 import { billingPartyId, withStatus } from "@/domain/bookings"
-import type { BookingInput, Lr, LrStatus, NewPayment, OwnerDeduction, Party, PaymentSide, SettlementInput } from "@/domain/types"
+import type { BookingInput, Driver, Lr, LrStatus, NewPayment, Owner, OwnerDeduction, Party, PaymentSide, SettlementInput, Truck, TruckSpec } from "@/domain/types"
 import { today } from "@/lib/dates"
 import { applyBooking } from "./applyBooking"
 import { update } from "./localDb"
@@ -16,10 +16,20 @@ function change(lrId: string, fn: (lr: Lr) => Lr) {
   return changed!
 }
 
+/** The record with the given values, or null when none of them is new. Empty values keep what is on file. */
+function changed<T extends object>(item: T | undefined, values: Partial<T>): T | null {
+  if (!item) return null
+  const fresh = Object.entries(values).filter(([k, v]) => v != null && v !== item[k as keyof T])
+  return fresh.length ? { ...item, ...Object.fromEntries(fresh) } : null
+}
+
 export async function saveBooking(input: BookingInput) {
   let booking!: Lr
   let party: Party | null = null
-  update(({ lrs, parties }) => {
+  let truck: Truck | null = null
+  let owner: Owner | null = null
+  let driver: Driver | null = null
+  update(({ lrs, parties, trucks, owners, drivers }) => {
     const existing = input.id ? lrs.find((l) => l.id === input.id) : null
     if (existing === undefined) throw new Error("Booking not found")
     booking = applyBooking(input, existing)
@@ -27,12 +37,21 @@ export async function saveBooking(input: BookingInput) {
     const payer = parties.find((p) => p.id === billingPartyId(input))
     if (payer && input.billingGst && input.billingGst !== payer.gst) party = { ...payer, gst: input.billingGst }
 
+    const onFile = trucks.find((t) => t.id === input.truckId)
+    truck = changed<Truck>(onFile, input.truckSpec ?? ({} as TruckSpec))
+    owner = changed(owners.find((o) => o.id === onFile?.ownerId), { phone: input.ownerPhone })
+    driver = changed(drivers.find((d) => d.id === input.driverId), { phone: input.driverPhone })
+    const swap = <T extends { id: string }>(list: T[], item: T | null) => (item ? list.map((x) => (x.id === item.id ? item : x)) : list)
+
     return {
       lrs: existing ? lrs.map((l) => (l === existing ? booking : l)) : [booking, ...lrs],
       parties: party ? parties.map((p) => (p === payer ? party! : p)) : parties,
+      trucks: swap(trucks, truck),
+      owners: swap(owners, owner),
+      drivers: swap(drivers, driver),
     }
   })
-  return { booking, party }
+  return { booking, party, truck, owner, driver }
 }
 
 export const addPayment = async (lrId: string, side: PaymentSide, payment: NewPayment) =>

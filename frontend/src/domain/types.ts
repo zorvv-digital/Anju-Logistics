@@ -24,7 +24,18 @@ export interface Truck {
   id: string
   number: string
   ownerId: string | null
+  /** Number of tyres: 6, 10, 12 wheel and so on (absent on older records) */
+  tyres?: number | null
+  /** Body length in feet */
+  feet?: number | null
+  /** Passing (load) capacity in tonnes: 10, 12, 25, 30 MT and so on */
+  passingMt?: number | null
+  /** Home town, usually a district of Kerala */
+  homeTown?: string | null
 }
+
+/** A truck's size and home town, as the booking form sends them. Empty means "keep what is on file". */
+export type TruckSpec = Pick<Truck, "tyres" | "feet" | "passingMt" | "homeTown">
 
 export interface Driver {
   id: string
@@ -129,6 +140,11 @@ export interface BookingInput
   billToPartyId: string | null
   /** GST of the billing party, saved to that party if it is new */
   billingGst: string | null
+  /** The truck's size and home town, saved to the truck when they change */
+  truckSpec: TruckSpec | null
+  /** Saved to the truck's owner and to the driver when they change */
+  ownerPhone: string | null
+  driverPhone: string | null
   /** Received from the party with this save, on top of earlier receipts */
   newReceipt: number
   /** Paid to the truck owner with this save, on top of earlier payments */
