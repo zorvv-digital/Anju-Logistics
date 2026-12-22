@@ -30,7 +30,7 @@ describe("every action shows what was saved", () => {
   const input = {
     company: "logistics", lrNo: 892, date: TODAY, consignorId: "p1", consigneeId: "p2", from: "A", to: "B", material: "M", billTo: "consignee",
     billToPartyId: null, billingGst: "24AAFCB1234A1Z5", billAmount: 1, discount: 0, payMode: "tbb", newReceipt: 0, truckId: null, driverId: null,
-    freight: 0, newOwnerPayment: 0, remarks: null,
+    freight: 0, newOwnerPayment: 0, remarks: null, truckSpec: null, ownerPhone: null, driverPhone: null,
   } as const
 
   test("booking", async () => {

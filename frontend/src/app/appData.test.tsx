@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react"
 import { describe, expect, test } from "vitest"
 import seed from "@/api/local/seed.json"
+import { upgrade as upgradeData, VERSION } from "@/api/local/upgrade"
 import { lrMoney } from "@/domain/money"
 import { openApp, putSaved, reopenApp, saved, savedLr, type SavedState } from "@/test/app"
 import { makeDb } from "@/test/fixtures"
@@ -12,7 +13,7 @@ async function upgrade(state: Partial<SavedState>, version: number) {
   putSaved({ ...makeDb(), role: "owner", userName: "Owner", company: "all", recent: {}, ...state }, version)
   await reopenApp("/")
   await screen.findByRole("heading", { name: "Today" })
-  expect(JSON.parse(localStorage.getItem("anju-demo")!).version).toBe(4)
+  expect(JSON.parse(localStorage.getItem("anju-demo")!).version).toBe(VERSION)
   return saved()
 }
 
@@ -34,7 +35,7 @@ describe("Data is kept between visits", () => {
     // Saving something new keeps the rest exactly as it was
     await user.click(screen.getByRole("button", { name: "Mark delivered" }))
     const { lrs, ...rest } = saved()
-    const { lrs: oldLrs, ...oldRest } = oldEntry.state
+    const { lrs: oldLrs, ...oldRest } = upgradeData(oldEntry.state as never, oldEntry.version, seed as never) as typeof oldEntry.state
     expect(rest).toEqual(oldRest)
     expect(lrs.filter((l) => l.id !== "b1")).toEqual(oldLrs.filter((l) => l.id !== "b1"))
     expect(savedLr("b1")).toEqual({ ...oldLrs.find((l) => l.id === "b1"), status: "delivered", deliveredOn: "2026-11-25" })
@@ -68,6 +69,16 @@ describe("Older saved data is upgraded", () => {
     const parties = (gst: string) => makeDb().parties.map((p) => (p.id === "p4" ? { ...p, gst } : p))
     const gstOf = (s: SavedState) => s.parties.find((p) => p.id === "p4")!.gst
     expect(gstOf(await upgrade({ parties: parties(MISTYPED) }, version))).toBe("32ALIPP8511G1Z6")
+  })
+
+  test("Truck details and phones: only the blanks get dummy values", async () => {
+    const db = makeDb()
+    const s = await upgrade({ trucks: [{ ...db.trucks[0], tyres: 22, homeTown: "Idukki" }, ...db.trucks.slice(1)] }, 4)
+    expect(s.trucks[0]).toMatchObject({ number: "KL 49-H 9086", tyres: 22, homeTown: "Idukki", feet: 17, passingMt: 7 })
+    expect(s.trucks.every((t) => t.tyres && t.feet && t.passingMt && t.homeTown)).toBe(true)
+    expect(s.owners.map((o) => o.phone)).toEqual(["9544800756", "9000000001"])
+    expect(s.drivers.find((d) => d.id === "d1")!.phone).toBe("9037002412")
+    expect(s.drivers.every((d) => /^9\d{9}$/.test(d.phone!))).toBe(true)
   })
 
   test("Mistyped GST number: one the user changed is left alone", async () => {

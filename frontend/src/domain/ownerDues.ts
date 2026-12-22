@@ -37,7 +37,7 @@ export function ownerDues(lrs: Lr[], look: Pick<Lookups, "owner" | "ownerOfTruck
 export const trucksOf = (trucks: Truck[], owner: Owner | null) => trucks.filter((t) => t.ownerId && t.ownerId === owner?.id)
 
 /** "KL 49-H 9086" → "kl49h9086", so truck numbers match however they're typed */
-const squash = (s: string) => s.toLowerCase().replace(/[\s\-./]/g, "")
+export const squash = (s: string) => s.toLowerCase().replace(/[\s\-./]/g, "")
 
 /** Search by part of the owner's name, or of any truck they own. */
 export function findOwners(dues: OwnerDue[], trucks: Truck[], search: string) {

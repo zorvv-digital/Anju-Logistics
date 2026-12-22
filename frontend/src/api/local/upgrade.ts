@@ -1,13 +1,14 @@
 import type { Db } from "@/domain/types"
-import { dummyGst, dummyPan } from "./dummyIds"
+import { dummyGst, dummyPan, dummyPhone, dummyTruckSpec } from "./dummyIds"
 
-export const VERSION = 4
+export const VERSION = 5
 
 /**
  * Bring data saved by an older version up to date.
  * v2: every party gets a GST and every owner a PAN (dummy where none was given)
  * v3: Oct–Nov demo bookings and drivers added to the seed
  * v4: Pee Key Enterprises' seed GST was mistyped (failed the format check)
+ * v5: trucks get tyres, length, passing and home town, and owners and drivers a phone (dummy where none was given)
  */
 export function upgrade<S extends Db>(saved: S, version: number, seed: Db): S {
   const s = { ...saved }
@@ -26,6 +27,19 @@ export function upgrade<S extends Db>(saved: S, version: number, seed: Db): S {
     let g = 100, n = 100 // start past the seed's dummies so added ones don't collide
     s.parties = s.parties?.map((p) => (p.gst ? p : { ...p, gst: seedGst.get(p.id) ?? dummyGst(g++) }))
     s.owners = s.owners?.map((o) => (o.pan ? o : { ...o, pan: seedPan.get(o.id) ?? dummyPan(n++) }))
+  }
+  if (version < 5) {
+    // After the steps above, so demo drivers added by v3 are filled in too
+    // A list missing from what was saved stays missing, so the demo data fills it in
+    let n = 1
+    if (s.trucks) {
+      s.trucks = s.trucks.map((t, i) => {
+        const d = dummyTruckSpec(i)
+        return { ...t, tyres: t.tyres ?? d.tyres, feet: t.feet ?? d.feet, passingMt: t.passingMt ?? d.passingMt, homeTown: t.homeTown ?? d.homeTown }
+      })
+    }
+    if (s.owners) s.owners = s.owners.map((o) => (o.phone ? o : { ...o, phone: dummyPhone(n++) }))
+    if (s.drivers) s.drivers = s.drivers.map((d) => (d.phone ? d : { ...d, phone: dummyPhone(n++) }))
   }
   return s
 }

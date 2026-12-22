@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
+import { VERSION } from "@/api/local/upgrade"
 import App from "@/app/App"
 import { preloadPages } from "@/app/pages"
 import type { Company, Db, Role } from "@/domain/types"
@@ -24,7 +25,7 @@ export interface SavedState extends Db {
 export const saved = (): SavedState => JSON.parse(localStorage.getItem(STORAGE_KEY)!).state
 export const savedLr = (id: string) => saved().lrs.find((l) => l.id === id)!
 
-export const putSaved = (state: Partial<SavedState>, version = 4) => localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, version }))
+export const putSaved = (state: Partial<SavedState>, version = VERSION) => localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, version }))
 
 /** Forget what is in memory, the way closing the page would. Storage stays. */
 function closePage() {

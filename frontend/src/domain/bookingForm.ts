@@ -3,6 +3,7 @@ import { money } from "@/lib/format"
 import { parseAmount } from "@/lib/parseAmount"
 import { billingPartyId } from "./bookings"
 import { GST, normalizeGst } from "./gst"
+import { PHONE } from "./masters"
 import type { BillTo, BookingInput, Company, Lr, PayMode } from "./types"
 
 /** Form-side shape: amounts kept as text so inputs can be empty while typing. */
@@ -27,7 +28,14 @@ export interface LrDraft {
   receipt: string
   payMode: PayMode
   truckId: string | null
+  /** Filled in from the truck, its owner and the driver when picked. Changes are saved back to them. */
+  tyres: string
+  feet: string
+  passingMt: string
+  homeTown: string
+  ownerPhone: string
   driverId: string | null
+  driverPhone: string
   freight: string
   /** Amount paid to the truck owner with this save (added as a new owner payment) */
   paid: string
@@ -39,15 +47,18 @@ export type LrErrors = Partial<Record<keyof LrDraft, string>>
 export const emptyDraft = (company: Company, lrNo: number): LrDraft => ({
   company, lrNo: String(lrNo), date: today(), consignorId: null, consigneeId: null, from: "", to: "",
   material: "", billTo: "consignee", billToPartyId: null, billingGst: "", billAmount: "", discount: "", receipt: "", payMode: "tbb", truckId: null,
-  driverId: null, freight: "", paid: "", remarks: "",
+  ...NO_TRUCK, driverId: null, driverPhone: "", freight: "", paid: "", remarks: "",
 })
+
+/** The truck fields when no truck is picked. */
+export const NO_TRUCK = { tyres: "", feet: "", passingMt: "", homeTown: "", ownerPhone: "" }
 
 export const draftFromLr = (lr: Lr, gstOf: (partyId: string | null) => string): LrDraft => ({
   id: lr.id, company: lr.company, lrNo: String(lr.lrNo), date: lr.date, consignorId: lr.consignorId,
   consigneeId: lr.consigneeId, from: lr.from, to: lr.to, material: lr.material, billTo: lr.billTo,
   billToPartyId: lr.billToPartyId ?? null, billingGst: gstOf(billingPartyId(lr)),
   billAmount: String(lr.billAmount || ""), discount: String(lr.discount || ""), receipt: "", payMode: lr.payMode,
-  truckId: lr.truckId, driverId: lr.driverId, freight: String(lr.freight || ""), paid: "", remarks: lr.remarks ?? "",
+  truckId: lr.truckId, ...NO_TRUCK, driverId: lr.driverId, driverPhone: "", freight: String(lr.freight || ""), paid: "", remarks: lr.remarks ?? "",
 })
 
 /** What is still to collect after the receipts already saved (before this form's new receipt). */
@@ -88,6 +99,14 @@ export function validateLr(
   // Imported LRs billed under another LR ("Incl in LR#") legitimately have 0, so only enforce on new ones
   if (!d.id && !e.billAmount && parseAmount(d.billAmount) === 0) e.billAmount = "Enter the bill amount"
   if (d.freight && !d.truckId) e.truckId = "Choose the truck this freight is for"
+  for (const k of ["ownerPhone", "driverPhone"] as const) {
+    if (d[k].trim() && !PHONE[0].test(d[k].replace(/\s/g, ""))) e[k] = PHONE[1]
+  }
+  if (d.tyres.trim() && !/^\d{1,2}$/.test(d.tyres.trim())) e.tyres = "Enter the number of tyres, like 10"
+  for (const k of ["feet", "passingMt"] as const) {
+    const v = Number(d[k].trim())
+    if (d[k].trim() && !(v > 0 && v < 1000)) e[k] = "Enter a number, like 24"
+  }
   if (parseAmount(d.discount) > parseAmount(d.billAmount)) e.discount = "Discount can't be more than the bill"
   if (!e.receipt && d.payMode !== "topay" && parseAmount(d.receipt) > billBalance(d, alreadyReceived)) {
     e.receipt = `Only ${money(billBalance(d, alreadyReceived))} is left to collect`
@@ -100,6 +119,8 @@ export function validateLr(
 }
 
 export const margin = (d: LrDraft) => parseAmount(d.billAmount) - parseAmount(d.discount) - parseAmount(d.freight)
+
+const numberOrNull = (s: string) => (s.trim() ? Number(s.trim()) : null)
 
 /** Turn a valid form into what gets saved. */
 export function toBookingInput(d: LrDraft): BookingInput {
@@ -122,7 +143,12 @@ export function toBookingInput(d: LrDraft): BookingInput {
     payMode: d.payMode,
     newReceipt: topay ? 0 : parseAmount(d.receipt),
     truckId: d.truckId,
+    truckSpec: d.truckId
+      ? { tyres: numberOrNull(d.tyres), feet: numberOrNull(d.feet), passingMt: numberOrNull(d.passingMt), homeTown: d.homeTown.trim() || null }
+      : null,
+    ownerPhone: (d.truckId && d.ownerPhone.replace(/\s/g, "")) || null,
     driverId: d.driverId,
+    driverPhone: (d.driverId && d.driverPhone.replace(/\s/g, "")) || null,
     freight: parseAmount(d.freight),
     newOwnerPayment: topay || !d.truckId ? 0 : parseAmount(d.paid),
     remarks: d.remarks.trim() || null,
