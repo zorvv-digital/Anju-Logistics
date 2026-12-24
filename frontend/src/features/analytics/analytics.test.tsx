@@ -140,6 +140,6 @@ describe("Figures are split by party and company", () => {
     await open("", [bill("2026-11-10", 1000), bill("2026-11-11", 600, { company: "roadways" })])
     await screen.findByText("By company")
     const rows = within(card("By company")).getAllByRole("row").slice(1)
-    expect(rows.map(cells)).toEqual([["Anju Logistics", "1", "₹1,000", "₹500", "50%"], ["Anju Roadways", "1", "₹600", "₹300", "50%"]])
+    expect(rows.map(cells)).toEqual([["Anju Logistics", "1", "₹1,000", "₹500", "50%"], ["Anju Roadways", "1", "₹600", "₹300", "50%"], ["Anju Roadways Gujarat", "0", "₹0", "₹0", "—"]])
   })
 })

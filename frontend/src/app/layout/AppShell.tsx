@@ -26,7 +26,7 @@ export function AppShell() {
         <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 bg-background/85 px-4 py-3 backdrop-blur md:px-6 print:hidden">
           <SidebarTrigger className="size-10 rounded-full bg-card shadow-xs ring-1 ring-black/[0.06]" />
           <div className="order-last w-full sm:order-none sm:w-auto">
-            <CompanyTabs withBoth value={company} onChange={setCompany} />
+            <CompanyTabs withAll value={company} onChange={setCompany} />
           </div>
           <div className="ml-auto flex items-center gap-2">
             <Link

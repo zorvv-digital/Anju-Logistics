@@ -1,7 +1,7 @@
 ---
 title: Open questions
 decision: open
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # Open questions
@@ -132,6 +132,17 @@ Numbering note: a draft made on 2026-12-19, before Akshaj's Q21 to Q24 were merg
 11. Booking clerk signature: who signs, and does the app need it?
 12. Remarks: what is usually written?
 - Affects: the [LR](product/features/lr/README.md) form and [printing](product/features/lr/printing.md).
+
+## From Anju Roadways Gujarat's sheet (2026-12-22)
+
+**Q44. What goes on Anju Roadways Gujarat's invoice and LR: its address, GSTIN, PAN, bank account and logo?**
+- Known: the prototype prints the Anju Logistics address, contact and bank details on all three companies' invoices. Anju Roadways' GSTIN and PAN are not known either.
+- Affects: the invoice and LR print for each company.
+- Assumed for now: the same address, contact and bank details as the others, with the company's own name and no GSTIN or PAN.
+
+**Q45. In Anju Roadways Gujarat's sheet, the column after Paid is called "Balance/Commission". Is that amount still owed to the truck owner, or commission the company kept?**
+- Affects: what is owed to truck owners, and [profit](product/features/profit.md).
+- Assumed for now: still owed to the truck owner, as in the other two sheets.
 
 ## Answered
 

@@ -37,7 +37,7 @@ export function useBookingForm(existing: Lr | null) {
       const d = draftFromLr(existing, savedGst)
       return { ...d, ...truckOnFile(d.truckId), driverPhone: driverPhoneOnFile(d.driverId) }
     }
-    const company: Company = companyOnScreen === "roadways" ? "roadways" : "logistics"
+    const company: Company = companyOnScreen === "all" ? "logistics" : companyOnScreen
     return emptyDraft(company, nextLrNo(lrs, company))
   })
   const [errors, setErrors] = useState<LrErrors>({})

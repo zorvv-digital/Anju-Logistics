@@ -76,15 +76,33 @@ describe("Older saved data is upgraded", () => {
     const s = await upgrade({ trucks: [{ ...db.trucks[0], tyres: 22, homeTown: "Idukki" }, ...db.trucks.slice(1)] }, 4)
     expect(s.trucks[0]).toMatchObject({ number: "KL 49-H 9086", tyres: 22, homeTown: "Idukki", feet: 17, passingMt: 7 })
     expect(s.trucks.every((t) => t.tyres && t.feet && t.passingMt && t.homeTown)).toBe(true)
-    expect(s.owners.map((o) => o.phone)).toEqual(["9544800756", "9000000001"])
+    expect(s.owners.slice(0, 2).map((o) => o.phone)).toEqual(["9544800756", "9000000001"])
     expect(s.drivers.find((d) => d.id === "d1")!.phone).toBe("9037002412")
     expect(s.drivers.every((d) => /^9\d{9}$/.test(d.phone!))).toBe(true)
   })
 
   test("Mistyped GST number: one the user changed is left alone", async () => {
-    const s = await upgrade({}, 3)
-    expect(s.parties).toEqual(makeDb().parties)
-    expect(s.lrs).toEqual(makeDb().lrs)
+    const s = await upgrade({}, 5)
+    expect(s.parties).toEqual([...makeDb().parties, ...seed.parties.filter((p) => p.id.startsWith("pg"))])
+    expect(s.lrs.slice(0, 4)).toEqual(makeDb().lrs)
+  })
+
+  test("Anju Roadways Gujarat and its records are added, and nothing else changes", async () => {
+    const before = makeDb()
+    const s = await upgrade({}, 5)
+    const gujarat = s.lrs.filter((l) => l.company === "gujarat")
+    expect(gujarat.map((l) => l.lrNo)).toEqual([111, 112, 113, 114, 115, 116, 117])
+    expect(s.lrs.slice(0, 4)).toEqual(before.lrs)
+    expect(s.trucks.slice(0, 3)).toEqual(before.trucks)
+    // Every record a Gujarat LR points to is there
+    for (const l of gujarat) {
+      expect(s.parties.some((p) => p.id === l.consignorId) && s.parties.some((p) => p.id === l.consigneeId)).toBe(true)
+      expect(s.trucks.some((t) => t.id === l.truckId) || seed.trucks.some((t) => t.id === l.truckId)).toBe(true)
+    }
+    // Running the step again adds nothing twice
+    const again = upgradeData(s as never, 5, seed as never) as SavedState
+    expect(again.lrs).toHaveLength(s.lrs.length)
+    expect(again.parties).toHaveLength(s.parties.length)
   })
 })
 

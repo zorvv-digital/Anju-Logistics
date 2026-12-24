@@ -23,7 +23,7 @@ describe("Truck owners has two tabs", () => {
     const { user } = await openApp("/owners")
     await user.click(await screen.findByRole("tab", { name: "Truck details" }))
     expect(window.location.search).toBe("?tab=trucks")
-    expect(screen.getByText("3 trucks on file · Logistics and Roadways together")).toBeVisible()
+    expect(screen.getByText("3 trucks on file · all companies together")).toBeVisible()
     expect(truckNumbers()).toEqual(["KL 49-H 9086", "KL10AB1234", "GJ05CD7777"])
     expect(screen.queryByRole("button", { name: "Pay" })).toBeNull()
   })

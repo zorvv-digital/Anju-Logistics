@@ -6,7 +6,7 @@ export function byCompany(lrs: Lr[], company: Company | "all") {
   return company === "all" ? lrs : lrs.filter((l) => l.company === company)
 }
 
-const FIRST_LR_NO: Record<Company, number> = { logistics: 1, roadways: 3001 }
+const FIRST_LR_NO: Record<Company, number> = { logistics: 1, roadways: 3001, gujarat: 101 }
 
 /** Each company numbers its LRs separately. */
 export function nextLrNo(lrs: Lr[], company: Company) {

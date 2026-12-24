@@ -3,13 +3,15 @@ import { COMPANY_LABEL } from "@/domain/labels"
 import type { Totals } from "@/domain/money"
 import type { Company } from "@/domain/types"
 import { moneyShort } from "@/lib/format"
-import { tintBg } from "@/lib/tint"
+import { tintBg, type Tint } from "@/lib/tint"
 import { cn } from "@/lib/utils"
+
+const TINT: Record<Company, Tint> = { logistics: "rose", roadways: "sky", gujarat: "mint" }
 
 /** One company's bookings at a glance, for the owner. */
 export function CompanySummary({ company, totals }: { company: Company; totals: Totals }) {
   return (
-    <div className={cn("rounded-2xl p-5", tintBg[company === "roadways" ? "sky" : "rose"])}>
+    <div className={cn("rounded-2xl p-5", tintBg[TINT[company]])}>
       <div className="flex items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
           <img src="/logo-mark.png" alt="" className="size-6" />

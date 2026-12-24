@@ -10,7 +10,7 @@ updated: 2026-12-19
 
 From their handwritten notes (`Plans and details 1` to `3` in `docs/client/`). Where [features/](features/README.md) say something different, they are newer and win.
 
-- Profit and expenses are kept separately for the two companies, but what is owed to a truck owner shows as one amount across both.
+- Profit and expenses are kept separately for the two companies, but what is owed to a truck owner shows as one amount across both. (Written when there were two companies. There are now three, Q21.)
 - A dashboard shows how much customers still owe, and how much is owed to truck owners.
 - Upload an Excel file to update records, see the records in an Excel-style view, and download them as Excel (see Q14).
 - Show profit, overall amount and freight given.

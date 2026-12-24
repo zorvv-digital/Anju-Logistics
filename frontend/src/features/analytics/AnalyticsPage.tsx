@@ -27,7 +27,7 @@ function Analytics() {
     <>
       <PageHeader
         title="Analytics"
-        description={`${company === "all" ? "Logistics and Roadways" : COMPANY_LABEL[company]} · change company from the switch at the top`}
+        description={`${company === "all" ? "All companies" : COMPANY_LABEL[company]} · change company from the switch at the top`}
       />
       <PeriodFilter period={period} label={label} setFilter={setFilter} />
       {lrs.length === 0 ? (
