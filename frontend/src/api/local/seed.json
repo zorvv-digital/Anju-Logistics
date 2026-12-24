@@ -426,6 +426,41 @@
    "gst": "32DMYFI1035O1Z7",
    "address": null,
    "phone": null
+  },
+  {
+   "id": "pg1",
+   "name": "Utech Fasten Pvt Ltd",
+   "gst": "24AAACU7305B1ZW",
+   "address": null,
+   "phone": null
+  },
+  {
+   "id": "pg2",
+   "name": "Saras Enterprises",
+   "gst": "32DMYFJ1036V1Z0",
+   "address": null,
+   "phone": null
+  },
+  {
+   "id": "pg3",
+   "name": "New Gujarat Tin Circle Depot Pvt Ltd",
+   "gst": "32DMYFK1037C1Z3",
+   "address": null,
+   "phone": null
+  },
+  {
+   "id": "pg4",
+   "name": "3N Eco Pack Private Ltd",
+   "gst": "32AACCZ1898E1Z8",
+   "address": null,
+   "phone": null
+  },
+  {
+   "id": "pg5",
+   "name": "Bm Trading",
+   "gst": "32DMYFL1038J1Z6",
+   "address": null,
+   "phone": null
   }
  ],
  "owners": [
@@ -542,6 +577,24 @@
    "name": "Sreekanth",
    "pan": "DMYPM1013Q",
    "phone": "9000000019"
+  },
+  {
+   "id": "og1",
+   "name": "Shihab",
+   "pan": "PSCPS3430P",
+   "phone": "9000000021"
+  },
+  {
+   "id": "og2",
+   "name": "Prayagdas",
+   "pan": "DMYPN1014X",
+   "phone": "9000000022"
+  },
+  {
+   "id": "og3",
+   "name": "Rahul Kr",
+   "pan": "DMYPO1015E",
+   "phone": "9000000023"
   }
  ],
  "trucks": [
@@ -742,6 +795,42 @@
    "feet": 17,
    "passingMt": 7,
    "homeTown": "Ernakulam"
+  },
+  {
+   "id": "tg1",
+   "number": "KL10BN3722",
+   "ownerId": "og1",
+   "tyres": 10,
+   "feet": 22,
+   "passingMt": 16,
+   "homeTown": "Kollam"
+  },
+  {
+   "id": "tg2",
+   "number": "KL13BB7191",
+   "ownerId": "og2",
+   "tyres": 12,
+   "feet": 24,
+   "passingMt": 20,
+   "homeTown": "Kasaragod"
+  },
+  {
+   "id": "tg3",
+   "number": "KL56AA8932",
+   "ownerId": "og3",
+   "tyres": 10,
+   "feet": 24,
+   "passingMt": 16,
+   "homeTown": "Thrissur"
+  },
+  {
+   "id": "tg4",
+   "number": "KL43R9205",
+   "ownerId": "o16",
+   "tyres": 14,
+   "feet": 32,
+   "passingMt": 25,
+   "homeTown": "Kannur"
   }
  ],
  "drivers": [
@@ -814,6 +903,11 @@
    "id": "dd8",
    "name": "Jithin",
    "phone": "9846009597"
+  },
+  {
+   "id": "dg1",
+   "name": "Udayan",
+   "phone": "9000000024"
   }
  ],
  "places": [
@@ -932,6 +1026,22 @@
   {
    "id": "p29",
    "name": "Kondotty"
+  },
+  {
+   "id": "plg1",
+   "name": "Kollam"
+  },
+  {
+   "id": "plg2",
+   "name": "Dabhoi, Vadodara"
+  },
+  {
+   "id": "plg3",
+   "name": "Waghodia, Bdq"
+  },
+  {
+   "id": "plg4",
+   "name": "Kalady, Ernklm"
   }
  ],
  "lrs": [
@@ -4860,6 +4970,272 @@
      "place": "Near Vapi"
     }
    ]
+  },
+  {
+   "id": "lrg1",
+   "company": "gujarat",
+   "lrNo": 111,
+   "date": "2026-10-07",
+   "consignorId": "pg1",
+   "consigneeId": "pg2",
+   "from": "Vadodara",
+   "to": "Kollam",
+   "material": "Wire Nails- 2Mt",
+   "billTo": "consignor",
+   "billAmount": 20000,
+   "discount": 200,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg1r",
+     "date": "2026-10-15",
+     "amount": 19800,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "tg1",
+   "driverId": null,
+   "freight": 52000,
+   "ownerPayments": [
+    {
+     "id": "payg1o",
+     "date": "2026-10-07",
+     "amount": 51000,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-10-07",
+   "deliveredOn": "2026-10-13",
+   "remarks": "Delivered on 13Oct.",
+   "locations": []
+  },
+  {
+   "id": "lrg2",
+   "company": "gujarat",
+   "lrNo": 112,
+   "date": "2026-10-07",
+   "consignorId": "pg3",
+   "consigneeId": "pg4",
+   "from": "Dabhoi, Vadodara",
+   "to": "Ernakulam",
+   "material": "Electrolytic Tin Plate- 4.265",
+   "billTo": "consignee",
+   "billAmount": 38385,
+   "discount": 384,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg2r",
+     "date": "2026-10-15",
+     "amount": 38001,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "tg1",
+   "driverId": null,
+   "freight": 0,
+   "ownerPayments": [],
+   "includedIn": 111,
+   "status": "delivered",
+   "loadedOn": "2026-10-07",
+   "deliveredOn": "2026-10-13",
+   "remarks": "Delivered on 13Oct.",
+   "locations": []
+  },
+  {
+   "id": "lrg3",
+   "company": "gujarat",
+   "lrNo": 113,
+   "date": "2026-10-12",
+   "consignorId": "pg3",
+   "consigneeId": "pg4",
+   "from": "Dabhoi, Vadodara",
+   "to": "Ernakulam",
+   "material": "Electrolytic Tin Plate -1.5Mt",
+   "billTo": "consignee",
+   "billAmount": 18000,
+   "discount": 180,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg3r",
+     "date": "2026-10-20",
+     "amount": 17820,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "t21",
+   "driverId": null,
+   "freight": 12000,
+   "ownerPayments": [
+    {
+     "id": "payg3o",
+     "date": "2026-10-12",
+     "amount": 11000,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-10-12",
+   "deliveredOn": null,
+   "remarks": null,
+   "locations": []
+  },
+  {
+   "id": "lrg4",
+   "company": "gujarat",
+   "lrNo": 114,
+   "date": "2026-10-14",
+   "consignorId": "pg1",
+   "consigneeId": "pg5",
+   "from": "Waghodia, Bdq",
+   "to": "Malappuram",
+   "material": "Nail-1.5Mt",
+   "billTo": "consignor",
+   "billAmount": 15000,
+   "discount": 150,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg4r",
+     "date": "2026-10-22",
+     "amount": 14850,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "t1",
+   "driverId": null,
+   "freight": 14000,
+   "ownerPayments": [
+    {
+     "id": "payg4o",
+     "date": "2026-10-14",
+     "amount": 12000,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-10-14",
+   "deliveredOn": null,
+   "remarks": null,
+   "locations": []
+  },
+  {
+   "id": "lrg5",
+   "company": "gujarat",
+   "lrNo": 115,
+   "date": "2026-10-23",
+   "consignorId": "pg1",
+   "consigneeId": "pg5",
+   "from": "Waghodia, Bdq",
+   "to": "Malappuram",
+   "material": "Nail-1.470Mt",
+   "billTo": "consignor",
+   "billAmount": 14700,
+   "discount": 147,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg5r",
+     "date": "2026-10-31",
+     "amount": 14553,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "tg2",
+   "driverId": null,
+   "freight": 11000,
+   "ownerPayments": [
+    {
+     "id": "payg5o",
+     "date": "2026-10-23",
+     "amount": 10000,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-10-23",
+   "deliveredOn": null,
+   "remarks": null,
+   "locations": []
+  },
+  {
+   "id": "lrg6",
+   "company": "gujarat",
+   "lrNo": 116,
+   "date": "2026-11-02",
+   "consignorId": "pg3",
+   "consigneeId": "pg4",
+   "from": "Vadodara",
+   "to": "Kalady, Ernklm",
+   "material": "Electrolytic Tin Plate -4.255Mt",
+   "billTo": "consignee",
+   "billAmount": 40500,
+   "discount": 405,
+   "payMode": "tbb",
+   "receipts": [
+    {
+     "id": "payg6r",
+     "date": "2026-11-10",
+     "amount": 40095,
+     "note": "Imported from Excel"
+    }
+   ],
+   "truckId": "tg3",
+   "driverId": "dg1",
+   "freight": 33700,
+   "ownerPayments": [
+    {
+     "id": "payg6o",
+     "date": "2026-11-02",
+     "amount": 32700,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-11-02",
+   "deliveredOn": null,
+   "remarks": null,
+   "locations": []
+  },
+  {
+   "id": "lrg7",
+   "company": "gujarat",
+   "lrNo": 117,
+   "date": "2026-11-27",
+   "consignorId": "pg3",
+   "consigneeId": "pg4",
+   "from": "Vadodara",
+   "to": "Kalady, Ernklm",
+   "material": "Electrolytic Tin Plate -4.025Mt",
+   "billTo": "consignee",
+   "billAmount": 36250,
+   "discount": 0,
+   "payMode": "tbb",
+   "receipts": [],
+   "truckId": "tg4",
+   "driverId": null,
+   "freight": 32000,
+   "ownerPayments": [
+    {
+     "id": "payg7o",
+     "date": "2026-11-27",
+     "amount": 30500,
+     "note": "Advance (imported)"
+    }
+   ],
+   "includedIn": null,
+   "status": "delivered",
+   "loadedOn": "2026-11-27",
+   "deliveredOn": null,
+   "remarks": null,
+   "locations": []
   }
  ]
 }

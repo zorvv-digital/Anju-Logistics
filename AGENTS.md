@@ -1,6 +1,6 @@
 # Anju Logistics
 
-An app for two transport companies to manage lorry receipts (LRs), trucks, bills and payments.
+An app for three transport companies (Anju Logistics, Anju Roadways and Anju Roadways Gujarat) to manage lorry receipts (LRs), trucks, bills and payments.
 
 **Start every task at [docs/README.md](docs/README.md).** It is the single entry point to the project's docs. The md files are how knowledge passes between people and AI sessions. Anything left only in a chat is lost to everyone else.
 

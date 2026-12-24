@@ -48,7 +48,7 @@ export interface TruckRow {
 const unique = <T>(xs: T[]) => [...new Set(xs)]
 const newestFirst = (a: Lr, b: Lr) => b.date.localeCompare(a.date) || b.lrNo - a.lrNo
 
-/** One row per truck on file, across both companies, busiest first and then by number. */
+/** One row per truck on file, across all companies, busiest first and then by number. */
 export function truckRows(trucks: Truck[], lrs: Lr[], look: Pick<Lookups, "owner" | "driver">): TruckRow[] {
   const byTruck = new Map<string, Lr[]>()
   for (const lr of lrs) if (lr.truckId) byTruck.set(lr.truckId, [...(byTruck.get(lr.truckId) ?? []), lr])

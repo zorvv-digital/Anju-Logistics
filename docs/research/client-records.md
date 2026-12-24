@@ -1,7 +1,7 @@
 ---
 title: What their real records show
 decision: open
-updated: 2026-12-19
+updated: 2026-12-22
 ---
 
 # What their real records show
@@ -30,3 +30,14 @@ Date, LR No, consignor name, consignee name, place from, place to, material desc
 - Freight, paid and balance to the truck owner are kept on each LR row today.
 - Status is free text, such as "Delivered on 21Sep".
 - Places are written in different ways, such as "AMD" for Ahmedabad.
+
+## Anju Roadways Gujarat sheet
+
+Akshaj shared a second `Book1.xlsx` on 2026-12-22, with one sheet of Anju Roadways Gujarat's records: 7 LRs, numbers 111 to 117, from October and November 2026. They are in the prototype's demo data, imported the way the other two sheets were. It is not in `docs/client/` yet.
+
+Its columns are like the ROADWAYS sheet, with these differences:
+- **TDS** has its own column, where the others have "Discount / TDS".
+- The truck owner's balance column is called **"Balance/Commission"**. See Q45.
+- There are no columns for the owner's phone, driver name, driver phone or owner PAN. The PAN and driver are sometimes written inside the owner column, for example "NAME (PAN# ...)" or "NAME (driver NAME)".
+- One owner, Daniyal Antony, appears in the ROADWAYS sheet as "GO LOGISTICS. DANIYAL ANTONY", so the import treats them as the same owner.
+- Most of its billing parties are in Gujarat (GST starting 24) or Kerala (32). Its goods go from around Vadodara to Kerala, as with the other companies.

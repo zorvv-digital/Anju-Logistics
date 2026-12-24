@@ -13,7 +13,7 @@ export interface OwnerDue {
 }
 
 /**
- * Balance per truck owner across BOTH companies (client wants one amount per owner), largest first.
+ * Balance per truck owner across ALL companies (client wants one amount per owner), largest first.
  * Freight, paid and deducted cover the same open trips, so freight − paid − deducted = due.
  */
 export function ownerDues(lrs: Lr[], look: Pick<Lookups, "owner" | "ownerOfTruck">): OwnerDue[] {

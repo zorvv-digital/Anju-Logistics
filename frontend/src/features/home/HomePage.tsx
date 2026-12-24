@@ -27,7 +27,7 @@ export function HomePage() {
         </OwnerOnly>
       </div>
       <OwnerOnly>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {companies.map((c) => (
             <CompanySummary key={c.company} {...c} />
           ))}

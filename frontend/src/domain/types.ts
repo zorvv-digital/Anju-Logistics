@@ -1,4 +1,4 @@
-export type Company = "logistics" | "roadways"
+export type Company = "logistics" | "roadways" | "gujarat"
 export type Role = "owner" | "accountant"
 export type LrStatus = "booked" | "in_transit" | "delivered"
 export type PayMode = "tbb" | "topay" | "paid"

@@ -38,8 +38,8 @@ export function OwnersPage() {
         title="Truck owners"
         description={
           tab === "freight"
-            ? `${money(total)} to pay · Logistics and Roadways added together`
-            : `${trucks.length} truck${trucks.length === 1 ? "" : "s"} on file · Logistics and Roadways together`
+            ? `${money(total)} to pay · all companies added together`
+            : `${trucks.length} truck${trucks.length === 1 ? "" : "s"} on file · all companies together`
         }
       />
       {/* A new tab starts with an empty search and every truck shown */}

@@ -7,7 +7,7 @@
 | Area | Status | Details |
 |---|---|---|
 | Frontend clean-up | done (2026-12-16) | The code was reorganised and tests were added. Every screen looks and works as before ([0011](../decisions/0011-frontend-clean-up.md)) |
-| Client questions | in-progress | The client answered most on 2026-12-18 and sent new requests: truck master, loading memos, inactive client notice. Still open: Q4, Q14, Q21 to Q39 ([open questions](../open-questions.md), [client messages](../research/client-messages/README.md)) |
+| Client questions | in-progress | The client answered most on 2026-12-18 and sent new requests: truck master, loading memos, inactive client notice. Still open: Q4, Q14, Q22 to Q43, and Q44 and Q45 from Anju Roadways Gujarat's sheet ([open questions](../open-questions.md), [client messages](../research/client-messages/README.md)) |
 | Backend | blocked | On hold until the open questions are answered ([0010](../decisions/0010-backend-on-hold.md)) |
 
 **Frontend clean-up.** The plan is in `openspec/changes/clean-up-frontend-architecture/`, and where code goes is in the [frontend README](../../frontend/README.md). Things to know:

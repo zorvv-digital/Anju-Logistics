@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 const companyClass: Record<Company, string> = {
   logistics: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
   roadways: "bg-navy/10 text-navy dark:bg-navy/40 dark:text-blue-200",
+  gujarat: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200",
 }
 
 export function CompanyBadge({ company, short }: { company: Company; short?: boolean }) {
@@ -18,7 +19,7 @@ export function CompanyBadge({ company, short }: { company: Company; short?: boo
   )
 }
 
-/** "LR 1042" in the company's colour (red Logistics, navy Roadways). */
+/** "LR 1042" in the company's colour (red Logistics, navy Roadways, teal Roadways Gujarat). */
 export function LrBadge({ company, lrNo }: { company: Company; lrNo: number | string }) {
   return (
     <Badge variant="secondary" className={cn("tabular-nums", companyClass[company])}>

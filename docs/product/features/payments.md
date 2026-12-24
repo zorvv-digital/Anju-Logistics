@@ -26,7 +26,7 @@ updated: 2026-12-19
 - `[CONFIRMED]` An owner with several lorries gets one combined payment, with the detail behind it: which trip of which truck earned how much (Ashwin, 2026-12-19).
 - Prototype today: each LR keeps a list of owner payments (date, amount, note). An advance is just one of these with the note "Advance"; there is no separate advance option.
 - `[CONFIRMED]` Accountant and admin both handle freight (Q6, [0007](../../decisions/0007-freight-access.md)).
-- `[CONFIRMED]` What is owed to a truck owner shows as one amount across both companies ([client requests](../client-requests.md)).
+- `[CONFIRMED]` What is owed to a truck owner shows as one amount across all companies ([client requests](../client-requests.md)).
 
 ## Damage and other deductions
 

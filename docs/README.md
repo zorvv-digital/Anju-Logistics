@@ -2,7 +2,7 @@
 
 > The single entry point to the project's docs, for people and AI agents. Read from the top down: each link leads to more detail.
 
-**What we're building:** an app for Anju Logistics and Anju Roadways, two transport companies with one owner, to manage lorry receipts (LRs), trucks, bills and payments. It replaces their Excel sheets and printed LR books. More: [product](product/README.md).
+**What we're building:** an app for Anju Logistics, Anju Roadways and Anju Roadways Gujarat, three transport companies with one owner, to manage lorry receipts (LRs), trucks, bills and payments. It replaces their Excel sheets and printed LR books. More: [product](product/README.md).
 
 **Where things stand:** [plan](plan/README.md). What the markers mean: [status markers](process/docs-conventions.md#status-markers).
 
